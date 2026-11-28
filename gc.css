@@ -28,7 +28,7 @@ a{color:var(--accent)}
 .gc-brand img{display:block;width:28px;height:28px;border-radius:7px}
 /* v11 wordmark: "Golf Calculators" beside the flag (system font), visually hidden under 375px (the link keeps its
    "Golf Calculators home" name). v14: four nav links (Skins, Stableford, Daily Hcp, Scramble). Under 560px the wordmark
-   is stacked at 11px and the links are 12px with 3px padding, a 44px minimum width and no flex shrink, so all four fit
+   is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
    in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
    hidden under 360px, compact under 480px. */
 .gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
@@ -36,7 +36,7 @@ a{color:var(--accent)}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
 .gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
-@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 3px;min-width:44px;justify-content:center;font-size:12px}.gc-word{font-size:11px}}
+@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
 @media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
 @media (min-width:560px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
 
