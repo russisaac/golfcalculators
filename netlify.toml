@@ -34,3 +34,13 @@
   for = "/manifest.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json; charset=utf-8"
+
+# v14: keep branch deploys and Deploy Previews out of search results. Netlify does not scope [[headers]] by deploy
+# context (docs: "Custom headers for different branch or deploy contexts"), so these two contexts write a _headers file
+# into the publish directory (the repo root) during their build. Production has no build command and no _headers
+# file, so production stays indexable. CLI draft deploys (netlify deploy without --build) run no command either.
+[context.deploy-preview]
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > _headers"
+
+[context.branch-deploy]
+  command = "printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > _headers"
