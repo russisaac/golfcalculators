@@ -1321,6 +1321,7 @@ function renderPrompt() {
   var d = pendingDH, v = esc(fmtHcp(d.v)), who = d.p != null ? esc(nameOf(S.players[d.p], d.p)) : '';
   if (d.p == null && freshRound()) { // v14: a fresh calculator has only Player 1, so offer them by name (nothing is set until the tap)
     el.innerHTML = '<h2 id="dhp-h">' + dhKind(d.nine) + ' ' + v + ' from the calculator</h2>' +
+      '<p>This sets ' + esc(nameOf(S.players[0], 0)) + '\u2019s ' + dhKind(d.nine) + ' only. Par and stroke index stay as they are.</p>' +
       '<div class="sf-ask" role="group" aria-labelledby="dhp-h">' +
       '<button type="button" class="gc-btn gc-btn-primary" data-dh="0">Use ' + dhKind(d.nine) + ' ' + v + ' for ' + esc(nameOf(S.players[0], 0)) + '</button>' +
       '<button type="button" class="gc-btn gc-btn-ghost" data-dh="x">Not now</button></div>';
