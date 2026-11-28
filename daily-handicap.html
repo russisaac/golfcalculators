@@ -58,16 +58,19 @@ a{color:var(--accent)}
 .gc-header-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3)}
 .gc-brand{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:var(--tap);color:var(--ink);text-decoration:none}
 .gc-brand img{display:block;width:28px;height:28px;border-radius:7px}
-/* v11 wordmark: "Golf Calculators" beside the flag (system font). Stacked at 12px on phones so the three nav links
-   still fit at 375px; visually hidden under 360px (the link keeps its "Golf Calculators home" name). */
+/* v11 wordmark: "Golf Calculators" beside the flag (system font), visually hidden under 375px (the link keeps its
+   "Golf Calculators home" name). v14: four nav links (Skins, Stableford, Daily Hcp, Scramble). Under 560px the wordmark
+   is stacked at 11px and the links are 12px with 3px padding, a 44px minimum width and no flex shrink, so all four fit
+   in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
+   hidden under 360px, compact under 480px. */
 .gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
 .gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
-@media (max-width:479px){.gc-header-in{padding:0 var(--s2)}.gc-nav{gap:0}.gc-nav a{padding:0 6px}}
-@media (max-width:359px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
-@media (min-width:480px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
+@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 3px;min-width:44px;justify-content:center;font-size:12px}.gc-word{font-size:11px}}
+@media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (min-width:560px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
 
 /* Layout */
 .gc-main{max-width:640px;margin:0 auto;padding:var(--s4) var(--s4) var(--s8)}
@@ -396,6 +399,7 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap" aria-current="page">Daily Hcp</a>
+    <a href="/scramble-handicap-calculator">Scramble</a>
   </nav>
 </div></header>
 <main class="gc-main">
@@ -461,7 +465,7 @@ html{scroll-padding-top:60px}
 
 <div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 <div class="gc-gear " id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
-<a class="next-card" href="/stableford"><strong>Next step: Stableford calculator →</strong><span>Turn today's Daily Handicap into Stableford points.</span></a>
+<a class="next-card" id="sfNext" href="/stableford"><strong>Next step: Stableford calculator →</strong><span>Turn today's Daily Handicap into Stableford points.</span></a>
 <a class="next-card" href="/match-play-handicap-calculator"><strong>Playing a match? Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes, from Course Handicaps (not Daily Handicaps).</span></a>
 <section class="gc-learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
@@ -492,6 +496,7 @@ html{scroll-padding-top:60px}
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
 <p class="gc-footer-links"><a href="/feedback?from=daily-handicap">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
+<p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
 </footer>
 
@@ -539,6 +544,13 @@ function showErr(id, msg) {
   el.style.display = msg ? 'block' : 'none';
 }
 
+// v14: the Next step card (and the How section's Stableford link) carry the result: /stableford?dh=14&holes=18, +2 as %2B2.
+// Never &p=: on a saved round Stableford must ask which player it is for. No result: plain /stableford.
+function sfLinks(display, is9) {
+  const href = display == null ? '/stableford' : '/stableford?dh=' + encodeURIComponent(display) + '&holes=' + (is9 ? '9' : '18');
+  const next = document.getElementById('sfNext'); if (next) next.href = href;
+  document.querySelectorAll('.gc-learn a[href^="/stableford"]').forEach(function (a) { a.href = href; });
+}
 function calculate() {
   showErr('gaErr',''); showErr('slopeErr',''); showErr('scratchErr',''); showErr('parErr','');
   const gaRaw = document.getElementById('ga').value.trim();
@@ -582,6 +594,7 @@ function calculate() {
 
   if (!gaRaw || !slopeRaw || !scratchRaw || !parRaw || !ok || isNaN(ga) || isNaN(slope) || isNaN(scratch) || isNaN(par)) {
     document.getElementById('result').style.display = 'none';
+    sfLinks(null, false);
     return;
   }
 
@@ -596,6 +609,7 @@ function calculate() {
   document.getElementById('dailyOut').textContent = display;
   document.getElementById('howOut').textContent = formula;
   document.getElementById('result').style.display = 'block';
+  sfLinks(display, is9); // v14: Next step carries the result to Stableford (no &p=: Stableford asks before it sets anyone)
   if (!DH_EX && !DH_CALCED) { DH_CALCED = true; if (window.gcTrack) gcTrack('dh_calculate', 'daily-handicap'); } // anonymous: the event and the tool only, never the handicap, ratings or result
   if (window.GCGrow) { if (DH_EX) GCGrow.gear('daily-handicap'); else GCGrow.result('daily-handicap'); } // v11: gear after any result; the email card after a real one
   // Came from Stableford ("Work out my DH"): offer the way back with the value.

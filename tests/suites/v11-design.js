@@ -1,7 +1,7 @@
 // v11 P1 design uplift (DESIGN-UPLIFT.md, 24 Nov): one shared header on every page (flag + "Golf Calculators" wordmark,
 // right-aligned nav; aria-current is the only per-page difference), Daily Handicap and Privacy on the shared gc.css shell
 // (no .site-nav left), the DH form on the shared card/input/button/hero classes with a Load example that gives the
-// 14 / 15 anchors, and the home trust row ("Rules follow WHS / Golf Australia / USGA (checked Nov 2026)") whose
+// 14 / 15 anchors, and the home trust row (v14: "These tools are for social scoring, not for submitting an official handicap score.") whose
 // How we calculate link lands on a real section that links each tool's own "How it's calculated".
 // Widths, the two-column desktop home and the first-screen positions are checked in lib/browser-checks.js (v11 P1).
 const {JSDOM}=require('jsdom');
@@ -10,7 +10,7 @@ const rd=n=>fs.readFileSync(path.join(SITE,n),'utf8');
 if(!/class="gc-word"/.test(rd('skins.html'))){console.log('SKIP  v11 design uplift not on this branch');process.exit(0);}
 const pages=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')).sort();
 const doc=n=>new JSDOM(rd(n)).window.document;
-const CUR={'index.html':'/','skins.html':'/skins','stableford.html':'/stableford','daily-handicap.html':'/daily-handicap'};
+const CUR={'index.html':'/','skins.html':'/skins','stableford.html':'/stableford','daily-handicap.html':'/daily-handicap','scramble-handicap-calculator.html':'/scramble-handicap-calculator'};
 const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
 // 1. header markup identical across pages once aria-current is removed
 const hdr=n=>{const m=rd(n).match(/<header[ >][\s\S]*?<\/header>/);return m?m[0]:'';};
@@ -22,7 +22,7 @@ for(const n of pages){const d=doc(n),cur=[...d.querySelectorAll('header [aria-cu
   ok(`${n}: aria-current marks its own link only`,JSON.stringify(cur)===JSON.stringify(CUR[n]?[CUR[n]]:[]),cur.join());}
 {const d=doc('skins.html'),b=d.querySelector('header.gc-header .gc-header-in > a.gc-brand[href="/"]');
  ok('brand: flag + "Golf Calculators" wordmark, one link home, accessible name contains the visible words',!!b&&!!b.querySelector('img[src="/favicon.svg"][alt=""]')&&norm(b.querySelector('.gc-word').textContent)==='Golf Calculators'&&/Golf Calculators/.test(b.getAttribute('aria-label')));
- ok('nav: Skins, Stableford, Daily Hcp (no "Home" text link)',[...d.querySelectorAll('nav.gc-nav a')].map(a=>norm(a.textContent)).join('|')==='Skins|Stableford|Daily Hcp');}
+ ok('nav (v14): Skins, Stableford, Daily Hcp, Scramble (no "Home" text link; no Match play or Nassau)',[...d.querySelectorAll('nav.gc-nav a')].map(a=>norm(a.textContent)+'='+a.getAttribute('href')).join('|')==='Skins=/skins|Stableford=/stableford|Daily Hcp=/daily-handicap|Scramble=/scramble-handicap-calculator');}
 const css=rd('gc.css');
 ok('gc.css: nav right-aligned (justify-content:flex-end) and header sticky',/\.gc-nav\{[^}]*justify-content:flex-end/.test(css)&&/\.gc-header\{[^}]*position:sticky/.test(css));
 ok('gc.css: wordmark weight 750, tight tracking, system font only (no @font-face, no font links)',/\.gc-word\{[^}]*font-weight:750[^}]*letter-spacing:-\.02em/.test(css)&&pages.every(n=>!/@font-face|fonts\.googleapis|fonts\.gstatic/.test(rd(n))));
@@ -42,7 +42,10 @@ ok('no .site-nav (markup or CSS) on any page',pages.every(n=>!/site-nav/.test(rd
  ok('DH Load example fills the fields',h.$('ga').value==='14.2'&&h.$('slope').value==='128'&&h.$('scratch').value==='71'&&h.$('par').value==='72'&&h.$('holes').value==='18');}
 // 3. Home: trust row, How we calculate section, type scale, wide layout rules
 {const src=rd('index.html'),d=doc('index.html'),r=d.getElementById('lp-rules');
- ok('home: dated sources line "Rules follow WHS / Golf Australia / USGA (checked Nov 2026)"',!!r&&norm(r.querySelector('span').textContent)==='Rules follow WHS / Golf Australia / USGA (checked Nov 2026)');
+ ok('home (v14): rules line is exactly "These tools are for social scoring, not for submitting an official handicap score." (the blanket "Rules follow WHS / Golf Australia / USGA" claim is gone from every page)',!!r&&norm(r.querySelector('span').textContent)==='These tools are for social scoring, not for submitting an official handicap score.'&&pages.every(n=>!/Rules follow WHS/.test(rd(n))));
+ {const SOC='These tools are for social scoring, not for submitting an official handicap score.',calc=['skins.html','stableford.html','daily-handicap.html','handicap-calculator.html','scramble-handicap-calculator.html','match-play-handicap-calculator.html','nassau-calculator.html'].filter(n=>fs.existsSync(path.join(SITE,n)));
+  ok(`v14: each calculator page (${calc.length}) says it once, in the footer`,calc.length===7&&calc.every(n=>{const dd=doc(n);return (rd(n).split(SOC).length-1)===1&&norm((dd.querySelector('footer.gc-footer .gc-footer-social')||{}).textContent)===SOC;}));
+  ok('v14: per-page citations kept (Skins "no governing rulebook", GA §3(I) mixed tees, DH §3H, HI, scramble and match-play sources) and How we calculate',/no governing rulebook/i.test(rd('skins.html'))&&/3\(I\)/.test(rd('stableford.html'))&&/§3H/.test(rd('daily-handicap.html'))&&/Rule 5/.test(rd('handicap-calculator.html'))&&/USGA/.test(rd('scramble-handicap-calculator.html'))&&/Rule 6|Appendix C|USGA|Golf Australia/.test(rd('match-play-handicap-calculator.html'))&&/id="how-we-calculate"/.test(rd('index.html')));}
  const a=r&&r.querySelector('a');const tgt=a&&d.getElementById((a.getAttribute('href')||'').replace(/^#/,''));
  ok('home: "How we calculate" links to a real section on the page (no dead link)',!!a&&norm(a.textContent)==='How we calculate'&&/^#/.test(a.getAttribute('href'))&&!!tgt&&tgt.tagName==='SECTION');
  const links=tgt?[...tgt.querySelectorAll('a')].map(x=>x.getAttribute('href')):[];

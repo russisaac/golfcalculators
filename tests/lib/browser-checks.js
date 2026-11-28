@@ -490,7 +490,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
     console.log(`${gate(bad)}  home landing fold @${w}x${hgt}: Skins CTA ${r.ctaTop}-${r.ctaBottom}px, first sample settle-up line ${r.sampleTop}-${r.sampleBottom}px of ${r.vh}px${w===375?' (both must be on the first screen)':' (CTA must be on the first screen)'}`);
     await p.context().close();}}
   // v11 P1 design uplift: the one shared header on every page at 320/375/1280 (49px sticky bar, nav right-aligned,
-  // wordmark visible at 375 and 1280, same geometry on every page; Daily Hcp starts at x >= 280 at 375), the home first
+  // wordmark visible at 375 and 1280, same geometry on every page; v14: 4 links in one row, each ≥44x44, right of the brand), the home first
   // screen (dated sources line on screen at 375x812) and the two-column desktop home (sample right of the h1, the tool cards in one row).
   if(/class="gc-word"/.test(fs.readFileSync(path.join(SITE,'skins.html'),'utf8'))){
     for(const w of [320,375,1280]){const sig={};
@@ -498,13 +498,13 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         const r=await p.evaluate(()=>{const h=document.querySelector('header.gc-header'),inn=h.querySelector('.gc-header-in'),wm=h.querySelector('.gc-word'),links=[...h.querySelectorAll('.gc-nav a')];
           const R=e=>e.getBoundingClientRect(),hi=R(inn),last=R(links[links.length-1]),wr=R(wm);
           return {hh:Math.round(R(h).height),pos:getComputedStyle(h).position,wmVisible:wr.width>2&&wr.height>2,wmW:Math.round(wr.width),lastRight:Math.round(last.right),innRight:Math.round(hi.right),pad:parseFloat(getComputedStyle(inn).paddingRight),
-            dhX:Math.round(R(links[2]).x),brandH:Math.round(R(h.querySelector('.gc-brand')).height),sw:document.documentElement.scrollWidth,vw:innerWidth,
+            dhX:Math.round(R(links[2]).x),n:links.length,oneRow:links.every(a=>Math.abs(R(a).top-R(links[0]).top)<1),minW:Math.min(...links.map(a=>Math.round(R(a).width))),minH:Math.min(...links.map(a=>Math.round(R(a).height))),firstX:Math.round(R(links[0]).x),brandR:Math.round(R(h.querySelector('.gc-brand')).right),brandH:Math.round(R(h.querySelector('.gc-brand')).height),sw:document.documentElement.scrollWidth,vw:innerWidth,
             geo:links.map(a=>Math.round(R(a).x)+':'+Math.round(R(a).width)).join(',')+'|'+Math.round(wr.width)+'x'+Math.round(wr.height)};});
         const rightAligned=Math.abs(r.lastRight-(r.innRight-r.pad))<=1;
-        const bad=!(r.hh===49&&r.pos==='sticky'&&rightAligned&&r.brandH>=44&&r.sw<=r.vw&&(w<360||r.wmVisible)&&(w!==375||r.dhX>=280));
+        const bad=!(r.hh===49&&r.pos==='sticky'&&rightAligned&&r.brandH>=44&&r.sw<=r.vw&&(w<360||r.wmVisible)&&r.n===4&&r.oneRow&&r.minW>=44&&r.minH>=44&&r.firstX>=r.brandR);
         if(bad)fail=1;if(n!=='home'||w<900)(sig[r.geo]=sig[r.geo]||[]).push(n);rows.push({name:`v11 header ${n} ${w}`,width:w,header:r});
         if(w===375&&['daily-handicap','privacy'].includes(n))await p.screenshot({path:path.join(OUT,`v11-p1-${n}-header-375.png`),clip:{x:0,y:0,width:375,height:120}});
-        console.log(`${gate(bad)}  v11 header ${n} @${w}: ${r.hh}px ${r.pos}, nav ends at ${r.lastRight}px (inner right ${r.innRight}-${r.pad}px), wordmark ${r.wmVisible?'visible '+r.wmW+'px':'hidden'}, Daily Hcp x ${r.dhX}, page ${r.sw}/${r.vw}px`);
+        console.log(`${gate(bad)}  v11 header ${n} @${w}: ${r.hh}px ${r.pos}, nav ends at ${r.lastRight}px (inner right ${r.innRight}-${r.pad}px), wordmark ${r.wmVisible?'visible '+r.wmW+'px':'hidden'}, ${r.n} links in ${r.oneRow?'one row':'SEVERAL rows'} (min ${r.minW}x${r.minH}px, first at x ${r.firstX} ≥ brand ${r.brandR}), page ${r.sw}/${r.vw}px`);
         await p.context().close();}
       const one=Object.keys(sig).length===1;if(!one)fail=1;
       console.log(`${gate(!one)}  v11 header geometry identical on every page @${w}${w>=900?' (home has the wider desktop container)':''}${one?'':': '+JSON.stringify(sig)}`);}
@@ -640,6 +640,68 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         const def=await p.evaluate(()=>(document.getElementById('scores').textContent.match(/default 4/g)||[]).length);const help=await p.evaluate(()=>document.getElementById('players-help').textContent);
         const bad=r.small.length>0||r.cut.length>0||r.sw>r.vw||def!==2||!/enter your Daily Handicap/.test(help);v13log('v13 fix1 match play 24-char play',sz,r,` · "default 4" x${def}`,bad);await p.context().close();}
     }
+  }
+  // v14: the DH → Stableford handoff in a real browser at 375 (acceptance a–e from priorities-v14.md, with real page
+  // reloads), the 4-link header and home rules line (screens at 375 and 320), and the Nassau 2v2 ledger with
+  // 24-character names (the result column used to be one nowrap span that ran off the card at 320).
+  if(/id="sfNext"/.test(fs.readFileSync(path.join(SITE,'daily-handicap.html'),'utf8'))){
+    const dh=async(p,ga,holes,scr,par)=>{await p.selectOption('#holes',holes);await p.fill('#ga',ga);await p.fill('#slope','128');await p.fill('#scratch',scr);await p.fill('#par',par);await p.waitForTimeout(100);};
+    const prompt=p=>p.evaluate(()=>{const e=document.getElementById('dh-prompt');return {shown:!e.hidden,h:(e.querySelector('h2')||{}).textContent||'',b:[...e.querySelectorAll('button')].map(x=>x.textContent.trim())};});
+    const sfst=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('gc_stableford_v1')||'null'));
+    const v14log=(name,bad,info)=>{if(bad)fail=1;rows.push({name:'v14 '+name,v14:info});console.log(`${gate(bad)}  v14 ${name} @375: ${info}`);};
+    const COURSE=s=>s?JSON.stringify([s.course.par,s.course.si]):'';
+    // (a) DH 14 → fresh Stableford, reload before confirming, confirm, one score, reload
+    {const p=await page(375,812);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await dh(p,'14.2','18','71','72');
+      const href=await p.getAttribute('#sfNext','href');await p.click('#sfNext');await p.waitForLoadState('load');await p.waitForTimeout(150);
+      const u1=await p.evaluate(()=>location.pathname+location.search),pr1=await prompt(p);await p.reload({waitUntil:'load'});await p.waitForTimeout(150);
+      const u2=await p.evaluate(()=>location.search),pr2=await prompt(p),st0=await sfst(p);
+      await p.click('#dh-prompt button[data-dh="0"]');await p.waitForTimeout(100);const st1=await sfst(p),u3=await p.evaluate(()=>location.search);
+      await p.evaluate(()=>{GCStablefordUI.show('hole');GCStablefordUI.setScore(0,5);});await p.waitForTimeout(100);await p.reload({waitUntil:'load'});await p.waitForTimeout(150);
+      const st2=await sfst(p),pr3=await prompt(p);
+      const bad=href!=='/stableford?dh=14&holes=18'||u1!=='/stableford?dh=14&holes=18'||pr1.b.join('|')!=='Use Daily Handicap 14 for Player 1|Not now'||u2!=='?dh=14&holes=18'||!pr2.shown||pr2.b[0]!=='Use Daily Handicap 14 for Player 1'||(st0&&st0.players[0].hcp!==0)||!st1||st1.players[0].hcp!==14||u3!==''||!st2||st2.players[0].hcp!==14||!st2.scores[1]||st2.scores[1][0]!==5||pr3.shown;
+      v14log('(a) DH 14 → Stableford',bad,`next ${href}; prompt "${pr1.b[0]}" / "${pr1.b[1]}"; after reload still ${pr2.shown?'shown':'GONE'} (${u2}); tap → hcp ${st1&&st1.players[0].hcp}, URL "${u3}"; score + reload → hcp ${st2&&st2.players[0].hcp}, hole 1 ${st2&&st2.scores[1]&&st2.scores[1][0]}, prompt ${pr3.shown?'SHOWN':'gone'}`);await p.context().close();}
+    // (b) 9-hole DH 7 → fresh (18-hole) Stableford → the switch ask
+    {const p=await page(375,812);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await dh(p,'14.2','9','36','36');const href=await p.getAttribute('#sfNext','href');
+      await p.click('#sfNext');await p.waitForLoadState('load');await p.waitForTimeout(150);const pr1=await prompt(p);await p.click('#dh-prompt button[data-dh="0"]');await p.waitForTimeout(100);
+      const pr2=await prompt(p),st0=await sfst(p);await p.click('#dh-prompt button[data-dhr="keep"]');await p.waitForTimeout(100);const st1=await sfst(p);
+      const bad=href!=='/stableford?dh=7&holes=9'||pr1.b[0]!=='Use 9-hole Daily Handicap 7 for Player 1'||pr2.h!=='Player 1\u2019s 9-hole Daily Handicap 7: switch this round to 9 holes?'||(st0&&st0.round!=='18')||!st1||st1.players[0].hcp9!==7||st1.players[0].hcp!==0||st1.round!=='18';
+      v14log('(b) 9-hole DH 7 → Stableford',bad,`next ${href}; "${pr1.b[0]}" → "${pr2.h}" → Keep 18: hcp9 ${st1&&st1.players[0].hcp9}, hcp ${st1&&st1.players[0].hcp}, round ${st1&&st1.round}`);await p.context().close();}
+    // (c) plus 2
+    {const p=await page(375,812);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await dh(p,'+1.2','18','71','72');const href=await p.getAttribute('#sfNext','href');const out=await p.textContent('#dailyOut');
+      await p.click('#sfNext');await p.waitForLoadState('load');await p.waitForTimeout(150);const pr1=await prompt(p);await p.click('#dh-prompt button[data-dh="0"]');await p.waitForTimeout(100);const st1=await sfst(p),f=await p.inputValue('#ph0');
+      const def=await (async()=>{const q=await page(375,812);await q.goto(base+'/stableford',{waitUntil:'load'});const r=await q.evaluate(()=>{const s=GCStableford.defaultState();return JSON.stringify([s.course.par,s.course.si]);});await q.context().close();return r;})();
+      const bad=out!=='+2'||href!=='/stableford?dh=%2B2&holes=18'||pr1.b[0]!=='Use Daily Handicap +2 for Player 1'||!st1||st1.players[0].hcp!==-2||f!=='+2'||COURSE(st1)!==def;
+      v14log('(c) plus 2',bad,`DH ${out}, next ${href}; "${pr1.b[0]}" → stored ${st1&&st1.players[0].hcp}, field ${f}, par/SI ${COURSE(st1)===def?'unchanged':'CHANGED'}`);await p.context().close();}
+    // (e) saved 2-player round: untouched until a pick; Not now leaves it as it was
+    {const p=await page(375,812);await p.goto(base+'/stableford',{waitUntil:'load'});
+      const saved=await p.evaluate(()=>{const s=Object.assign(GCStableford.defaultState(),{players:[{name:'Mel',hcp:18,hcp9:null},{name:'Sam',hcp:10,hcp9:null}],scores:{1:[5,4]},hole:2,screen:'hole'});localStorage.setItem('gc_stableford_v1',JSON.stringify(s));return s;});
+      await p.goto(base+'/stableford?dh=14&holes=18',{waitUntil:'load'});await p.waitForTimeout(150);const pr1=await prompt(p),st0=await sfst(p);
+      await p.click('#dh-prompt button[data-dh="x"]');await p.waitForTimeout(100);const st1=await sfst(p),u=await p.evaluate(()=>location.search),pr2=await prompt(p);
+      const same=s=>s&&JSON.stringify(s.players)===JSON.stringify(saved.players)&&JSON.stringify(s.scores)===JSON.stringify(saved.scores)&&COURSE(s)===COURSE(saved);
+      const bad=pr1.h!=='Use Daily Handicap 14 for:'||pr1.b.join('|')!=='Mel|Sam|Not now'||!same(st0)||!same(st1)||u!==''||pr2.shown;
+      v14log('(e) saved round',bad,`"${pr1.h}" ${pr1.b.join(' / ')}; before a pick ${same(st0)?'untouched':'CHANGED'}; Not now → ${same(st1)?'as it was':'CHANGED'}, URL "${u}"`);await p.context().close();}
+    for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
+      await check('v14 DH result with the Stableford next step',w,'/daily-handicap',async p=>{await dh(p,'14.2','18','71','72');await p.evaluate(()=>document.getElementById('sfNext').scrollIntoView({block:'center'}));},`v14-dh-result-nextcard-${sz}.png`,hgt);
+      await check('v14 Stableford fresh: "Use Daily Handicap 14 for Player 1"',w,'/stableford?dh=14&holes=18',async p=>{await p.evaluate(()=>document.getElementById('dh-prompt').scrollIntoView({block:'center'}));},`v14-stableford-fresh-prompt-${sz}.png`,hgt);
+      await check('v14 Stableford fresh: 9-hole DH 7',w,'/stableford?dh=7&holes=9',async p=>{await p.evaluate(()=>document.getElementById('dh-prompt').scrollIntoView({block:'center'}));},`v14-stableford-fresh-9hole-${sz}.png`,hgt);
+      await check('v14 Stableford saved round: pick-player prompt',w,'/stableford',async p=>{await p.evaluate(()=>{const s=Object.assign(GCStableford.defaultState(),{players:[{name:'Mel',hcp:18,hcp9:null},{name:'Sam',hcp:10,hcp9:null}],scores:{1:[5,4]},hole:2,screen:'hole'});localStorage.setItem('gc_stableford_v1',JSON.stringify(s));});
+        await p.goto(base+'/stableford?dh=14&holes=18',{waitUntil:'load'});await p.waitForTimeout(150);await p.evaluate(()=>document.getElementById('dh-prompt').scrollIntoView({block:'center'}));},`v14-stableford-saved-pick-${sz}.png`,hgt);
+      await check('v14 home rules line',w,'/',async p=>{await p.evaluate(()=>document.getElementById('lp-rules').scrollIntoView({block:'center'}));},`v14-home-rules-${sz}.png`,hgt);
+      await check('v14 header (4 links)',w,'/scramble-handicap-calculator',null,`v14-header-${sz}.png`,hgt);
+      await check('v14 calculator footer: social-scoring line',w,'/daily-handicap',async p=>{await p.evaluate(()=>document.querySelector('.gc-footer-social').scrollIntoView({block:'center'}));},`v14-footer-social-${sz}.png`,hgt);}
+  }
+  if(pages.some(p=>p[0]==='nassau-calculator')){const U='/nassau-calculator',L4=['Bartholomew-Fitzgerald-X','Christopher-Thompson-Lee','Maximilian-Worthington-Q','Alexandra-Pemberton-Hale'];
+    const two=async p=>{await p.evaluate(L=>{const r=document.querySelector('input[name=fmt][value="2v2"]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));
+      const set=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};L.forEach((n,i)=>set('pn'+i,n));},L4);await p.waitForTimeout(100);
+      await p.click('#btn-start');for(let h=1;h<=18;h++){await p.evaluate(h=>{const v=h<=4?[4,5,5,5]:[4,4,4,4];v.forEach((x,k)=>{document.getElementById('sc'+k).value=String(x);});document.getElementById('btn-next').click();},h);await p.waitForTimeout(20);}};
+    for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
+      await check('v14 nassau 2v2 settle ledger, 24-char names',w,U,async p=>{await two(p);await p.evaluate(()=>document.getElementById('ledger').scrollIntoView({block:'start'}));},`v14-nassau-2v2-ledger-${sz}.png`,hgt);
+      {const p=await page(w,hgt);await p.goto(base+U,{waitUntil:'load'});await two(p);
+        const r=await p.evaluate(()=>{const L=document.getElementById('ledger'),c=L.getBoundingClientRect(),out=[];for(const e of L.querySelectorAll('*')){const b=e.getBoundingClientRect();if(b.width&&(b.right>c.right+1||b.left<c.left-1))out.push((e.className||e.tagName)+' '+Math.round(b.right)+'>'+Math.round(c.right));}
+          const amts=[...L.querySelectorAll('.ns-amt')].map(a=>{const rs=a.getClientRects();return rs.length;});const res=[...L.querySelectorAll('li span:last-child')].map(s=>s.textContent);
+          return {out:out.slice(0,4),n:out.length,amts:amts.length,split:amts.filter(n=>n>1).length,eg:res.find(t=>/&/.test(t))||'',sw:document.documentElement.scrollWidth,vw:innerWidth,shown:!document.getElementById('result').hidden};});
+        const bad=!r.shown||r.n>0||r.amts<1||r.split>0||r.sw>r.vw||!/^Bartholomew-Fitzgerald-X & Christopher-Thompson-Lee \+\$/.test(r.eg);if(bad)fail=1;rows.push({name:`v14 nassau 2v2 ledger ${sz}`,v14:r});
+        console.log(`${gate(bad)}  v14 nassau 2v2 ledger @${sz}: "${r.eg}", ${r.amts} amounts (split over lines ${r.split}), elements past the card ${r.n}${r.n?' ('+r.out.join(', ')+')':''}, page ${r.sw}/${r.vw}px`);await p.context().close();}}
   }
   // v11 P2 monetisation: the email card after a real result and the gear block on each calculator, the footer signup,
   // its error and success states (fetch stubbed: nothing is posted from a test), at 375x812 and 320x568, with axe and fit.
