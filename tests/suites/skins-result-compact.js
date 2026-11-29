@@ -9,7 +9,7 @@ const U='https://golfcalculators.com/skins';
 const h=boot(file,{url:U});const {w,$}=h;const E=w.GCSkins,UI=w.GCSkinsUI;
 const L8=['Bartholomew-Fitzgerald','Maximiliana Oyelaran','Christopher-Montague','Anastasiya Wolfensohn','Wilhelmina Castellanos','Fitzwilliam Abernathy','Gwendolyn Featherstone','Montgomery Ashworth-Lee'];
 const set=(players,score)=>{const s=E.exampleState();s.players=players;s.endRule='nobody';s.scores={};for(let x=1;x<=18;x++)s.scores[x]=players.map((_,i)=>score(x,i));UI.set(s);UI.show('result');return E.compute(s);};
-ok('the compact rule applies on your own result too (not only in the shared viewer)',/\n  \.sk-many \.sk-pay\{display:block;font-size:var\(--fs-md\);font-weight:600;line-height:1\.35;margin-top:var\(--s1\)\}/.test(src)&&!/\.gc-view \.sk-many/.test(src));
+ok('the compact rule applies on your own result too (not only in the shared viewer)',/\n  \.sk-many \.sk-pay\{display:block;font-size:var\(--fs-md\);font-weight:700;line-height:1\.35;margin-top:var\(--s1\)\}/.test(src)&&!/\.gc-view \.sk-many/.test(src));
 ok('320x568: tighter compact lines (≤360px) so Share result stays on the first screen with 7 payments',/@media \(max-width:360px\)/.test(src)&&/\.sk-many\{padding:var\(--s3\) var\(--s3\)\}/.test(src)&&/\.sk-many \.sk-pay\{font-size:var\(--fs-sm\);line-height:1\.3;margin-top:2px\}/.test(src));
 UI.loadExample();
 ok('example (3 payments): big payment lines kept, nothing else changes',!$('hero').classList.contains('sk-many')&&h.d.querySelectorAll('#hero .sk-pay').length===3&&!UI.viewing());

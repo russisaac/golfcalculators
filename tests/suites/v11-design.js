@@ -25,7 +25,7 @@ for(const n of pages){const d=doc(n),cur=[...d.querySelectorAll('header [aria-cu
  ok('nav (v14): Skins, Stableford, Daily Hcp, Scramble (no "Home" text link; no Match play or Nassau)',[...d.querySelectorAll('nav.gc-nav a')].map(a=>norm(a.textContent)+'='+a.getAttribute('href')).join('|')==='Skins=/skins|Stableford=/stableford|Daily Hcp=/daily-handicap|Scramble=/scramble-handicap-calculator');}
 const css=rd('gc.css');
 ok('gc.css: nav right-aligned (justify-content:flex-end) and header sticky',/\.gc-nav\{[^}]*justify-content:flex-end/.test(css)&&/\.gc-header\{[^}]*position:sticky/.test(css));
-ok('gc.css: wordmark weight 750, tight tracking, system font only (no @font-face, no font links)',/\.gc-word\{[^}]*font-weight:750[^}]*letter-spacing:-\.02em/.test(css)&&pages.every(n=>!/@font-face|fonts\.googleapis|fonts\.gstatic/.test(rd(n))));
+ok('gc.css: wordmark weight 700 (v15: 400/700 only), tight tracking, system font only (no @font-face, no font links)',/\.gc-word\{[^}]*font-weight:700[^}]*letter-spacing:-\.02em/.test(css)&&pages.every(n=>!/@font-face|fonts\.googleapis|fonts\.gstatic/.test(rd(n))));
 // 2. DH and Privacy on the shared shell
 for(const n of ['daily-handicap.html','privacy.html']){const d=doc(n);
   ok(`${n}: inlines gc.css byte-identical`,(d.querySelector('style[data-src="/gc.css"]')||{}).textContent===css);
@@ -50,7 +50,7 @@ ok('no .site-nav (markup or CSS) on any page',pages.every(n=>!/site-nav/.test(rd
  ok('home: "How we calculate" links to a real section on the page (no dead link)',!!a&&norm(a.textContent)==='How we calculate'&&/^#/.test(a.getAttribute('href'))&&!!tgt&&tgt.tagName==='SECTION');
  const links=tgt?[...tgt.querySelectorAll('a')].map(x=>x.getAttribute('href')):[];
  ok('How we calculate links each tool\'s own (v12: + scramble) "How it\'s calculated" section, and each anchor exists on that page',links.length===(fs.existsSync(path.join(SITE,'nassau-calculator.html'))?7:fs.existsSync(path.join(SITE,'scramble-handicap-calculator.html'))?5:4)&&links.every(h=>{const [p,id]=h.split('#');const f=(p.slice(1)||'index')+'.html';return fs.existsSync(path.join(SITE,f))&&!!doc(f).getElementById(id);}),links.join(' '));
- ok('home: trust row sits in the hero, after the ticks and before the sample',(()=>{const all=[...d.body.querySelectorAll('*')];return r.closest('.lp-hero')&&all.indexOf(r)>all.indexOf(d.getElementById('lp-trust'))&&all.indexOf(r)<all.indexOf(d.getElementById('lp-sample'));})());
- ok('home: stronger fluid h1 (clamp 30px to 40px)',/\.lp-hero h1\{font-size:clamp\(30px,[^)]*\),40px\)/.test(src));
+ ok('home (v15): the rules line moved under the sample card (so the sample fits the first screen), still after the ticks',(()=>{const all=[...d.body.querySelectorAll('*')];return !r.closest('.lp-hero')&&all.indexOf(r)>all.indexOf(d.getElementById('lp-sample'))&&all.indexOf(r)>all.indexOf(d.getElementById('lp-trust'));})());
+ ok('home: stronger fluid h1 (fixed 32px, v15 type scale)',/\.lp-hero h1\{font-size:var\(--fs-xl\)/.test(src));
  ok('home: from 900px a 68rem two-column grid and 3-up tool cards (v13: six tools in two rows); nothing wider below 900px',/@media \(min-width:900px\)\{[\s\S]*?\.lp-main\{max-width:68rem[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)[\s\S]*?\.lp-cards\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/.test(src));}
 process.exitCode=report('v11-design')?1:0;
