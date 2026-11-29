@@ -109,7 +109,7 @@ for(const [label,obj] of [['bad format',{v:1,f:'3v3',n:['a','b'],st:5,net:0,g:'m
 // ---- 6. static ----
 {const d=d0;const lds=[...d.querySelectorAll('script[type="application/ld+json"]')];let gr=null;try{gr=JSON.parse(lds[0].textContent);}catch(e){}
  const by=t=>((gr||{})['@graph']||[]).find(n=>n['@type']===t);const app=by('WebApplication')||{},faq=by('FAQPage')||{};
- ok('title and H1: "Nassau Golf Calculator"',/^Nassau Golf Calculator/.test(d.title)&&txt(d.querySelector('h1'))==='Nassau Golf Calculator');
+ ok('title and H1: title keeps its caps, H1 is sentence case (v15)',/^Nassau Golf Calculator/.test(d.title)&&txt(d.querySelector('h1'))==='Nassau golf calculator');
  ok('JSON-LD WebApplication + FAQPage, inLanguage "en", url = canonical',lds.length===1&&app.inLanguage==='en'&&faq.inLanguage==='en'&&app.url===URLP&&(d.querySelector('link[rel=canonical]')||{}).href===URLP);
  const vis=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]),ld=(faq.mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer.text)]);
  ok('FAQ: 6–8 questions, JSON-LD = visible, each ≤ 70 words',vis.length>=6&&vis.length<=8&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([,a])=>words(a)<=70),vis.map(([,a])=>words(a)).join());

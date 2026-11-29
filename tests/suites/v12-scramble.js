@@ -68,7 +68,7 @@ ok('one decimal: 8.75 → 8.8, 6.375 → 6.4, +0.05 → 0.0',G.roundTo(8.75,1)==
  const rows=[...hero.querySelectorAll('#sc-break li')].map(li=>[...li.children].map(txt).join(' '));
  ok('hero breakdown: one row per player, lowest first, name + CH × % + share',rows.length===4&&rows[0]==='Alex CH 10.34 × 25% 2.58'&&rows[3]==='Drew CH 37.57 × 10% 3.76',rows.join(' | '));
  ok('formula with the user\'s numbers',txt(h.$('sc-formula'))==='25% × 10.34 + 20% × 15.35 + 15% × 28.26 + 10% × 37.57 = 13.65.',txt(h.$('sc-formula')));
- ok('states the rounding rule (Rule 6.2a) and the Course Handicap conversion with the user\'s Slope/CR/par',/nearest whole number: \.5 rounds up/.test(txt(hero))&&/Rule 6\.2a/.test(txt(hero))&&/Index × 135 ÷ 113 \+ \(72\.3 − 72\)/.test(txt(hero)));
+ ok('states the rounding rule (Rule 6.2a) and the Course Handicap conversion with the user\'s Slope/CR/par',/nearest whole number: \.5 rounds up/.test(txt(h.$('sc-method')))&&/Rule 6\.2a/.test(txt(h.$('sc-method')))&&/Index × 135 ÷ 113 \+ \(72\.3 − 72\)/.test(txt(h.$('sc-method')))&&!/Rule 6\.2a/.test(txt(hero)));
  ok('Load example is not a calculation: no scramble_calculate',!(h.w.dataLayer||[]).some(a=>a[0]==='event'&&a[1]==='scramble_calculate'));
  ok('Load example: the gear shows, the email card waits for a real result',h.$('gc-nl-card').hidden&&h.$('gc-gear').querySelectorAll('a').length===3);
  ok('Ambrose formula: (7 + 6 + 15 + 20) ÷ 8 = 6',(()=>{const a=mk();radio(a,'mode','ambrose');[7,6,15,20].forEach((v,i)=>a.set('ph'+i,String(v)));return txt(a.$('sc-formula'))==='(6 + 7 + 15 + 20) ÷ 8 = 6.'&&txt(a.$('sc-out'))==='6';})());}

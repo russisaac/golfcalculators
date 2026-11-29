@@ -73,7 +73,7 @@ ok('strokes text: 8 → "on stroke index 1–8"; 1 → "on stroke index 1"; 18 �
  radio(h,'fmt','fourball-match');
  ok('C/3 four-ball match on the page: Alex (plus) plays off 0; 18, 10, 27',txt(h.$('mp-result'))==='Alex plays off 0. Strokes received: Blake 18, Casey 10, Drew 27.');}
 {const h=mk();radio(h,'fmt','fourball-match');radio(h,'kind','hi');h.set('sl','135');h.set('cr','72.3');h.set('par','72');['8.4','12.6','11.4','15.2'].forEach((v,i)=>h.set('ph'+i,v));
- ok('Index mode (unrounded CH): four-ball 0/5/3/7 and the Course Handicaps shown to 3 dp',/Player 1 plays off 0\. Strokes received: Player 2 5, Player 3 3, Player 4 7\./.test(txt(h.$('mp-result')))&&/10\.335/.test(txt(h.$('hero')))&&/13\.919/.test(txt(h.$('hero'))),txt(h.$('mp-result')));
+ ok('Index mode (unrounded CH): four-ball 0/5/3/7 and the Course Handicaps shown to 3 dp',/Player 1 plays off 0\. Strokes received: Player 2 5, Player 3 3, Player 4 7\./.test(txt(h.$('mp-result')))&&/10\.335/.test(txt(h.$('mp-method')))&&/13\.919/.test(txt(h.$('mp-method'))),txt(h.$('mp-result')));
  radio(h,'fmt','foursomes');ok('Index mode foursomes: Team 2 receives 3',/Player 3 & Player 4 receive 3 strokes from Player 1 & Player 2, on stroke index 1–3\./.test(txt(h.$('mp-result'))),txt(h.$('mp-result')));
  radio(h,'holes','9');h.set('sl','135');ok('9 holes + Index: 9-hole Course Handicap = (Index ÷ 2) × Slope ÷ 113 + (CR − Par) (help text and hero say so)',/\(Index ÷ 2\)/.test(txt(h.$('course-help')))&&h.$('mp-tbl').tBodies[0].rows.length===9);}
 {const h=mk();h.set('ph0','10');h.set('ph1','11');h.d.querySelector('#more').open=true;h.set('si0','2');h.set('si1','1');
@@ -138,7 +138,7 @@ for(const [label,obj] of [['5 players',{v:1,f:'singles',k:'ch',h:18,p:[['a',1],[
 // ---- 8. static: SEO, schema, FAQ, links, data-ex ----
 {const d=d0;const lds=[...d.querySelectorAll('script[type="application/ld+json"]')];let g=null;try{g=JSON.parse(lds[0].textContent);}catch(e){}
  const by=t=>((g||{})['@graph']||[]).find(n=>n['@type']===t);const app=by('WebApplication')||{},faq=by('FAQPage')||{};
- ok('title and H1: "Match Play Handicap Calculator"',/^Match Play Handicap Calculator/.test(d.title)&&txt(d.querySelector('h1'))==='Match Play Handicap Calculator');
+ ok('title and H1: title keeps its caps, H1 is sentence case (v15)',/^Match Play Handicap Calculator/.test(d.title)&&txt(d.querySelector('h1'))==='Match play handicap calculator');
  ok('one JSON-LD block: WebApplication + FAQPage (+ breadcrumbs), inLanguage "en", url = canonical',lds.length===1&&app.inLanguage==='en'&&faq.inLanguage==='en'&&app.url===URLP&&(d.querySelector('link[rel=canonical]')||{}).href===URLP);
  const vis=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]),ld=(faq.mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer.text)]);
  ok('FAQ: 6–8 questions, JSON-LD = visible text, each answer ≤ 70 words (the Daily Handicap answer ≤ 120, PO-worded)',vis.length>=6&&vis.length<=8&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([q,a])=>words(a)<=(/Daily Handicap/.test(q)?120:70)),vis.map(([,a])=>words(a)).join());
