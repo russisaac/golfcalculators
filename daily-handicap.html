@@ -31,14 +31,14 @@
 <meta name="twitter:image:alt" content="Daily Handicap Calculator: Golf Australia 2026 formula, with 0.93 and the Consistency Factor. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css (v11: Daily Handicap moved onto it). tests/run fails if it drifts. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
-   One accent, neutrals, 4px spacing scale, 4 font sizes (14/16/22/30),
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
    shared header nav, card, button, stepper, segmented, hero, toast, footer. */
 :root{
   --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
   --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
   --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
-  --fs-sm:14px; --fs-md:16px; --fs-lg:22px; --fs-xl:30px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
   --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
   --tap:48px;
 }
@@ -49,6 +49,7 @@ h1,h2,h3{margin:0;line-height:1.25}
 h1{font-size:var(--fs-lg)}
 h2{font-size:var(--fs-md)}
 p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
 a{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
@@ -63,10 +64,10 @@ a{color:var(--accent)}
    is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
    in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
    hidden under 360px, compact under 480px. */
-.gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
-.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
 @media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
@@ -77,10 +78,10 @@ a{color:var(--accent)}
 .gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
 .gc-stack>*+*{margin-top:var(--s3)}
 .gc-muted{color:var(--muted);font-size:var(--fs-sm)}
-.gc-label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--s1)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
 
 /* Buttons */
-.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:600;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
 .gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
 .gc-btn-ghost{background:transparent;color:var(--accent)}
@@ -92,7 +93,7 @@ a{color:var(--accent)}
 
 /* Stepper */
 .gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
-.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
 .gc-stepper.is-default input{color:var(--muted)}
@@ -101,16 +102,21 @@ a{color:var(--accent)}
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
 .gc-seg label{flex:1;position:relative}
 .gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-align:center}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
 .gc-seg label+label span{border-left:1px solid #cbd5e1}
 .gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
 .gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
 
 /* Hero result */
 .gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
-.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:600;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
-.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:800;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
 .gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
 
 /* Next-step cards */
 .gc-next{display:grid;gap:var(--s3)}
@@ -119,7 +125,7 @@ a{color:var(--accent)}
 .gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
 
 /* Toast */
-.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .gc-toast.show{opacity:1}
 
 /* Footer */
@@ -141,7 +147,7 @@ a{color:var(--accent)}
 .gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 /* v9 P4 feedback: "Send feedback" line after a result */
 .gc-fb{margin-top:var(--s3)}
-.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
 /* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
 .gc-a2hs-t,.gc-a2hs-p{margin:0}
 .gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
@@ -165,7 +171,7 @@ html{scroll-padding-top:60px}
 .gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
 .gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
 .gc-nl-err:empty{display:none}
-.gc-nl-ok{font-weight:600;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
 .gc-nl-ok:focus{outline:none}
 .gc-input[aria-invalid="true"]{border-color:var(--danger)}
 .gc-nl-card{position:relative;margin-top:var(--s3)}
@@ -182,6 +188,23 @@ html{scroll-padding-top:60px}
 .gc-gear-list strong{display:block;color:var(--accent)}
 .gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
 .gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
 </style>
 <style>
   /* Daily Handicap (v11 restyle onto gc.css: card, input, button, hero). Calculator logic unchanged. */
@@ -196,6 +219,7 @@ html{scroll-padding-top:60px}
   .dh-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:start;margin-top:var(--s3)}
   @media (max-width:479px){.dh-3 .gc-label{min-height:42px;display:flex;align-items:flex-end}}
   .dh-3>div{min-width:0}
+  .dh-grid .gc-seg span{font-size:var(--fs-md)}
   .dh-ga{display:flex;gap:var(--s2)}
   .dh-ga .gc-btn{flex:none;width:var(--tap);padding:0;font-size:var(--fs-lg)}
   .dh-ga .gc-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -204,10 +228,14 @@ html{scroll-padding-top:60px}
   .dh-link{display:inline-flex;align-items:center;min-height:44px}
   .dh-ex{margin-top:var(--s3)}
   .dh-result{margin-top:var(--s4)}
-  .dh-result .gc-big{font-size:48px;line-height:1.1}
+  .dh-result .gc-big{font-size:var(--fs-xl);line-height:1.1}
   .dh-result .how{font-size:var(--fs-sm);margin-top:var(--s2);overflow-wrap:anywhere}
-  .dh-result a{color:#fff;font-weight:600}
-  .dh-result .next-card{background:var(--card);color:var(--ink);margin:var(--s3) 0 0}
+  #dh-after{margin-top:var(--s3)}
+  #dh-after[hidden]{display:none}
+  .dh-src a{font-weight:700;display:inline;min-height:0}
+  #dh-after .gc-muted+.gc-muted,#dh-after .next-card+.gc-muted{margin-top:var(--s3)}
+  #dh-after .next-card{margin:var(--s3) 0 0}
+  #dh-after #fb-after{margin-top:var(--s3)}
   .next-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);margin:var(--s4) 0;text-decoration:none;color:var(--ink)}
   .next-card strong{display:block;color:var(--accent)}
   .next-card span{color:var(--muted);font-size:var(--fs-sm)}
@@ -402,7 +430,7 @@ html{scroll-padding-top:60px}
     <a href="/scramble-handicap-calculator">Scramble</a>
   </nav>
 </div></header>
-<main class="gc-main">
+<main class="gc-main gc-wide">
 <h1>Golf Australia Daily Handicap</h1>
 <p class="lede dh-lede">Calculate your Daily Handicap using the current Golf Australia formula (<span class="nowrap">effective <a href="https://www.golfaustralia.com.au/news/australian-rules-of-handicapping-updated-with-launch-of-golf-australias-new-digital-platform-620524" rel="noopener">2 Oct 2025</a>)</span>. Works for 18 or 9 holes.</p>
 
@@ -410,15 +438,17 @@ html{scroll-padding-top:60px}
   <h2>Your details</h2>
   <div class="dh-grid">
     <div>
-      <label class="gc-label" for="gender">Gender</label>
-      <select class="gc-input" id="gender" onchange="calculate()">
+      <span class="gc-label" id="gender-l">Gender</span>
+      <div class="gc-seg" role="radiogroup" aria-labelledby="gender-l" id="gender-seg"><label><input type="radio" name="gender-r" value="men" checked><span>Men / Boys</span></label><label><input type="radio" name="gender-r" value="women"><span>Women / Girls</span></label></div>
+      <select class="gc-input" id="gender" hidden onchange="calculate()">
         <option value="men">Men / Boys</option>
         <option value="women">Women / Girls</option>
       </select>
     </div>
     <div>
-      <label class="gc-label" for="holes">Holes</label>
-      <select class="gc-input" id="holes" onchange="updateLabels();calculate()">
+      <span class="gc-label" id="holes-l">Holes</span>
+      <div class="gc-seg" role="radiogroup" aria-labelledby="holes-l" id="holes-seg"><label><input type="radio" name="holes-r" value="18" checked><span>18 holes</span></label><label><input type="radio" name="holes-r" value="9"><span>9 holes</span></label></div>
+      <select class="gc-input" id="holes" hidden onchange="updateLabels();calculate()">
         <option value="18">18 holes</option>
         <option value="9">9 holes</option>
       </select>
@@ -454,13 +484,17 @@ html{scroll-padding-top:60px}
   <p class="dh-note">Formula: ((GA Handicap × Slope ÷ 113) + (Scratch − Par)) × 0.93 × Consistency Factor. <a href="https://www.golf.org.au/your-handicap-has-changed/" target="_blank" rel="noopener">Golf Australia guide</a></p>
 </div>
 
+<div class="gc-r-grid">
 <div id="result" class="gc-hero dh-result" style="display:none" aria-live="polite">
   <p class="gc-kicker">Your Daily Handicap</p>
   <p class="gc-big" id="dailyOut">—</p>
   <p class="how" id="howOut"></p>
-  <p class="how">Formula: Golf Australia WHS reference guide, Edition January 2026, §3H. <a class="dh-link" href="#how-h">How it's calculated</a></p>
-  <p class="how" id="fb-after">How did the calculator go? <a class="dh-link" href="/feedback?from=daily-handicap">Send feedback</a></p>
+</div>
+<div id="dh-after" class="gc-r-side" hidden>
+  <p class="gc-muted dh-src">Formula: Golf Australia WHS reference guide, Edition January 2026, §3H. <a class="dh-link" href="#how-h">How it's calculated</a></p>
   <a class="next-card" id="sfBack" href="/stableford" hidden><strong id="sfBackT">Use this in Stableford →</strong><span>Back to your Stableford round to pick the player.</span></a>
+  <p class="gc-muted" id="fb-after">How did the calculator go? <a class="dh-link" href="/feedback?from=daily-handicap">Send feedback</a></p>
+</div>
 </div>
 
 <div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
@@ -507,6 +541,7 @@ const GA_RE = /^[+\-]?\d{1,2}(\.\d)?$/;
 let DH_EX = false, DH_CALCED = false; // v11: the Load example is not a calculation; dh_calculate is sent once per visit
 
 function updateLabels() {
+  syncSeg();
   const is9 = document.getElementById('holes').value === '9';
   document.getElementById('slopeLabel').textContent = is9 ? '9-hole Slope' : 'Slope';
   document.getElementById('scratchLabel').textContent = is9 ? '9-hole Scratch Rating' : 'Scratch Rating';
@@ -593,7 +628,7 @@ function calculate() {
   }
 
   if (!gaRaw || !slopeRaw || !scratchRaw || !parRaw || !ok || isNaN(ga) || isNaN(slope) || isNaN(scratch) || isNaN(par)) {
-    document.getElementById('result').style.display = 'none';
+    document.getElementById('result').style.display = 'none'; document.getElementById('dh-after').hidden = true;
     sfLinks(null, false);
     return;
   }
@@ -608,7 +643,7 @@ function calculate() {
   const formula = `(${gaUse} × ${slope} ÷ 113 + (${scratch} − ${par})) × 0.93 × ${cf} = ${raw.toFixed(3)} → ${display}`;
   document.getElementById('dailyOut').textContent = display;
   document.getElementById('howOut').textContent = formula;
-  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').style.display = 'block'; document.getElementById('dh-after').hidden = false;
   sfLinks(display, is9); // v14: Next step carries the result to Stableford (no &p=: Stableford asks before it sets anyone)
   if (!DH_EX && !DH_CALCED) { DH_CALCED = true; if (window.gcTrack) gcTrack('dh_calculate', 'daily-handicap'); } // anonymous: the event and the tool only, never the handicap, ratings or result
   if (window.GCGrow) { if (DH_EX) GCGrow.gear('daily-handicap'); else GCGrow.result('daily-handicap'); } // v11: gear after any result; the email card after a real one
@@ -633,6 +668,7 @@ function calculate() {
 }
 
 function loadSaved() {
+  syncSeg();
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE) || '{}');
     if (s.gender) document.getElementById('gender').value = s.gender;
@@ -650,6 +686,13 @@ function loadSaved() {
   } catch(e) {}
 }
 
+// v15: Gender and Holes are .gc-seg segmented buttons; the hidden selects stay the single source of truth (ids, saved values and ?holes=9 keep working)
+function syncSeg() { ['gender', 'holes'].forEach(function (id) { var v = document.getElementById(id).value; document.querySelectorAll('input[name="' + id + '-r"]').forEach(function (r) { r.checked = r.value === v; }); }); }
+['gender', 'holes'].forEach(function (id) {
+  var sel = document.getElementById(id);
+  sel.addEventListener('change', syncSeg);
+  document.getElementById(id + '-seg').addEventListener('change', function (e) { if (e.target.name !== id + '-r') return; sel.value = e.target.value; sel.dispatchEvent(new Event('change')); });
+});
 // v11: one-tap example = the worked example below (GA 14.2, Slope 128, Scratch 71, Par 72: men 14, women 15)
 document.getElementById('dh-example').addEventListener('click', function () {
   document.getElementById('holes').value = '18'; updateLabels();
