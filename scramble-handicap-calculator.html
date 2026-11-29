@@ -31,14 +31,14 @@
 <meta name="twitter:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
-   One accent, neutrals, 4px spacing scale, 4 font sizes (14/16/22/30),
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
    shared header nav, card, button, stepper, segmented, hero, toast, footer. */
 :root{
   --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
   --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
   --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
-  --fs-sm:14px; --fs-md:16px; --fs-lg:22px; --fs-xl:30px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
   --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
   --tap:48px;
 }
@@ -49,6 +49,7 @@ h1,h2,h3{margin:0;line-height:1.25}
 h1{font-size:var(--fs-lg)}
 h2{font-size:var(--fs-md)}
 p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
 a{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
@@ -63,10 +64,10 @@ a{color:var(--accent)}
    is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
    in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
    hidden under 360px, compact under 480px. */
-.gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
-.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
 @media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
@@ -77,10 +78,10 @@ a{color:var(--accent)}
 .gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
 .gc-stack>*+*{margin-top:var(--s3)}
 .gc-muted{color:var(--muted);font-size:var(--fs-sm)}
-.gc-label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--s1)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
 
 /* Buttons */
-.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:600;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
 .gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
 .gc-btn-ghost{background:transparent;color:var(--accent)}
@@ -92,7 +93,7 @@ a{color:var(--accent)}
 
 /* Stepper */
 .gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
-.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
 .gc-stepper.is-default input{color:var(--muted)}
@@ -101,16 +102,21 @@ a{color:var(--accent)}
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
 .gc-seg label{flex:1;position:relative}
 .gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-align:center}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
 .gc-seg label+label span{border-left:1px solid #cbd5e1}
 .gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
 .gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
 
 /* Hero result */
 .gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
-.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:600;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
-.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:800;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
 .gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
 
 /* Next-step cards */
 .gc-next{display:grid;gap:var(--s3)}
@@ -119,7 +125,7 @@ a{color:var(--accent)}
 .gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
 
 /* Toast */
-.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .gc-toast.show{opacity:1}
 
 /* Footer */
@@ -141,7 +147,7 @@ a{color:var(--accent)}
 .gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 /* v9 P4 feedback: "Send feedback" line after a result */
 .gc-fb{margin-top:var(--s3)}
-.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
 /* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
 .gc-a2hs-t,.gc-a2hs-p{margin:0}
 .gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
@@ -165,7 +171,7 @@ html{scroll-padding-top:60px}
 .gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
 .gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
 .gc-nl-err:empty{display:none}
-.gc-nl-ok{font-weight:600;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
 .gc-nl-ok:focus{outline:none}
 .gc-input[aria-invalid="true"]{border-color:var(--danger)}
 .gc-nl-card{position:relative;margin-top:var(--s3)}
@@ -182,6 +188,23 @@ html{scroll-padding-top:60px}
 .gc-gear-list strong{display:block;color:var(--accent)}
 .gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
 .gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
 </style>
 <style>
   .sc-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
@@ -196,7 +219,7 @@ html{scroll-padding-top:60px}
   .sc-player .gc-stepper input,.sc-pct .gc-stepper input{width:64px}
   .sc-pcts{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
   .sc-pct{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
-  .sc-pct>span{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}
+  .sc-pct>span{font-size:var(--fs-sm);font-weight:700;color:var(--ink-2)}
   .sc-help{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--muted)}
   .sc-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
   .sc-err:empty{display:none}
@@ -206,6 +229,8 @@ html{scroll-padding-top:60px}
   .sc-break .sc-n{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:var(--fs-md)}
   .sc-break .sc-x{opacity:.95;white-space:nowrap}
   .sc-break b{font-size:var(--fs-md);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+  .sc-method{margin-top:var(--s3)}
+  .sc-method p+p{margin-top:var(--s2)}
   .sc-sub{margin-top:var(--s2);font-size:var(--fs-sm);opacity:.95;overflow-wrap:anywhere}
   main [hidden]{display:none!important}
   .sc-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
@@ -411,7 +436,7 @@ html{scroll-padding-top:60px}
     <a href="/scramble-handicap-calculator" aria-current="page">Scramble</a>
   </nav>
 </div></header>
-<main class="gc-main">
+<main class="gc-main gc-wide">
 <div class="gc-card sc-shared" id="sc-shared" role="status"><h2 id="sc-shared-t" style="margin:0">Shared team handicap</h2><p class="gc-muted" id="sc-shared-p" style="margin-top:var(--s1)">Read-only, as entered by the sender.</p>
   <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="sc-own" style="margin-top:var(--s3)">Work out your own</button></div>
 <div class="sc-title"><h1 id="sc-h">Scramble handicap calculator</h1><button type="button" class="gc-btn gc-btn-ghost sc-own" id="btn-example">Load example</button></div>
@@ -467,13 +492,14 @@ html{scroll-padding-top:60px}
     </div></div>
 </section>
 
-<section id="result" aria-labelledby="result-h" style="margin-top:var(--s3)">
+<section id="result" class="gc-r-grid" aria-labelledby="result-h" style="margin-top:var(--s3)">
   <h2 id="result-h" class="sr-only">Team handicap</h2>
   <div class="gc-hero sc-hero" id="hero"><p class="gc-kicker">Team handicap</p><p class="gc-big">Enter 4 handicaps</p><p class="sc-sub">Each player's Course Handicap (in Australia, Daily Handicap) for the tees you play.</p></div>
-  <div class="sc-actions" id="actions" hidden>
+  <div class="sc-actions gc-share-row" id="actions" hidden>
     <button type="button" class="gc-btn gc-btn-primary" id="btn-share">Share result</button>
     <button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button>
   </div>
+  <div class="gc-muted sc-method gc-r-side" id="sc-method" hidden></div>
   <div class="gc-card gc-nl-card sc-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="scramble"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 
   <p class="gc-muted" style="margin-top:var(--s3)">Allowances are recommendations: the terms of your event decide. <a href="#how-h">How it's calculated</a></p>
@@ -757,14 +783,15 @@ function render() {
       : r.sorted.map(function (x) { return x.pct + '% \u00d7 ' + chs(x.ch); }).join(' + ') + ' = ' + fmtRaw(r.raw, dp);
     var rule = dp ? 'Rounded once, to one decimal place (the usual way for Ambrose and scramble team handicaps in Golf Australia\u2019s guide, \u00a710(A)).'
       : 'Rounded once, to the nearest whole number: .5 rounds up, and a plus handicap rounds toward zero (Rules of Handicapping, Rule 6.2a).';
-    var conv = hi ? '<p class="sc-sub">Course Handicaps (CH) = Index \u00d7 ' + s.course.sl + ' \u00f7 113 + (' + s.course.cr.toFixed(1) + ' \u2212 ' + s.course.par + '), unrounded (Rule 6.2a/1).</p>' : '';
+    var conv = hi ? '<p id="sc-conv">Course Handicaps (CH) = Index \u00d7 ' + s.course.sl + ' \u00f7 113 + (' + s.course.cr.toFixed(1) + ' \u2212 ' + s.course.par + '), unrounded (Rule 6.2a/1).</p>' : '';
     hero.innerHTML = '<p class="gc-kicker">' + (VIEW ? 'Shared \u00b7 ' : '') + esc(kick) + '</p><p class="gc-big" id="sc-result">Team handicap: <span id="sc-raw">' + fmtRaw(r.raw, dp) + '</span> \u2192 <span id="sc-out">' + fmtTeam(r.team, dp) + '</span></p>' +
       '<ol class="sc-break" id="sc-break" aria-label="Each player, lowest handicap first">' + rows + '</ol>' +
-      '<p class="sc-sub" id="sc-formula">' + formula + '.</p>' + conv + '<p class="sc-sub" id="sc-rule">' + rule + '</p>';
+      '<p class="sc-sub" id="sc-formula">' + formula + '.</p>';
+    $('sc-method').innerHTML = '<p id="sc-rule">' + rule + '</p>' + conv; // v15: method notes sit under the share row, not inside the green card
     if (!VIEW && !EXAMPLE_ON && !SENT[s.mode]) { SENT[s.mode] = true; track('scramble_calculate', s.mode); }
     if (!VIEW && window.GCGrow) { if (EXAMPLE_ON) GCGrow.gear('scramble'); else GCGrow.result('scramble'); } // gear after any own result; the email card after a real one
   }
-  $('actions').hidden = !r;
+  $('actions').hidden = !r; $('sc-method').hidden = !r;
   $('btn-example').hidden = !!VIEW || S.players.some(function (p) { return p.v != null || p.n; });
   LINK = null;
   if (r && window.GCShare) { var mine = s; GCShare.encode(pack(s, false)).then(function (code) { if (st() === mine) LINK = linkBase() + '?utm_source=share&utm_medium=link&utm_campaign=scramble#r=' + code; }); }

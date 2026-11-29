@@ -11,7 +11,7 @@ const KEY={'index.html':'home','skins.html':'skins','stableford.html':'stablefor
 for(const n of pages){const d=doc(n),a=d.querySelector('footer a[href^="/feedback"]');
   ok(`${n}: footer has a Feedback link`,!!a&&a.textContent.trim()==='Feedback'&&(KEY[n]?a.getAttribute('href')==='/feedback?from='+KEY[n]:/^\/feedback$/.test(a.getAttribute('href'))),a?a.getAttribute('href'):'none');}
 for(const [n,k] of [['skins.html','skins'],['stableford.html','stableford'],['daily-handicap.html','daily-handicap']]){const d=doc(n),a=d.querySelector('#fb-after a');
-  const inResult=a&&(a.closest('#scr-result')||a.closest('#result'));
+  const inResult=a&&(a.closest('#scr-result')||a.closest('#result')||a.closest('#dh-after'));
   ok(`${n}: "Send feedback" right after the result, with the page filled in`,!!inResult&&a.getAttribute('href')==='/feedback?from='+k);}
 const d=doc('feedback.html'),f=d.querySelector('form');
 ok('feedback form: name=feedback, POST, data-netlify="true", action /feedback-thanks',!!f&&f.getAttribute('name')==='feedback'&&f.getAttribute('method')==='POST'&&f.getAttribute('data-netlify')==='true'&&f.getAttribute('action')==='/feedback-thanks');

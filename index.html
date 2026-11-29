@@ -12,23 +12,23 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Golf Calculators – Skins, Stableford &amp; Daily Handicap (AU)</title>
-<meta name="description" content="Free golf calculators for Australian golfers: settle skins with carryovers, count Stableford points and work out your Golf Australia Daily Handicap.">
+<title>Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)</title>
+<meta name="description" content="Seven free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, scramble, Handicap Index and Daily Handicap.">
 <link rel="canonical" href="https://golfcalculators.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Golf Calculators – Skins, Stableford &amp; Daily Handicap (AU)">
-<meta property="og:description" content="Free golf calculators for Australian golfers: settle skins with carryovers, count Stableford points and work out your Golf Australia Daily Handicap.">
+<meta property="og:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
+<meta property="og:description" content="Seven free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, scramble, Handicap Index and Daily Handicap.">
 <meta property="og:url" content="https://golfcalculators.com/">
 <meta property="og:image" content="https://golfcalculators.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golf Calculators: Skins, Stableford and Daily Handicap, built for your phone. golfcalculators.com">
+<meta property="og:image:alt" content="Golf Calculators: seven golf calculators including Skins, Match play, Nassau and Stableford, built for your phone. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Golf Calculators – Skins, Stableford &amp; Daily Handicap (AU)">
-<meta name="twitter:description" content="Free golf calculators for Australian golfers: settle skins with carryovers, count Stableford points and work out your Golf Australia Daily Handicap.">
+<meta name="twitter:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
+<meta name="twitter:description" content="Seven free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, scramble, Handicap Index and Daily Handicap.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/home.png">
-<meta name="twitter:image:alt" content="Golf Calculators: Skins, Stableford and Daily Handicap, built for your phone. golfcalculators.com">
+<meta name="twitter:image:alt" content="Golf Calculators: seven golf calculators including Skins, Match play, Nassau and Stableford, built for your phone. golfcalculators.com">
 <meta name="google-site-verification" content="NdvPQyGmfWnsZmDl3yXK1pseexI_t8DYFPOClJAqC3I" />
 <script type="application/ld+json">
 {
@@ -40,14 +40,14 @@
 </script>
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
-   One accent, neutrals, 4px spacing scale, 4 font sizes (14/16/22/30),
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
    shared header nav, card, button, stepper, segmented, hero, toast, footer. */
 :root{
   --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
   --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
   --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
-  --fs-sm:14px; --fs-md:16px; --fs-lg:22px; --fs-xl:30px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
   --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
   --tap:48px;
 }
@@ -58,6 +58,7 @@ h1,h2,h3{margin:0;line-height:1.25}
 h1{font-size:var(--fs-lg)}
 h2{font-size:var(--fs-md)}
 p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
 a{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
@@ -72,10 +73,10 @@ a{color:var(--accent)}
    is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
    in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
    hidden under 360px, compact under 480px. */
-.gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
-.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
 @media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
@@ -86,10 +87,10 @@ a{color:var(--accent)}
 .gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
 .gc-stack>*+*{margin-top:var(--s3)}
 .gc-muted{color:var(--muted);font-size:var(--fs-sm)}
-.gc-label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--s1)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
 
 /* Buttons */
-.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:600;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
 .gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
 .gc-btn-ghost{background:transparent;color:var(--accent)}
@@ -101,7 +102,7 @@ a{color:var(--accent)}
 
 /* Stepper */
 .gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
-.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
 .gc-stepper.is-default input{color:var(--muted)}
@@ -110,16 +111,21 @@ a{color:var(--accent)}
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
 .gc-seg label{flex:1;position:relative}
 .gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-align:center}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
 .gc-seg label+label span{border-left:1px solid #cbd5e1}
 .gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
 .gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
 
 /* Hero result */
 .gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
-.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:600;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
-.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:800;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
 .gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
 
 /* Next-step cards */
 .gc-next{display:grid;gap:var(--s3)}
@@ -128,7 +134,7 @@ a{color:var(--accent)}
 .gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
 
 /* Toast */
-.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .gc-toast.show{opacity:1}
 
 /* Footer */
@@ -150,7 +156,7 @@ a{color:var(--accent)}
 .gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 /* v9 P4 feedback: "Send feedback" line after a result */
 .gc-fb{margin-top:var(--s3)}
-.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
 /* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
 .gc-a2hs-t,.gc-a2hs-p{margin:0}
 .gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
@@ -174,7 +180,7 @@ html{scroll-padding-top:60px}
 .gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
 .gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
 .gc-nl-err:empty{display:none}
-.gc-nl-ok{font-weight:600;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
 .gc-nl-ok:focus{outline:none}
 .gc-input[aria-invalid="true"]{border-color:var(--danger)}
 .gc-nl-card{position:relative;margin-top:var(--s3)}
@@ -191,51 +197,73 @@ html{scroll-padding-top:60px}
 .gc-gear-list strong{display:block;color:var(--accent)}
 .gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
 .gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
 </style>
 <style>
   /* Landing (v9 P1): Skins first, in the Skins hero style. */
   .lp-hero{padding:var(--s4) 0 var(--s2)}
-  .lp-kicker{font-size:var(--fs-sm);font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
-  .lp-hero h1{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.02em;margin-top:var(--s1)}
+  .lp-kicker{font-size:var(--fs-sm);font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+  .lp-hero h1{font-size:var(--fs-xl);font-weight:700;letter-spacing:-.02em;margin-top:var(--s1)}
   .lp-sub{color:var(--ink-2);margin-top:var(--s2)}
-  .lp-cta{margin-top:var(--s4);font-size:18px;min-height:56px}
+  .lp-cta{margin-top:var(--s4);font-size:var(--fs-md);min-height:56px}
   .lp-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1) var(--s3);list-style:none;margin:var(--s3) 0 0;padding:0;font-size:var(--fs-sm);color:var(--muted)}
   .lp-trust li::before{content:"\2713\00a0";color:var(--accent);font-weight:700}
   .lp-sample{margin:var(--s4) 0 0}
   .lp-sample .lp-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
   .lp-sample .lp-pay{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-lg);font-weight:700;line-height:1.3;margin-top:var(--s2)}
   .lp-sample .lp-pay+.lp-pay{margin-top:var(--s1)}
-  .lp-sample .lp-tag{flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:2px var(--s2)}
+  .lp-sample .lp-tag{flex:none;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px var(--s2)}
   .lp-sample figcaption{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2);text-align:center}
   .lp-more{margin:var(--s6) 0 var(--s3);font-size:var(--fs-md)}
   .lp-cards{display:grid;gap:var(--s3)}
   .lp-cards a{display:block;padding:var(--s4);min-height:var(--tap);background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+  .lp-cards a{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:var(--s3);align-items:start}
+  .lp-cards a>*{grid-column:2;min-width:0}
+  .lp-cards a .lp-ic{grid-column:1;grid-row:1/span 3;width:32px;height:32px;color:var(--accent)}
   .lp-cards a strong{display:block;color:var(--accent);font-size:var(--fs-md)}
   .lp-cards a span{display:block;font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s1)}
+  .lp-cards a .lp-eg{display:block;font-size:var(--fs-md);font-weight:700;color:var(--ink);margin-top:var(--s2);overflow-wrap:anywhere}
   .lp-trust li{white-space:nowrap}
-  @media (max-width:360px){.lp-trust{font-size:13px;gap:var(--s1) var(--s2)}.lp-sample .lp-pay{font-size:18px}.lp-sample .gc-kicker{font-size:12px;letter-spacing:.02em}}
+  @media (max-width:360px){.lp-trust{font-size:var(--fs-sm);gap:var(--s1) var(--s2)}.lp-sample .lp-pay{font-size:var(--fs-md)}.lp-sample .gc-kicker{font-size:12px;letter-spacing:.02em}}
   @media (min-width:560px){.lp-cards{grid-template-columns:1fr 1fr}}
   /* v11 design uplift: stronger home type, a dated sources line, How we calculate, and a wider two-column home from 900px */
-  .lp-hero h1{font-size:clamp(30px,calc(22px + 2.2vw),40px);line-height:1.15}
+  .lp-hero h1{font-size:var(--fs-xl);line-height:1.15}
   .lp-rules{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:var(--s2);margin-top:var(--s2);text-align:center;font-size:var(--fs-sm);color:var(--ink-2)}
   .lp-rules span{padding-top:var(--s2)}
-  .lp-rules a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s1);font-weight:600}
+  .lp-rules a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s1);font-weight:700}
   .lp-how{margin-top:var(--s8)}
   .lp-how h2{font-size:var(--fs-lg)}
   .lp-how p{margin-top:var(--s2);color:var(--ink-2)}
   .lp-how ul{margin:var(--s3) 0 0;padding-left:var(--s5);color:var(--ink-2)}
   .lp-how li+li{margin-top:var(--s2)}
-  .lp-how a{font-weight:600}
+  .lp-how a{font-weight:700}
   @media (min-width:900px){
     body[data-gc="home-v2"] .gc-header-in{max-width:68rem;padding:0 var(--s6)}
     .lp-main{max-width:68rem;padding:var(--s8) var(--s6) var(--s8);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s8);align-items:center}
     .lp-main>*{grid-column:1/-1}
     .lp-main>.lp-hero{grid-column:1;padding:0}
-    .lp-main>.lp-sample{grid-column:2;margin:0}
+    .lp-main>.lp-sample{grid-column:2;grid-row:1/span 2;margin:0}
+    .lp-main>.lp-rules{grid-column:1;grid-row:2;margin-top:var(--s4)}
     .lp-hero .lp-cta{width:auto;padding:0 var(--s8)}
     .lp-trust{justify-content:flex-start}
     .lp-rules{justify-content:flex-start;text-align:left}
-    .lp-sub{font-size:18px}
+    .lp-sub{font-size:var(--fs-md)}
     .lp-more{margin-top:var(--s8)}
     .lp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
     .lp-how{max-width:48rem}
@@ -321,7 +349,6 @@ html{scroll-padding-top:60px}
     <p class="lp-sub">Score skins hole by hole on your phone. When you walk off the last green, everyone knows exactly who pays whom.</p>
     <a class="gc-btn gc-btn-primary gc-btn-block lp-cta" id="lp-cta" href="/skins">Start a skins round</a>
     <ul class="lp-trust" id="lp-trust" aria-label="Why use it"><li>Free</li><li>No sign-up</li><li>Works on your phone</li></ul>
-    <p class="lp-rules" id="lp-rules"><span>These tools are for social scoring, not for submitting an official handicap score.</span> <a href="#how-we-calculate">How we calculate</a></p>
   </section>
   <figure class="lp-sample" id="lp-sample">
     <div class="gc-hero">
@@ -334,14 +361,15 @@ html{scroll-padding-top:60px}
     </div>
     <figcaption id="lp-sample-cap">Sample settle-up from a 4-ball, net skins with carryovers. Share it to the group chat in one tap.</figcaption>
   </figure>
+  <p class="lp-rules" id="lp-rules"><span>These tools are for social scoring, not for submitting an official handicap score.</span> <a href="#how-we-calculate">How we calculate</a></p>
   <h2 class="lp-more">Also for today's round</h2>
   <div class="lp-cards">
-    <a href="/stableford"><strong>Stableford Calculator →</strong><span>Points by handicap, a live leaderboard and the countback.</span></a>
-    <a href="/daily-handicap"><strong>Daily Handicap →</strong><span>Your Golf Australia Daily Handicap for today's tees (2026 formula).</span></a>
-    <a href="/handicap-calculator"><strong>Handicap Index →</strong><span>Estimate your GA Handicap from your last 20 rounds (WHS best 8 of 20).</span></a>
-    <a href="/scramble-handicap-calculator"><strong>Scramble &amp; Ambrose →</strong><span>Team handicap for 2, 3 or 4 players: USGA allowances, Ambrose ÷ 8 or your own %.</span></a>
-    <a href="/match-play-handicap-calculator"><strong>Match Play Strokes →</strong><span>Who gets how many strokes on which holes: singles, four-ball, foursomes.</span></a>
-    <a href="/nassau-calculator"><strong>Nassau →</strong><span>Front, back and overall with 2-down presses, 1v1 or 2v2. Who pays whom.</span></a>
+    <a href="/stableford"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-7h5v7M9 20V5h6v15M15 20v-10h5v10M3 20h18"/></svg><strong>Stableford Calculator →</strong><span>Points by handicap, a live leaderboard and the countback.</span><b class="lp-eg">Mel wins, 36 pts</b></a>
+    <a href="/daily-handicap"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21V3M6 4h12l-3 4.5 3 4.5H6"/></svg><strong>Daily Handicap →</strong><span>Your Golf Australia Daily Handicap for today's tees (2026 formula).</span><b class="lp-eg">Daily Handicap 14</b></a>
+    <a href="/handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg><strong>Handicap Index →</strong><span>Estimate your GA Handicap from your last 20 rounds (WHS best 8 of 20).</span><b class="lp-eg">Handicap Index 10.5</b></a>
+    <a href="/scramble-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M7 5h3l5 7-5 7H7M15 12h6"/></svg><strong>Scramble &amp; Ambrose →</strong><span>Team handicap for 2, 3 or 4 players: USGA allowances, Ambrose ÷ 8 or your own %.</span><b class="lp-eg">Team handicap 14</b></a>
+    <a href="/match-play-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg><strong>Match Play Strokes →</strong><span>Who gets how many strokes on which holes: singles, four-ball, foursomes.</span><b class="lp-eg">Strokes: Blake 7</b></a>
+    <a href="/nassau-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.5 4.5 3 4.5 1.3 4.5 3.5-2 3.5-4.5 3.5-4.5-1.5-4.5-3.5"/></svg><strong>Nassau →</strong><span>Front, back and overall with 2-down presses, 1v1 or 2v2. Who pays whom.</span><b class="lp-eg">Blake pays Alex $5</b></a>
   </div>
   <section class="lp-how" id="how-we-calculate" aria-labelledby="how-we-h">
     <h2 id="how-we-h">How we calculate</h2>
