@@ -31,14 +31,14 @@
 <meta name="twitter:image:alt" content="Nassau: Front, back and overall, with presses. Who pays whom. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
-   One accent, neutrals, 4px spacing scale, 4 font sizes (14/16/22/30),
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
    shared header nav, card, button, stepper, segmented, hero, toast, footer. */
 :root{
   --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
   --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
   --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
-  --fs-sm:14px; --fs-md:16px; --fs-lg:22px; --fs-xl:30px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
   --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
   --tap:48px;
 }
@@ -49,6 +49,7 @@ h1,h2,h3{margin:0;line-height:1.25}
 h1{font-size:var(--fs-lg)}
 h2{font-size:var(--fs-md)}
 p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
 a{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
@@ -63,10 +64,10 @@ a{color:var(--accent)}
    is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
    in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
    hidden under 360px, compact under 480px. */
-.gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
-.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
 @media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
@@ -77,10 +78,10 @@ a{color:var(--accent)}
 .gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
 .gc-stack>*+*{margin-top:var(--s3)}
 .gc-muted{color:var(--muted);font-size:var(--fs-sm)}
-.gc-label{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-bottom:var(--s1)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
 
 /* Buttons */
-.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:600;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
 .gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
 .gc-btn-ghost{background:transparent;color:var(--accent)}
@@ -92,7 +93,7 @@ a{color:var(--accent)}
 
 /* Stepper */
 .gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
-.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
 .gc-stepper.is-default input{color:var(--muted)}
@@ -101,16 +102,21 @@ a{color:var(--accent)}
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
 .gc-seg label{flex:1;position:relative}
 .gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);text-align:center}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
 .gc-seg label+label span{border-left:1px solid #cbd5e1}
 .gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
 .gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
 
 /* Hero result */
 .gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
-.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:600;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
-.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:800;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
 .gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
 
 /* Next-step cards */
 .gc-next{display:grid;gap:var(--s3)}
@@ -119,7 +125,7 @@ a{color:var(--accent)}
 .gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
 
 /* Toast */
-.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .gc-toast.show{opacity:1}
 
 /* Footer */
@@ -141,7 +147,7 @@ a{color:var(--accent)}
 .gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 /* v9 P4 feedback: "Send feedback" line after a result */
 .gc-fb{margin-top:var(--s3)}
-.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
 /* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
 .gc-a2hs-t,.gc-a2hs-p{margin:0}
 .gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
@@ -165,7 +171,7 @@ html{scroll-padding-top:60px}
 .gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
 .gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
 .gc-nl-err:empty{display:none}
-.gc-nl-ok{font-weight:600;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
 .gc-nl-ok:focus{outline:none}
 .gc-input[aria-invalid="true"]{border-color:var(--danger)}
 .gc-nl-card{position:relative;margin-top:var(--s3)}
@@ -182,6 +188,23 @@ html{scroll-padding-top:60px}
 .gc-gear-list strong{display:block;color:var(--accent)}
 .gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
 .gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
 </style>
 <style>
   .ns-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
@@ -207,11 +230,11 @@ html{scroll-padding-top:60px}
   .ns-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
   .ns-err:empty{display:none}
   details.ns-more{margin-top:var(--s4)}
-  details.ns-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent);cursor:pointer}
+  details.ns-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent);cursor:pointer}
   .ns-pctrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
   .ns-si{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
   .ns-si label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted);min-width:0}
-  .ns-si input{width:100%;min-height:44px;text-align:center;font:inherit;font-size:var(--fs-md);font-weight:600;border:1px solid #94a3b8;border-radius:var(--r-sm);padding:0}
+  .ns-si input{width:100%;min-height:44px;text-align:center;font:inherit;font-size:var(--fs-md);font-weight:700;border:1px solid #94a3b8;border-radius:var(--r-sm);padding:0}
   .ns-hero .gc-big{font-size:var(--fs-lg)}
   .ns-break{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.3)}
   .ns-break li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s2);align-items:baseline;padding:var(--s2) 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:var(--fs-sm)}
@@ -225,11 +248,11 @@ html{scroll-padding-top:60px}
   .ns-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
   .ns-tbl th,.ns-tbl td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ns-tbl thead th{font-weight:700;color:var(--ink-2)}
-  .ns-tbl th[scope=row]{font-weight:600}
+  .ns-tbl th[scope=row]{font-weight:700}
   .ns-tbl .z{color:var(--muted)}
-  .ns-tbl .s2{font-weight:800;color:var(--accent)}
+  .ns-tbl .s2{font-weight:700;color:var(--accent)}
   .ns-tbl .neg{color:var(--danger);font-weight:700}
-  .ns-tbl tfoot td,.ns-tbl tfoot th{font-weight:800;border-bottom:0}
+  .ns-tbl tfoot td,.ns-tbl tfoot th{font-weight:700;border-bottom:0}
   .ns-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
   .ns-wide{grid-column:1/-1}
   .gc-next[hidden]{display:none}
@@ -238,7 +261,7 @@ html{scroll-padding-top:60px}
   .ns-strip strong{display:block;font-size:var(--fs-lg);line-height:1.25}
   .ns-strip span{display:block;font-size:var(--fs-sm);color:var(--ink-2);margin-top:var(--s1)}
   .ns-holehead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
-  .ns-holeno{font-size:var(--fs-xl);font-weight:800;line-height:1.1;margin:0}
+  .ns-holeno{font-size:var(--fs-xl);font-weight:700;line-height:1.1;margin:0}
   .ns-progress{display:flex;gap:2px;margin-top:var(--s2)}
   .ns-progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
   .ns-progress i.done{background:var(--accent-line)}
@@ -274,7 +297,7 @@ html{scroll-padding-top:60px}
   @media (max-width:359px){.ns-player .gc-stepper input{width:48px}.ns-player .gc-stepper button{width:44px}.ns-two{grid-template-columns:1fr}.ns-si{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .ns-money{display:flex;align-items:center;gap:var(--s1);font-weight:700}
   .ns-money input{text-align:right}
-  .ns-check{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-weight:600;color:var(--ink-2)}
+  .ns-check{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-weight:700;color:var(--ink-2)}
   .ns-check input{flex:none;width:24px;height:24px;margin:0}
   .ns-team{margin:var(--s2) 0 var(--s1);font-size:var(--fs-sm);font-weight:700;color:var(--accent)}
   .ns-strip{position:sticky;top:49px;z-index:4;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:var(--s2) var(--s3)}
@@ -284,7 +307,7 @@ html{scroll-padding-top:60px}
   .ns-bets .ns-p{color:var(--ink-2)}
   .ns-news{margin:var(--s1) 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--accent)}
   .ns-news:empty{display:none}
-  .ns-hero .ns-pay{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-lg);font-weight:800;margin-top:var(--s2);overflow-wrap:anywhere}
+  .ns-hero .ns-pay{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-xl);line-height:1.2;font-weight:700;margin-top:var(--s2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums} /* v15: the pay line is the headline (32px) */
   .ns-hero .ns-pay{flex-wrap:wrap}
   .ns-hero .ns-pay span:first-child{flex:1 1 8rem;min-width:0}
   .ns-hero .ns-pay span:last-child{white-space:nowrap}
@@ -301,6 +324,7 @@ html{scroll-padding-top:60px}
   .ns-ledger .neg{color:var(--danger)}
   .ns-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
   .ns-wide{grid-column:1/-1}
+  .ns-edit{margin-top:var(--s3)}
   .ns-strip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .gc-def{color:var(--muted)}
 </style>
@@ -492,10 +516,10 @@ html{scroll-padding-top:60px}
     <a href="/scramble-handicap-calculator">Scramble</a>
   </nav>
 </div></header>
-<main class="gc-main">
+<main class="gc-main gc-wide">
 <div class="gc-card ns-shared" id="ns-shared" role="status"><h2 id="ns-shared-t" style="margin:0">Shared Nassau</h2><p class="gc-muted" id="ns-shared-p" style="margin-top:var(--s1)">Read-only, as entered by the scorer.</p>
   <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="ns-own" style="margin-top:var(--s3)">Start your own Nassau</button></div>
-<div class="ns-title"><h1 id="ns-h">Nassau Golf Calculator</h1><button type="button" class="gc-btn gc-btn-ghost ns-own" id="btn-example">Load example</button></div>
+<div class="ns-title"><h1 id="ns-h">Nassau golf calculator</h1><button type="button" class="gc-btn gc-btn-ghost ns-own" id="btn-example">Load example</button></div>
 <p class="ns-lede ns-own ns-setup">Front 9, back 9 and overall at one stake, with automatic 2-down presses. Score it hole by hole and see who pays whom.</p>
 
 <section class="gc-card ns-own ns-setup" id="entry" aria-labelledby="entry-h">
@@ -518,13 +542,14 @@ html{scroll-padding-top:60px}
     </ol>
     <p class="ns-help" id="hc-help" hidden>Net: each player's handicap for the tees you play. In Australia, enter your Daily Handicap.</p></div>
   <div class="ns-row ns-two">
-    <div><label class="gc-label" for="stake">Stake per bet</label><span class="ns-money">$<input class="gc-input" id="stake" type="text" inputmode="decimal" autocomplete="off" aria-describedby="stake-help"></span></div>
+    <div><label class="gc-label" for="stake">Stake per bet</label><span class="ns-money">$<input class="gc-input" id="stake" type="text" inputmode="decimal" autocomplete="off" aria-describedby="stake-err stake-help"></span></div>
     <div><span class="gc-label" id="net-l">Scores</span>
       <div class="gc-seg" role="radiogroup" aria-labelledby="net-l">
         <label><input type="radio" name="net" value="0" checked><span>Gross</span></label>
         <label><input type="radio" name="net" value="1"><span>Net</span></label>
       </div></div>
   </div>
+  <p class="ns-err" id="stake-err" role="alert"></p>
   <p class="ns-help" id="stake-help">Front, back and overall are each worth this, and so is every press.</p>
   <div class="ns-row"><span class="gc-label" id="game-l">Each bet is</span>
     <div class="gc-seg" role="radiogroup" aria-labelledby="game-l">
@@ -570,15 +595,15 @@ html{scroll-padding-top:60px}
   <button type="button" class="gc-btn gc-btn-ghost gc-btn-block" id="btn-settle">Settle now</button>
 </section>
 
-<section id="result" aria-labelledby="result-h" hidden>
+<section id="result" class="gc-r-grid" aria-labelledby="result-h" hidden>
   <h2 id="result-h" class="sr-only">Who pays whom</h2>
   <div class="gc-hero ns-hero" id="hero"></div>
-  <div class="gc-card ns-ledger" id="ledger"></div>
-  <div class="ns-actions" id="actions">
+  <div class="ns-actions gc-share-row" id="actions">
     <button type="button" class="gc-btn gc-btn-primary" id="btn-share">Share result</button>
     <button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button>
-    <button type="button" class="gc-btn gc-btn-secondary ns-own ns-wide" id="btn-back">← Back to the scores</button>
   </div>
+  <div class="gc-card ns-ledger gc-r-side" id="ledger"></div>
+  <div class="ns-own ns-edit" id="ns-edit"><button type="button" class="gc-btn gc-btn-secondary gc-btn-block" id="btn-back">← Back to the scores</button></div>
   <div class="gc-card gc-nl-card ns-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="nassau"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
   <p class="gc-muted" style="margin-top:var(--s3)">A Nassau is a betting game with house rules, not part of the Rules of Golf. <a href="#how-h">How it's calculated</a></p>
   <div class="gc-gear ns-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
@@ -913,7 +938,10 @@ function render() {
     $('allow-row').hidden = !s.net; $('si-row').hidden = !s.net; $('hc-help').hidden = !s.net; $('ap-agg').hidden = s.game !== 'agg';
     siGrid(s);
     var errs = Object.keys(BAD).filter(function (k) { return BAD[k]; });
-    $('err').textContent = errs.length ? BAD[errs[0]] : (!okSI(s.si) ? 'Stroke index: use each number from 1 to 18 once.' : '');
+    var others = errs.filter(function (k) { return k !== 'stake'; });
+    $('stake-err').textContent = BAD.stake || ''; // v15: the stake message sits right under the stake field (aria-describedby), not in the shared line at the foot of the form
+    if (BAD.stake) stk.setAttribute('aria-invalid', 'true'); else stk.removeAttribute('aria-invalid');
+    $('err').textContent = others.length ? BAD[others[0]] : (!okSI(s.si) ? 'Stroke index: use each number from 1 to 18 once.' : '');
     var t = thruN(s); $('btn-start').textContent = t ? (t >= 18 ? 'See the result \u2192' : 'Continue at hole ' + (t + 1) + ' \u2192') : 'Start hole 1 \u2192';
     $('btn-start').disabled = !okSI(s.si) || !!errs.length;
   }
