@@ -518,12 +518,12 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         return {h1Right:Math.round(h1.right),sampleX:Math.round(sm.x),sampleTop:Math.round(sm.top),cardTops:cards,mainW:Math.round(m.width),h1:parseFloat(getComputedStyle(document.querySelector('.lp-hero h1')).fontSize),sw:document.documentElement.scrollWidth,vw:innerWidth,
           lines:[...document.querySelectorAll('#lp-sample .lp-pay')].map(e=>e.textContent.replace(/\s+/g,' ').trim())};});
       await p.screenshot({path:path.join(OUT,'v11-p1-home-1280.png')});
-      const bad=!(r.sampleX>r.h1Right&&(r.cardTops.length===4&&new Set(r.cardTops).size===1||r.cardTops.length===6&&new Set(r.cardTops).size===2&&r.cardTops.filter(t=>t===r.cardTops[0]).length===3)&&r.mainW>=1024&&r.mainW<=1152&&r.h1>=36&&r.sw<=r.vw&&r.lines.join('|')==='Alex pays Drew $75.00|Blake pays Drew $75.00|Casey pays Drew $35.00');
+      const bad=!(r.sampleX>r.h1Right&&(r.cardTops.length===4&&new Set(r.cardTops).size===1||r.cardTops.length===6&&new Set(r.cardTops).size===2&&r.cardTops.filter(t=>t===r.cardTops[0]).length===3)&&r.mainW>=1024&&r.mainW<=1152&&r.h1>=32&&r.sw<=r.vw&&r.lines.join('|')==='Alex pays Drew $75.00|Blake pays Drew $75.00|Casey pays Drew $35.00');
       if(bad)fail=1;rows.push({name:'v11 home 1280',width:1280,home:r});
       console.log(`${gate(bad)}  v11 home @1280: two columns (sample x ${r.sampleX} > h1 right ${r.h1Right}), cards ${r.cardTops.length===6?'in two rows of 3':'in one row'} (${r.cardTops.join('/')}), main ${r.mainW}px, h1 ${r.h1}px, sample ${r.lines.length} lines`);await ctx.close();}
     for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
       await check('v11 P1 daily-handicap: example result (shared hero)',w,'/daily-handicap',async p=>{await p.click('#dh-example');await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('result').scrollIntoView({block:'start'}));},`v11-p1-dh-example-result-${sz}.png`,hgt);
-      {const p=await page(w,hgt);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await p.click('#dh-example');await p.waitForTimeout(100);const men=await p.textContent('#dailyOut');await p.selectOption('#gender','women');await p.waitForTimeout(100);const women=await p.textContent('#dailyOut');
+      {const p=await page(w,hgt);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await p.click('#dh-example');await p.waitForTimeout(100);const men=await p.textContent('#dailyOut');await p.click('#gender-seg label:has(input[value="women"])');await p.waitForTimeout(100);const women=await p.textContent('#dailyOut');
         const bad=!(men==='14'&&women==='15');if(bad)fail=1;console.log(`${gate(bad)}  v11 P1 daily-handicap Load example @${sz}: men ${men}, women ${women} (anchors 14/15)`);await p.context().close();}
     }
   }
@@ -645,7 +645,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   // reloads), the 4-link header and home rules line (screens at 375 and 320), and the Nassau 2v2 ledger with
   // 24-character names (the result column used to be one nowrap span that ran off the card at 320).
   if(/id="sfNext"/.test(fs.readFileSync(path.join(SITE,'daily-handicap.html'),'utf8'))){
-    const dh=async(p,ga,holes,scr,par)=>{await p.selectOption('#holes',holes);await p.fill('#ga',ga);await p.fill('#slope','128');await p.fill('#scratch',scr);await p.fill('#par',par);await p.waitForTimeout(100);};
+    const dh=async(p,ga,holes,scr,par)=>{await p.click(`#holes-seg label:has(input[value="${holes}"])`);await p.fill('#ga',ga);await p.fill('#slope','128');await p.fill('#scratch',scr);await p.fill('#par',par);await p.waitForTimeout(100);};
     const prompt=p=>p.evaluate(()=>{const e=document.getElementById('dh-prompt');return {shown:!e.hidden,h:(e.querySelector('h2')||{}).textContent||'',b:[...e.querySelectorAll('button')].map(x=>x.textContent.trim())};});
     const sfst=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('gc_stableford_v1')||'null'));
     const v14log=(name,bad,info)=>{if(bad)fail=1;rows.push({name:'v14 '+name,v14:info});console.log(`${gate(bad)}  v14 ${name} @375: ${info}`);};
@@ -748,6 +748,71 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       const bad=r.sw>r.vw||r.cut.length>0;if(bad)fail=1;rows.push({name:`v11 skins setup clip ${k} ${w}`,width:w,clip:r});
       console.log(`${gate(bad)}  v11 P3 skins setup (${k}) @${w}: page ${r.sw}/${r.vw}px, clipped elements ${r.cut.length}${r.cut.length?' ('+r.cut.slice(0,5).join(', ')+')':''}`);await p.context().close();}
     for(const w of [320,375])await check('v11 P3 skins setup, More options open (8 long names, From a pot)',w,'/skins',async p=>{await p.evaluate(L=>{const s=GCSkinsUI.state();s.players=L.map((n,i)=>({name:n,hcp:i===0?-10:54-i}));s.pay='pot';GCSkinsUI.show('setup');document.querySelectorAll('#scr-setup details').forEach(d=>d.open=true);document.getElementById('allow-row').scrollIntoView({block:'center'});},SKLONG8);},`v11-p3-skins-setup-allowance-${w}.png`);
+  }
+  // v15 (visual polish, PO spec 29 Nov 2026): measured on every calculator after Load example at 320, 375 and 1280, plus home.
+  //  1 hero headline >= 24px and no method essay in the hero; 2 share row order and buttons; 3 home sample fits the first screen + SAMPLE contrast;
+  //  4 tiles; 5 <=4 font sizes and <=2 weights per page; 6 desktop width and hero + first supporting card in one row; 7 DH segmented buttons, Nassau stake error.
+  if(/gc-share-row/.test(fs.readFileSync(path.join(SITE,'skins.html'),'utf8'))){
+    const WS=[[320,694],[375,812],[1280,800]];
+    const SL=[['skins','/skins'],['stableford','/stableford'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['nassau-calculator','/nassau-calculator']].filter(x=>pages.some(p=>p[1]===x[1]));
+    const v15=(name,w,bad,info)=>{if(bad)fail=1;rows.push({name:'v15 '+name,width:w,v15:info});console.log(`${gate(bad)}  v15 ${name} @${w}: ${info}`);};
+    const ctxp=async(w,h,reqs)=>{const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());const p=await ctx.newPage();if(reqs)p.on('request',q=>reqs.push(q.resourceType()+' '+q.url()));return p;};
+    const EXAMPLE=async(p,slug)=>{
+      if(slug==='daily-handicap')await p.click('#dh-example');
+      else if(slug==='skins')await p.evaluate(()=>{GCSkinsUI.loadExample();const s=GCSkinsUI.state();s.scores[1]=s.scores[1].map(v=>v+1);GCSkinsUI.show('result');});
+      else if(slug==='stableford')await p.evaluate(()=>{GCStablefordUI.loadExample();const s=GCStablefordUI.state();s.scores[1]=s.scores[1].map(v=>v+1);GCStablefordUI.show('result');});
+      else if(slug==='nassau-calculator'){await p.click('#btn-example');await p.waitForTimeout(100);if(await p.evaluate(()=>document.getElementById('result')&&document.getElementById('result').hidden))await p.click('#btn-settle').catch(()=>{});}
+      else await p.click('#btn-example');
+      await p.waitForTimeout(250);};
+    const TYPE=()=>{const vis=e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
+      const fs={},fw={};for(const e of document.querySelectorAll('body *')){if(!vis(e)||e.closest('.sr-only,script,style,noscript'))continue;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+        const s=getComputedStyle(e),z=parseFloat(s.fontSize);if(e.closest('.gc-header')&&innerWidth<560&&z<=12)continue;const k=s.fontSize;(fs[k]=fs[k]||[]).push((e.id||e.className||e.tagName)+'');fw[s.fontWeight]=1;}
+      return {sizes:Object.keys(fs).sort((a,b)=>parseFloat(a)-parseFloat(b)),weights:Object.keys(fw)};};
+    for(const [w,h] of WS){
+      for(const [slug,url] of SL){
+        const p=await ctxp(w,h);await p.goto(base+url,{waitUntil:'load'});await p.waitForTimeout(150);
+        const fresh=await p.evaluate(TYPE);
+        v15(`type scale, fresh ${slug}`,w,fresh.sizes.length>4||fresh.weights.length>2||fresh.sizes.some(x=>![12,16,22,32].includes(parseFloat(x))),`${fresh.sizes.join(',')} / weights ${fresh.weights.join(',')}`);
+        await EXAMPLE(p,slug);
+        const r=await p.evaluate(TYPE);
+        const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),vis=e=>{if(!e)return false;const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&R(e).width>0;};
+          const hero=[...document.querySelectorAll('.gc-hero')].find(vis);let max=0;if(hero)for(const e of hero.querySelectorAll('*')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;max=Math.max(max,parseFloat(getComputedStyle(e).fontSize));}
+          const row=[...document.querySelectorAll('.gc-share-row')].find(vis);const bt=row?[...row.querySelectorAll('button')].map(e=>({t:e.textContent.trim(),w:R(e).width,h:R(e).height,bg:getComputedStyle(e).backgroundColor,r:R(e).right})):[];
+          const after=['gc-nl-card','course-ask','gc-gear','fb-after'].map(i=>document.getElementById(i)).filter(vis);const order=!!hero&&(!row||(!!(hero.compareDocumentPosition(row)&4)&&after.every(e=>!!(row.compareDocumentPosition(e)&4))));
+          const main=document.querySelector('.gc-main'),hin=document.querySelector('.gc-header-in'),side=[...document.querySelectorAll('.gc-r-grid>.gc-r-side')].find(vis);
+          const sw=document.documentElement.scrollWidth;const wr=[...document.querySelectorAll('main section,main>div,.gc-card')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='auto').map(e=>e.id||e.className).slice(0,4);
+          const h1=document.querySelector('h1'),ex=document.getElementById('btn-example'),collide=h1&&vis(ex)&&!(R(ex).left>=R(h1).right-1||R(ex).top>=R(h1).bottom-1||R(ex).bottom<=R(h1).top+1||R(ex).right<=R(h1).left+1);
+          return {max,heroTxt:hero?hero.textContent.replace(/\s+/g,' '):'',row:!!row,bt,order,mainW:Math.round(R(main).width),hinW:Math.round(R(hin).width),side:!!side,sideRow:hero&&side?{dt:Math.round(Math.abs(R(hero).top-R(side).top)),right:R(side).left>=R(hero).right-1}:null,sw,vw:innerWidth,wr,collide:!!collide};});
+        v15(`hero headline >= 24px, no method essay, ${slug}`,w,m.max<24||/2024 method|Rule 6\.2a|example card/i.test(m.heroTxt),`largest ${m.max}px`);
+        v15(`type scale after Load example, ${slug}`,w,r.sizes.length>4||r.weights.length>2||r.sizes.some(x=>![12,16,22,32].includes(parseFloat(x))),`${r.sizes.join(',')} / weights ${r.weights.join(',')}`);
+        if(slug!=='daily-handicap'){const solid=c=>!/rgba\(0, 0, 0, 0\)|rgb\(255, 255, 255\)/.test(c);
+          v15(`share row: hero → row → signup/save/gear/feedback; Share solid, Copy outline; targets >= 44; fits ${slug}`,w,!m.row||!m.order||m.bt.length!==2||!solid(m.bt[0].bg)||solid(m.bt[1].bg)||m.bt.some(x=>x.w<44||x.h<44||x.r>m.vw+0.5),m.bt.map(x=>`${x.t} ${Math.round(x.w)}x${Math.round(x.h)}`).join(' | '));}
+        v15(`no sideways scroll after Load example, ${slug}`,w,m.sw>m.vw||m.wr.length>0,`${m.sw}/${m.vw}${m.wr.length?' wrappers '+m.wr.join(','):''}`);
+        if(w>=900)v15(`desktop: main and header inner >= 56rem, hero + first supporting card in one row, ${slug}`,w,m.mainW<896||m.hinW<896||!m.side||m.sideRow.dt>4||!m.sideRow.right,`main ${m.mainW}px, header ${m.hinW}px, side-by-side ${m.side?JSON.stringify(m.sideRow):'no side card'}`);
+        else if(slug!=='daily-handicap')v15(`"Load example" does not collide with the H1, ${slug}`,w,m.collide,m.collide?'overlap':'clear');
+        await p.context().close();}
+      // home
+      {const reqs=[],p=await ctxp(w,h,reqs);await p.goto(base+'/',{waitUntil:'load'});await p.waitForTimeout(200);
+        const t=await p.evaluate(TYPE);v15('type scale, home',w,t.sizes.length>4||t.weights.length>2||t.sizes.some(x=>![12,16,22,32].includes(parseFloat(x))),`${t.sizes.join(',')} / weights ${t.weights.join(',')}`);
+        const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),pc=c=>{const a=c.match(/[\d.]+/g).map(Number);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1};},lm=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);};
+          const tag=document.querySelector('.lp-tag'),fg=pc(getComputedStyle(tag).color),bg=pc(getComputedStyle(tag).backgroundColor),L=[lm(fg),lm(bg)].sort((a,b)=>b-a);
+          const ic=[...document.querySelectorAll('.lp-cards a')].map(a=>{const s=a.querySelector('svg.lp-ic'),e=a.querySelector('.lp-eg');return {w:Math.round(R(s).width),h:Math.round(R(s).height),eg:e.textContent.trim(),oneLine:R(e).height<=parseFloat(getComputedStyle(e).lineHeight||24)*1.5+1,top:Math.round(R(a).top),right:R(a).right};});
+          return {bottom:Math.round(R(document.getElementById('lp-sample')).bottom),vh:innerHeight,contrast:+((L[0]+.05)/(L[1]+.05)).toFixed(2),ic,sw:document.documentElement.scrollWidth,vw:innerWidth,rules:document.getElementById('lp-rules').textContent.replace(/\s+/g,' ').trim()};});
+        if(w<900)v15('home: the sample settle card fits the first screen (bottom edge <= innerHeight)',w,m.bottom>m.vh,`bottom ${m.bottom}px of ${m.vh}px`);
+        v15('home: SAMPLE badge contrast >= 4.5:1',w,m.contrast<4.5,`${m.contrast}:1`);
+        v15('home: social-scoring sentence exact',w,!m.rules.startsWith('These tools are for social scoring, not for submitting an official handicap score.'),'ok');
+        v15('home: six tiles, reserved 32x32 glyph, distinct one-line sample, no overflow',w,m.ic.length!==6||m.ic.some(x=>x.w!==32||x.h!==32||!x.oneLine)||new Set(m.ic.map(x=>x.eg)).size!==6||m.sw>m.vw,m.ic.map(x=>x.eg).join(' | '));
+        if(w>=900)v15('home: three tile columns at >= 900px',w,new Set(m.ic.map(x=>x.top)).size!==2,`rows at ${[...new Set(m.ic.map(x=>x.top))].join(',')}`);
+        const bad=reqs.filter(q=>/^font /.test(q)||(/^image /.test(q)&&!/favicon\.svg|og\//.test(q)));v15('home: no font request and no image request beyond the logo',w,bad.length>0,bad.length?bad.join(' ; '):'none');
+        await p.context().close();}}
+    for(const w of [320,375]){const p=await ctxp(w,w===320?694:812);await p.goto(base+'/daily-handicap',{waitUntil:'load'});
+      const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),l=[...document.querySelectorAll('#gender-seg label,#holes-seg label')].map(e=>({w:R(e).width,h:R(e).height}));const sel=[...document.querySelectorAll('select')].filter(e=>R(e).width>0);return {l,sel:sel.length,sw:document.documentElement.scrollWidth,vw:innerWidth};});
+      v15('daily handicap: Gender and Holes are segmented buttons >= 44x44, no native select',w,m.l.length!==4||m.l.some(x=>x.w<44||x.h<44)||m.sel>0||m.sw>m.vw,`${m.l.map(x=>Math.round(x.w)+'x'+Math.round(x.h)).join(' ')}; visible selects ${m.sel}`);
+      await p.click('#holes-seg label:has(input[value="9"])');await p.waitForTimeout(100);const s9=await p.evaluate(()=>[document.getElementById('holes').value,document.getElementById('slopeLabel').textContent]);
+      v15('daily handicap: tapping 9 holes switches the form',w,s9[0]!=='9'||s9[1]!=='9-hole Slope',s9.join(' / '));await p.context().close();}
+    {const p=await ctxp(375,812);await p.goto(base+'/nassau-calculator',{waitUntil:'load'});await p.fill('#stake','0');await p.press('#stake','Tab');await p.waitForTimeout(150);
+      const m=await p.evaluate(()=>{const s=document.getElementById('stake'),e=document.getElementById('stake-err'),r=e.getBoundingClientRect();return {t:e.textContent.trim(),vis:r.width>0&&r.height>0,inv:s.getAttribute('aria-invalid'),d:s.getAttribute('aria-describedby')||'',below:r.top>=s.getBoundingClientRect().bottom-1};});
+      v15('nassau: stake 0 shows "Enter a stake above $0, e.g. 5" under the field, aria-invalid, aria-describedby',375,m.t!=='Enter a stake above $0, e.g. 5'||!m.vis||m.inv!=='true'||!m.d.split(/\s+/).includes('stake-err')||!m.below,JSON.stringify(m));await p.context().close();}
   }
   await b.close();
   const lh=[];
