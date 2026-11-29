@@ -58,16 +58,19 @@ a{color:var(--accent)}
 .gc-header-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3)}
 .gc-brand{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:var(--tap);color:var(--ink);text-decoration:none}
 .gc-brand img{display:block;width:28px;height:28px;border-radius:7px}
-/* v11 wordmark: "Golf Calculators" beside the flag (system font). Stacked at 12px on phones so the three nav links
-   still fit at 375px; visually hidden under 360px (the link keeps its "Golf Calculators home" name). */
+/* v11 wordmark: "Golf Calculators" beside the flag (system font), visually hidden under 375px (the link keeps its
+   "Golf Calculators home" name). v14: four nav links (Skins, Stableford, Daily Hcp, Scramble). Under 560px the wordmark
+   is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
+   in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
+   hidden under 360px, compact under 480px. */
 .gc-word{display:block;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .gc-word span{display:block}
 .gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
 .gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 .gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
-@media (max-width:479px){.gc-header-in{padding:0 var(--s2)}.gc-nav{gap:0}.gc-nav a{padding:0 6px}}
-@media (max-width:359px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
-@media (min-width:480px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
+@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
+@media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (min-width:560px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
 
 /* Layout */
 .gc-main{max-width:640px;margin:0 auto;padding:var(--s4) var(--s4) var(--s8)}
@@ -292,7 +295,8 @@ html{scroll-padding-top:60px}
   .ns-ledger ul{list-style:none;margin:0;padding:0}
   .ns-ledger li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s2);padding:var(--s1) 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm);overflow-wrap:anywhere}
   .ns-ledger li span:first-child{flex:1 1 9rem;min-width:0}
-  .ns-ledger li span:last-child{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+  .ns-ledger li span:last-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;max-width:100%}
+  .ns-ledger li .ns-amt{white-space:nowrap} /* v14: split like the pay line: side names wrap, the amount never splits (2v2 with 24-character names at 320) */
   .ns-ledger li span:last-child{margin-left:auto}
   .ns-ledger .neg{color:var(--danger)}
   .ns-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
@@ -485,6 +489,7 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap">Daily Hcp</a>
+    <a href="/scramble-handicap-calculator">Scramble</a>
   </nav>
 </div></header>
 <main class="gc-main">
@@ -622,6 +627,7 @@ html{scroll-padding-top:60px}
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="nassau"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
 <p class="gc-footer-links"><a href="/feedback?from=nassau-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
+<p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
 </footer>
 <script data-src="/gc-share.js">/* gc-share.js: golfcalculators.com shared result links (v1, Nov 2026). Inlined verbatim into each calculator
@@ -962,8 +968,8 @@ function renderSettle(s, r) {
   var sec = [['Front nine', 0], ['Back nine', 1], ['Overall', 2]].map(function (x) {
     var list = r.bets.filter(function (b) { return b.nine === x[1]; }).sort(function (a, b) { return (a.id.length > 1) - (b.id.length > 1) || a.start - b.start; });
     return '<h3>' + x[0] + '</h3><ul>' + list.map(function (b) {
-      var res = !b.started ? 'not started' : b.win < 0 ? 'halved, $0' : sn[b.win] + ' ' + signed(s.stake);
-      return '<li><span>' + esc(betName(b)) + (b.manual ? ' (manual)' : '') + ': ' + esc(standing(s, b, sn)) + '</span><span>' + esc(res) + '</span></li>'; }).join('') + '</ul>';
+      var res = !b.started ? 'not started' : b.win < 0 ? 'halved, $0' : esc(sn[b.win]) + ' <b class="ns-amt">' + esc(signed(s.stake)) + '</b>'; // v14: HTML, escaped here
+      return '<li><span>' + esc(betName(b)) + (b.manual ? ' (manual)' : '') + ': ' + esc(standing(s, b, sn)) + '</span><span>' + (b.started && b.win >= 0 ? res : esc(res)) + '</span></li>'; }).join('') + '</ul>';
   }).join('');
   var tot = '<h3>Each player</h3><ul id="ns-bal">' + nm.map(function (x, i) { return '<li><span>' + esc(x) + '</span><span' + (r.bal[i] < 0 ? ' class="neg"' : '') + '>' + signed(r.bal[i]) + '</span></li>'; }).join('') + '</ul>' +
     (s.fmt === '2v2' ? '<p class="gc-muted">Each side\u2019s result is split equally between partners, then settled in the fewest payments.</p>' : '');

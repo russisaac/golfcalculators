@@ -77,8 +77,9 @@ const base18=save(P([['Mel',14,null],['Sam',20,null]]),{scores:{1:[5,6],2:[4,5]}
   ok('three choices: Switch to front 9, Switch to back 9, Keep 18 holes',[...pr.querySelectorAll('button')].map(txt).join('|')==='Switch to front 9|Switch to back 9|Keep 18 holes');
   ok('it explains what "Keep 18 holes" does',/If you keep 18 holes, 7 is saved as Sam’s 9-hole Daily Handicap for 9-hole rounds, and this round still uses the 18-hole one\./.test(txt(pr)));
   ok('focus moves to the question',h.d.activeElement===pr.querySelector('h2'));
-  ok('the ?dh= query is removed from the address',h.w.location.search==='');
+  ok('v14: the ?dh= query stays until the question is answered (a reload asks again)',h.w.location.search==='?dh=7&holes=9&p=1');
   click(h,'button[data-dhr=keep]');
+  ok('v14: …and is removed once it is answered',h.w.location.search==='');
   ok('Keep 18 holes: round stays 18, Sam\'s 9-hole DH saved as 7, 18-hole DH 20 untouched, field still 20',st(h).round==='18'&&st(h).players[1].hcp9===7&&st(h).players[1].hcp===20&&h.$('ph1').value==='20'&&pr.hidden);
   ok('…with a toast saying so',txt(h.$('toast'))==='Sam: 9-hole DH 7 saved for 9-hole rounds; this round uses 20',txt(h.$('toast')));
 }

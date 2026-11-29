@@ -250,8 +250,9 @@ const two=n=>Array(n).fill(2);const mod=(a,ch)=>{a=a.slice();for(const k in ch)a
  const st=h.w.localStorage.getItem('gc_stableford_v1');
  const h2=open({url:URL+'?dh=%2B2',storage:{gc_stableford_v1:st}});
  ok('back from DH with ?dh=+2: asks which player',!h2.$('dh-prompt').hidden&&/Use Daily Handicap \+2 for:/.test(txt(h2.$('dh-prompt')))&&h2.d.querySelectorAll('#dh-prompt button[data-dh]').length===5);
- ok('the ?dh= query is removed from the address',h2.w.location.search==='');
+ ok('v14: the ?dh= offer stays in the address until it is used or dismissed (survives a reload)',h2.w.location.search==='?dh=%2B2');
  click(h2,'#dh-prompt button[data-dh="2"]');
+ ok('v14: …picking a player cleans the address',h2.w.location.search==='');
  ok('picking Player 3 sets +2, shows the plus note and a toast',h2.w.GCStablefordUI.state().players[2].hcp===-2&&h2.$('ph2').value==='+2'&&txt(h2.$('hn2'))==='Plus 2 (+2): gives back 2 strokes, starting at the highest stroke index'&&txt(h2.$('toast'))==='Player 3: Daily Handicap +2'&&h2.$('dh-prompt').hidden);
  const d1=boot(path.join(SITE,'daily-handicap.html'),{url:'https://golfcalculators.com/daily-handicap?from=stableford'});
  d1.set('ga','14.2');d1.set('slope','128');d1.set('scratch','71');d1.set('par','72');
