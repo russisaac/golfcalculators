@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Seven calculators: Skins, Match play, Nassau, Stableford and more, built for your phone.",
+    "value": "Eight calculators: Skins, Match play, Nassau, Wolf and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Seven free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, scramble, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: seven golf calculators including Skins, Match play, Nassau and Stableford, built for your phone. golfcalculators.com",
+    "ogDescription": "Eight free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, Wolf, scramble, Handicap Index and Daily Handicap.",
+    "alt": "Golf Calculators: eight golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -93,6 +93,18 @@
     "ogTitle": "Nassau Golf Calculator – Presses, 1v1 & 2v2 Better Ball",
     "ogDescription": "Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.",
     "alt": "Nassau: Front, back and overall, with presses. Who pays whom. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "wolf-golf-calculator",
+    "file": "wolf-golf-calculator.html",
+    "url": "https://golfcalculators.com/wolf-golf-calculator",
+    "kicker": "Free golf calculator",
+    "title": "Wolf",
+    "value": "3 to 5 players, Lone and Blind Wolf. Who pays whom.",
+    "ogTitle": "Wolf Golf Calculator – Lone Wolf, Blind Wolf & Who Pays Whom",
+    "ogDescription": "Score Wolf for 3, 4 or 5 players: Partner, Lone and Blind Wolf, best ball, carry and catch-up, then who pays whom in the fewest payments.",
+    "alt": "Wolf: 3 to 5 players, Lone and Blind Wolf. Who pays whom. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
