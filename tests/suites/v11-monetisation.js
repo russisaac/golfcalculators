@@ -13,6 +13,7 @@ const pages=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')).sort();
 const TOOLS={'skins.html':'skins','stableford.html':'stableford','daily-handicap.html':'daily-handicap','handicap-calculator.html':'handicap'};
 if(fs.existsSync(path.join(SITE,'scramble-handicap-calculator.html')))TOOLS['scramble-handicap-calculator.html']='scramble'; // v12
 if(fs.existsSync(path.join(SITE,'nassau-calculator.html'))){TOOLS['match-play-handicap-calculator.html']='matchplay';TOOLS['nassau-calculator.html']='nassau';} // v13
+if(fs.existsSync(path.join(SITE,'wolf-golf-calculator.html')))TOOLS['wolf-golf-calculator.html']='wolf'; // v16
 const grow=rd('gc-grow.js'),affSrc=rd('affiliates.json'),aff=JSON.parse(affSrc);
 const EMAIL='golfer.test+v11@example.com';
 // ---- static markup ----
@@ -60,8 +61,9 @@ function realResult(h,n){
   else if(n==='scramble-handicap-calculator.html'){['14','8','22','30'].forEach((v,i)=>h.set('ph'+i,v));}
   else if(n==='match-play-handicap-calculator.html'){['14','8'].forEach((v,i)=>h.set('ph'+i,v));} // v13
   else if(n==='nassau-calculator.html'){h.$('btn-start').click();h.$('btn-next').click();h.$('btn-settle').click();} // v13: one hole scored, then Settle now
+  else if(n==='wolf-golf-calculator.html'){h.$('btn-start').click();const c=h.d.querySelector('#call-alone input[value="5"]');c.checked=true;h.fire(c,'change');h.$('btn-next').click();h.$('btn-settle').click();} // v16: Lone Wolf on hole 1, then Settle now
   else{for(const sc of ['92','95','90']){h.$('score').value=sc;h.$('cr').value='71.3';h.$('sl').value='129';h.$('btn-add').click();}}}
-function example(h,n){if(n==='daily-handicap.html')h.$('dh-example').click();else if(n==='handicap-calculator.html'||n==='scramble-handicap-calculator.html'||n==='match-play-handicap-calculator.html'||n==='nassau-calculator.html')h.$('btn-example').click();else h.w[n==='skins.html'?'GCSkinsUI':'GCStablefordUI'].loadExample();}
+function example(h,n){if(n==='daily-handicap.html')h.$('dh-example').click();else if(n==='handicap-calculator.html'||n==='scramble-handicap-calculator.html'||n==='match-play-handicap-calculator.html'||n==='nassau-calculator.html'||n==='wolf-golf-calculator.html')h.$('btn-example').click();else h.w[n==='skins.html'?'GCSkinsUI':'GCStablefordUI'].loadExample();}
 const visible=e=>!!e&&!e.hidden&&!e.closest('[hidden]');
 (async()=>{
 for(const [n,tool] of Object.entries(TOOLS)){
@@ -90,7 +92,7 @@ for(const [n,tool] of Object.entries(TOOLS)){
    ok(`${n}: email_signup {tool:"${tool}"} sent once`,evs(h).filter(a=>a[1]==='email_signup').length===1&&JSON.stringify(evs(h).find(a=>a[1]==='email_signup')[2])===JSON.stringify({tool}));
    const store=JSON.stringify({...h.w.localStorage})+JSON.stringify({...h.w.sessionStorage});
    ok(`${n}: the address is nowhere but the POST body: not in GA, the URL, localStorage or sessionStorage`,!JSON.stringify(dl(h)).includes('example.com')&&!h.w.location.href.includes('example')&&!store.includes('example.com')&&!store.includes('golfer'));
-   ok(`${n}: dataLayer events are only known names with {tool} (+item for affiliate_click; v12 scramble_calculate: {mode} only)`,evs(h).every(a=>a.length===3&&(a[1]==='scramble_calculate'?Object.keys(a[2]).join()==='mode'&&['usga','ambrose','custom'].includes(a[2].mode):a[1]==='matchplay_calculate'?Object.keys(a[2]).join()==='format'&&['singles','fourball-match','foursomes','fourball-stroke'].includes(a[2].format):a[1]==='nassau_settle'?Object.keys(a[2]).join()==='format'&&['1v1','2v2'].includes(a[2].format):typeof a[2].tool==='string'&&Object.keys(a[2]).every(k=>k==='tool'||((k==='item'||k==='store')&&a[1]==='affiliate_click')))));}
+   ok(`${n}: dataLayer events are only known names with {tool} (+item for affiliate_click; v12 scramble_calculate: {mode} only)`,evs(h).every(a=>a.length===3&&(a[1]==='scramble_calculate'?Object.keys(a[2]).join()==='mode'&&['usga','ambrose','custom'].includes(a[2].mode):a[1]==='matchplay_calculate'?Object.keys(a[2]).join()==='format'&&['singles','fourball-match','foursomes','fourball-stroke'].includes(a[2].format):a[1]==='nassau_settle'?Object.keys(a[2]).join()==='format'&&['1v1','2v2'].includes(a[2].format):a[1]==='wolf_settle'?Object.keys(a[2]).join()==='players'&&['3','4','5'].includes(a[2].players):typeof a[2].tool==='string'&&Object.keys(a[2]).every(k=>k==='tool'||((k==='item'||k==='store')&&a[1]==='affiliate_click')))));}
   {const h=make(n,{session:{gc_nl_shown_v1:'1'}});realResult(h,n);ok(`${n}: already shown this session: no card`,h.$('gc-nl-card').hidden);}
   {const h=make(n,{storage:{gc_nl_done_v1:'1'}});realResult(h,n);ok(`${n}: already signed up: no card`,h.$('gc-nl-card').hidden);}
   {const h=make(n);realResult(h,n);h.$('gc-nl-card').querySelector('.gc-nl-x').click();

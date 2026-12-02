@@ -6,7 +6,7 @@ const rd=n=>fs.readFileSync(path.join(SITE,n),'utf8');const doc=n=>new JSDOM(rd(
 const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
 const zip=w=>{w.CompressionStream=CompressionStream;w.DecompressionStream=DecompressionStream;};
 const tick=(ms=30)=>new Promise(r=>setTimeout(r,ms));
-const CALC=['skins','stableford','daily-handicap','handicap-calculator','scramble-handicap-calculator','match-play-handicap-calculator','nassau-calculator'];
+const CALC=['skins','stableford','daily-handicap','handicap-calculator','scramble-handicap-calculator','match-play-handicap-calculator','nassau-calculator','wolf-golf-calculator'];
 const css=rd('gc.css');const tok=k=>(css.match(new RegExp('--'+k+':\\s*([^;}]+)'))||[])[1];
 (async()=>{
 // ---- 1. one result-card language ----
@@ -47,8 +47,8 @@ for(const n of CALC.filter(x=>x!=='daily-handicap')){
  ok('social-scoring sentence exact, on home, now under the sample (after the sample card, before the tool tiles)',norm(d.querySelector('#lp-rules span').textContent)===sentence&&!!(d.getElementById('lp-sample').compareDocumentPosition(d.getElementById('lp-rules'))&4)&&!!(d.getElementById('lp-rules').compareDocumentPosition(d.querySelector('.lp-cards'))&4));
  ok('home keeps "Playing today?", the skins CTA and the trust ticks',norm(d.querySelector('h1').textContent)==='Playing today?'&&d.getElementById('lp-cta').getAttribute('href')==='/skins'&&d.querySelectorAll('#lp-trust li').length===3);
  const cards=[...d.querySelectorAll('.lp-cards a')];const eg=cards.map(a=>norm((a.querySelector('.lp-eg')||{}).textContent));
- ok('six tool tiles, each with a reserved 32×32 inline SVG glyph (decorative) and no <img>',cards.length===6&&cards.every(a=>{const s=a.querySelector('svg.lp-ic');return s&&s.getAttribute('width')==='32'&&s.getAttribute('height')==='32'&&s.getAttribute('aria-hidden')==='true'&&!a.querySelector('img');}));
- ok('each tile has a distinct one-line sample outcome',new Set(eg).size===6&&eg.every(t=>t.length>8&&t.length<40),eg.join(' | '));
+ ok('seven tool tiles (v16: + Wolf), each with a reserved 32×32 inline SVG glyph (decorative) and no <img>',cards.length===7&&cards.every(a=>{const s=a.querySelector('svg.lp-ic');return s&&s.getAttribute('width')==='32'&&s.getAttribute('height')==='32'&&s.getAttribute('aria-hidden')==='true'&&!a.querySelector('img');}));
+ ok('each tile has a distinct one-line sample outcome',new Set(eg).size===7&&eg.every(t=>t.length>8&&t.length<40),eg.join(' | '));
  ok('the sample outcomes are the calculators\' own anchors (Nassau E1, match play Blake 7, scramble 14, Daily Handicap 14, Index 10.5, Stableford Mel 36)',['Blake pays Alex $5','Strokes: Blake 7','Team handicap 14','Daily Handicap 14','Handicap Index 10.5','Mel wins, 36 pts'].every(x=>eg.includes(x)));
  ok('no webfont and no new image request on home (no @font-face, no font link, no <img> besides the logo)',!/@font-face|fonts\.g/.test(src)&&[...d.querySelectorAll('img')].every(i=>/favicon\.svg$/.test(i.getAttribute('src'))));
  const meta=(a,k)=>(d.querySelector(`meta[${a}="${k}"]`)||{getAttribute:()=>''}).getAttribute('content');
