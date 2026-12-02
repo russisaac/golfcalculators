@@ -31,6 +31,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   base=base.replace(/\/$/,'');
   console.log(`browser checks: ${base} · pages ${pages.map(p=>p[1]).join(' ')} · mode ${CI?'ci':'strict'} · out ${OUT}`);
   const b=await chromium.launch({executablePath:CHROME,args:['--no-sandbox']});
+  {const nc=b.newContext.bind(b);b.newContext=async o=>{const c=await nc(o);c.setDefaultNavigationTimeout(120000);c.setDefaultTimeout(60000);return c;};} // v16: a slow box must not abort a 20-minute run on one 30 s navigation
   const rows=[];
   // Netlify injects a feedback drawer (/.netlify/scripts/cdp, a fixed iframe) into Deploy Preview URLs only;
   // block it so previews are tested as production serves them.
@@ -518,9 +519,9 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         return {h1Right:Math.round(h1.right),sampleX:Math.round(sm.x),sampleTop:Math.round(sm.top),cardTops:cards,mainW:Math.round(m.width),h1:parseFloat(getComputedStyle(document.querySelector('.lp-hero h1')).fontSize),sw:document.documentElement.scrollWidth,vw:innerWidth,
           lines:[...document.querySelectorAll('#lp-sample .lp-pay')].map(e=>e.textContent.replace(/\s+/g,' ').trim())};});
       await p.screenshot({path:path.join(OUT,'v11-p1-home-1280.png')});
-      const bad=!(r.sampleX>r.h1Right&&(r.cardTops.length===4&&new Set(r.cardTops).size===1||r.cardTops.length===6&&new Set(r.cardTops).size===2&&r.cardTops.filter(t=>t===r.cardTops[0]).length===3)&&r.mainW>=1024&&r.mainW<=1152&&r.h1>=32&&r.sw<=r.vw&&r.lines.join('|')==='Alex pays Drew $75.00|Blake pays Drew $75.00|Casey pays Drew $35.00');
+      const bad=!(r.sampleX>r.h1Right&&(r.cardTops.length===4&&new Set(r.cardTops).size===1||r.cardTops.length===6&&new Set(r.cardTops).size===2&&r.cardTops.filter(t=>t===r.cardTops[0]).length===3||r.cardTops.length===7&&new Set(r.cardTops).size===3&&r.cardTops.filter(t=>t===r.cardTops[0]).length===3)&&r.mainW>=1024&&r.mainW<=1152&&r.h1>=32&&r.sw<=r.vw&&r.lines.join('|')==='Alex pays Drew $75.00|Blake pays Drew $75.00|Casey pays Drew $35.00');
       if(bad)fail=1;rows.push({name:'v11 home 1280',width:1280,home:r});
-      console.log(`${gate(bad)}  v11 home @1280: two columns (sample x ${r.sampleX} > h1 right ${r.h1Right}), cards ${r.cardTops.length===6?'in two rows of 3':'in one row'} (${r.cardTops.join('/')}), main ${r.mainW}px, h1 ${r.h1}px, sample ${r.lines.length} lines`);await ctx.close();}
+      console.log(`${gate(bad)}  v11 home @1280: two columns (sample x ${r.sampleX} > h1 right ${r.h1Right}), cards ${r.cardTops.length===7?'in rows of 3, 3 and 1 (v16)':r.cardTops.length===6?'in two rows of 3':'in one row'} (${r.cardTops.join('/')}), main ${r.mainW}px, h1 ${r.h1}px, sample ${r.lines.length} lines`);await ctx.close();}
     for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
       await check('v11 P1 daily-handicap: example result (shared hero)',w,'/daily-handicap',async p=>{await p.click('#dh-example');await p.waitForTimeout(400);await p.evaluate(()=>document.getElementById('result').scrollIntoView({block:'start'}));},`v11-p1-dh-example-result-${sz}.png`,hgt);
       {const p=await page(w,hgt);await p.goto(base+'/daily-handicap',{waitUntil:'load'});await p.click('#dh-example');await p.waitForTimeout(100);const men=await p.textContent('#dailyOut');await p.click('#gender-seg label:has(input[value="women"])');await p.waitForTimeout(100);const women=await p.textContent('#dailyOut');
@@ -703,21 +704,51 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         const bad=!r.shown||r.n>0||r.amts<1||r.split>0||r.sw>r.vw||!/^Bartholomew-Fitzgerald-X & Christopher-Thompson-Lee \+\$/.test(r.eg);if(bad)fail=1;rows.push({name:`v14 nassau 2v2 ledger ${sz}`,v14:r});
         console.log(`${gate(bad)}  v14 nassau 2v2 ledger @${sz}: "${r.eg}", ${r.amts} amounts (split over lines ${r.split}), elements past the card ${r.n}${r.n?' ('+r.out.join(', ')+')':''}, page ${r.sw}/${r.vw}px`);await p.context().close();}}
   }
+  const WFSH='/wolf-golf-calculator?utm_source=share&utm_medium=link&utm_campaign=wolf#r=1.'+Buffer.from(JSON.stringify({v:1,n:4,nm:['Alex','Blake','Casey','Drew'],hl:18,st:5,rt:[1,2,3],cy:0,cu:1,net:0,sc:{1:[5,4,5,6],2:[5,3,4,4],3:[5,4,3,5],4:[4,5,4,5]},cl:{1:1,2:5,3:6,4:0}})).toString('base64url'); // v16: the Wolf Load example
+  // v16 (Wolf, PO spec 3 Dec 2026): 5 players with 24-character names at 375x812, 320x568 (and 1280 for the settle): setup, a Lone hole, the
+  // settle (W6: Alex Lone beats four players, hero + ledger), and the shared view; plus a 4-player 18-hole round at 375 played hole by hole.
+  if(pages.some(p=>p[0]==='wolf-golf-calculator')){const U='/wolf-golf-calculator',L5=['Bartholomew-Fitzgerald-X','Christopher-Thompson-Lee','Maximilian-Worthington-Q','Alexandra-Pemberton-Hale','Wilhelmina-Featherstone-Z'];
+    const setup5=async p=>{await p.evaluate(L=>{const r=document.querySelector('input[name=np][value="5"]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));
+      L.forEach((n,i)=>{const e=document.getElementById('pn'+i);e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));});},L5);await p.waitForTimeout(100);};
+    const hole=async(p,call,sc)=>{await p.evaluate(([call,sc])=>{const c=document.querySelector(`input[name=call][value="${call}"]`);c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));sc.forEach((x,k)=>{const e=document.getElementById('sc'+k);e.value=String(x);e.dispatchEvent(new Event('input',{bubbles:true}));});document.getElementById('btn-next').click();},[call,sc]);await p.waitForTimeout(15);};
+    const round5=async p=>{await setup5(p);await p.click('#btn-start');await hole(p,5,[3,4,4,4,4]);for(let h=2;h<=15;h++)await hole(p,5,[4,4,4,4,4]);for(let h=16;h<=18;h++)await hole(p,5,[4,4,4,4,4]);};
+    const fits=()=>{const R=e=>e.getBoundingClientRect(),out=[];for(const id of ['hero','ledger']){const c=document.getElementById(id),cb=R(c);for(const e of c.querySelectorAll('*')){const b=R(e);if(b.width&&(b.right>cb.right+1||b.left<cb.left-1))out.push(id+':'+(e.className||e.tagName)+' '+Math.round(b.right)+'>'+Math.round(cb.right));}}
+      const pays=[...document.querySelectorAll('#hero .wf-pay')].map(x=>x.textContent.trim().replace(/\s+/g,' '));return {out,pays,sw:document.documentElement.scrollWidth,vw:innerWidth,hero:parseFloat(getComputedStyle(document.querySelector('#hero .wf-pay')).fontSize)};};
+    const v16=(name,sz,bad,info)=>{if(bad)fail=1;rows.push({name:'v16 '+name+' '+sz,v16:info});console.log(`${gate(bad)}  v16 ${name} @${sz}: ${info}`);};
+    for(const [w,hgt] of [[375,812],[320,568],[1280,800]]){const sz=`${w}x${hgt}`;
+      if(w<900){
+        await check('v16 wolf: setup, 5 players, 24-char names',w,U,async p=>{await setup5(p);},`v16-wolf-setup5-${sz}.png`,hgt);
+        await check('v16 wolf: play (hole 1, 5 players, 24-char names)',w,U,async p=>{await setup5(p);await p.click('#btn-start');await p.click('#call-alone label:first-child');},`v16-wolf-play5-${sz}.png`,hgt);
+        await check('v16 wolf: shared #r= view (Load example)',w,WFSH,null,`v16-wolf-shared-${sz}.png`,hgt);}
+      await check('v16 wolf: settle W6-style, 5 players, 24-char names',w,U,async p=>{await round5(p);await p.evaluate(()=>window.scrollTo(0,0));},`v16-wolf-settle5-${sz}.png`,hgt);
+      {const p=await page(w,hgt);await p.goto(base+U,{waitUntil:'load'});await round5(p);const r=await p.evaluate(fits);
+        v16('wolf 5 players, 24-char names: hero and ledger fit their cards, no sideways scroll, pay-line font >= 24px',sz,r.out.length>0||r.sw>r.vw||r.hero<24||r.pays.length!==4,`${r.pays.length} pay lines (e.g. "${r.pays[0]}"), ${r.out.length} elements past a card${r.out.length?' ('+r.out.slice(0,4).join(', ')+')':''}, page ${r.sw}/${r.vw}px, pay font ${r.hero}px`);await p.context().close();}}
+    // 4 players x 18 holes at 375x812: the whole round is played with the Load-example names, each hole needing one call, scores and Next
+    {const p=await page(375,812);const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(base+U,{waitUntil:'load'});
+      await p.evaluate(()=>{['Alex','Blake','Casey','Drew'].forEach((n,i)=>{const e=document.getElementById('pn'+i);e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}));});});await p.click('#btn-start');
+      const per=[];let strip7='';
+      for(let h=1;h<=18;h++){const m=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),n=document.getElementById('btn-next'),sc=document.getElementById('scores'),hd=document.querySelector('.gc-header').getBoundingClientRect();return {nextBottom:Math.round(R(n).bottom+scrollY),top:Math.round(R(document.getElementById('play')).top+scrollY),scoresH:Math.round(R(sc).height),line:document.getElementById('wf-wolfline').textContent,vh:innerHeight,tap:Math.round(R(n).height)};});
+        per.push(m);if(h===7)strip7=m.line;await hole(p,h%2||h>16?5:0,[4,4,4,4]);}
+      const worst=Math.max(...per.map(m=>m.nextBottom-m.top)),vh=per[0].vh;
+      v16('wolf 4 players x 18 holes played at 375x812 (a call, four scores, Next per hole): Next within two screens of the card top, hole 7 strip text, no JS errors',375,worst>vh*2||strip7!=='Hole 7: Casey is Wolf, tees off last.'||errs.length>0||per.some(m=>m.tap<44),`card top to Next at most ${worst}px (${(worst/vh).toFixed(2)} screens of ${vh}px), hole 7 "${strip7}", Next ${per[0].tap}px tall, ${errs.length} JS errors`);
+      await p.context().close();}
+  }
   // v11 P2 monetisation: the email card after a real result and the gear block on each calculator, the footer signup,
   // its error and success states (fetch stubbed: nothing is posted from a test), at 375x812 and 320x568, with axe and fit.
   if(fs.existsSync(path.join(SITE,'gc-grow.js'))){
     const real={skins:"(()=>{const U=GCSkinsUI;U.loadExample();const s=U.state();s.scores[1]=s.scores[1].map(v=>v+1);U.show('result');})()",
       stableford:"(()=>{const U=GCStablefordUI;U.loadExample();const s=U.state();s.scores[1]=s.scores[1].map(v=>v+1);U.show('result');})()",
       'daily-handicap':null,'handicap-calculator':null,'scramble-handicap-calculator':null,'match-play-handicap-calculator':null,
-      'nassau-calculator':null};
+      'nassau-calculator':null,'wolf-golf-calculator':null};
     const result=async(p,t)=>{if(real[t])await p.evaluate(real[t]);else if(t==='daily-handicap'){await p.fill('#ga','12.4');await p.fill('#slope','131');await p.fill('#scratch','70.5');await p.fill('#par','72');}
       else if(t==='nassau-calculator'){await p.click('#btn-start');await p.click('#btn-next');await p.click('#btn-settle');}
+      else if(t==='wolf-golf-calculator'){await p.click('#btn-start');await p.click('#call-alone label:first-child');await p.click('#btn-next');await p.click('#btn-settle');}
       else if(t==='match-play-handicap-calculator'){await p.fill('#ph0','14');await p.fill('#ph1','8');}
       else if(t==='scramble-handicap-calculator'){for(const [i,v] of [[0,'14'],[1,'8'],[2,'22'],[3,'30']])await p.fill('#ph'+i,v);}
       else{for(const sc of ['92','95','90']){await p.fill('#score',sc);await p.fill('#cr','71.3');await p.fill('#sl','129');await p.click('#btn-add');}}await p.waitForTimeout(150);};
     const stub=async p=>{await p.evaluate(()=>{window.fetch=()=>Promise.resolve({ok:true,status:200});});};
     for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
-      for(const t of ['skins','stableford','daily-handicap','handicap-calculator'].concat(['scramble-handicap-calculator','match-play-handicap-calculator','nassau-calculator'].filter(n=>pages.some(p=>p[0]===n)))){
+      for(const t of ['skins','stableford','daily-handicap','handicap-calculator'].concat(['scramble-handicap-calculator','match-play-handicap-calculator','nassau-calculator','wolf-golf-calculator'].filter(n=>pages.some(p=>p[0]===n)))){
         await check(`v11 P2 ${t}: email card after a real result`,w,'/'+t,async p=>{await result(p,t);await p.evaluate(()=>document.getElementById('gc-nl-card').scrollIntoView({block:'center'}));},`v11-p2-${t}-email-card-${sz}.png`,hgt);
         await check(`v11 P2 ${t}: gear for this game`,w,'/'+t,async p=>{await result(p,t);await p.evaluate(()=>document.getElementById('gc-gear').scrollIntoView({block:'center'}));},`v11-p2-${t}-gear-${sz}.png`,hgt);
         const p=await page(w,hgt);await p.goto(base+'/'+t,{waitUntil:'load'});await result(p,t);
@@ -754,7 +785,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   //  4 tiles; 5 <=4 font sizes and <=2 weights per page; 6 desktop width and hero + first supporting card in one row; 7 DH segmented buttons, Nassau stake error.
   if(/gc-share-row/.test(fs.readFileSync(path.join(SITE,'skins.html'),'utf8'))){
     const WS=[[320,694],[375,812],[1280,800]];
-    const SL=[['skins','/skins'],['stableford','/stableford'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['nassau-calculator','/nassau-calculator']].filter(x=>pages.some(p=>p[1]===x[1]));
+    const SL=[['skins','/skins'],['stableford','/stableford'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['nassau-calculator','/nassau-calculator'],['wolf-golf-calculator','/wolf-golf-calculator']].filter(x=>pages.some(p=>p[1]===x[1]));
     const v15=(name,w,bad,info)=>{if(bad)fail=1;rows.push({name:'v15 '+name,width:w,v15:info});console.log(`${gate(bad)}  v15 ${name} @${w}: ${info}`);};
     const ctxp=async(w,h,reqs)=>{const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());const p=await ctx.newPage();if(reqs)p.on('request',q=>reqs.push(q.resourceType()+' '+q.url()));return p;};
     const EXAMPLE=async(p,slug)=>{
@@ -801,8 +832,8 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
         if(w<900)v15('home: the sample settle card fits the first screen (bottom edge <= innerHeight)',w,m.bottom>m.vh,`bottom ${m.bottom}px of ${m.vh}px`);
         v15('home: SAMPLE badge contrast >= 4.5:1',w,m.contrast<4.5,`${m.contrast}:1`);
         v15('home: social-scoring sentence exact',w,!m.rules.startsWith('These tools are for social scoring, not for submitting an official handicap score.'),'ok');
-        v15('home: six tiles, reserved 32x32 glyph, distinct one-line sample, no overflow',w,m.ic.length!==6||m.ic.some(x=>x.w!==32||x.h!==32||!x.oneLine)||new Set(m.ic.map(x=>x.eg)).size!==6||m.sw>m.vw,m.ic.map(x=>x.eg).join(' | '));
-        if(w>=900)v15('home: three tile columns at >= 900px',w,new Set(m.ic.map(x=>x.top)).size!==2,`rows at ${[...new Set(m.ic.map(x=>x.top))].join(',')}`);
+        v15('home: seven tiles (v16: + Wolf), reserved 32x32 glyph, distinct one-line sample, no overflow',w,m.ic.length!==7||m.ic.some(x=>x.w!==32||x.h!==32||!x.oneLine)||new Set(m.ic.map(x=>x.eg)).size!==7||m.sw>m.vw,m.ic.map(x=>x.eg).join(' | '));
+        if(w>=900)v15('home: three tile columns at >= 900px (7 tiles = 3 rows)',w,new Set(m.ic.map(x=>x.top)).size!==3,`rows at ${[...new Set(m.ic.map(x=>x.top))].join(',')}`);
         const bad=reqs.filter(q=>/^font /.test(q)||(/^image /.test(q)&&!/favicon\.svg|og\//.test(q)));v15('home: no font request and no image request beyond the logo',w,bad.length>0,bad.length?bad.join(' ; '):'none');
         await p.context().close();}}
     for(const w of [320,375]){const p=await ctxp(w,w===320?694:812);await p.goto(base+'/daily-handicap',{waitUntil:'load'});
@@ -819,8 +850,8 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   // the Stableford example as a shared result link (same bytes the page writes; share-link design §3 sample)
   const SHARED='/stableford#r=1z.TY7BSsNQFER_Rc76Cibvzk19uy66EVy5DFk801QLKQ2tSEH899JHEWc1zDCH-eGb3BhfZM47jJHM5lIOyzw9jOW0xTiRaVYYF_KTsZRb4J7knlx_BuO8J6PUdM_v291n67Eq4_Sxx1hmct_zOs1Y0xqSh9wleQp5khis560csNbwqkr3O_1Wvxyx1o0IdQqPCHknSVHr9Yw91vW_bxXBMPxeAQ';
   const SKSHARED='/skins#r=1z.Tc5NbsJADEDhuzyx9CJDbEi9K-0tIhYDDC1ioIj0DyHujiZAhLwZyd88-cwvHoRvnG6LMMIxhCNOaBB2OGuEiIeqEpa9Tzh7hC98_5OzcIjlh2ptqrXa8EDoNqVZh-nLYrX-HOukicv0sUE4ZLxtec3pH6nkVlKrTSdqpXAb5tIyy3GbEL0r07Iq2zuyXr3FLp2QZmhpQU-wV-_H9IeE8dCycuojqaU1v1wB'; // the Skins example link (tests/baseline/skins-share-link-12nov.json)
-  if(!noLh){for(const [n,u] of [['home','/'],['skins','/skins'],['skins-shared',SKSHARED],['stableford','/stableford'],['stableford-shared',SHARED],['privacy','/privacy'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['handicap-shared','/handicap-calculator#d=181.208.164.181.216.173.218.236'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['scramble-shared','/scramble-handicap-calculator#r=1.eyJ2IjoxLCJzIjo0LCJtIjoidXNnYSIsImsiOiJoaSIsInIiOjAsInAiOltbIkFsZXgiLDguNF0sWyJCbGFrZSIsMTIuNl0sWyJDYXNleSIsMjMuNF0sWyJEcmV3IiwzMS4yXV0sImMiOlsxMzUsNzIuMyw3Ml19'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['matchplay-shared',MPSH],['nassau-calculator','/nassau-calculator'],['nassau-shared',NSSH],['feedback','/feedback'],['feedback-thanks','/feedback-thanks']]){
-    if(!pages.some(p=>p[0]===n)&&!(n==='stableford-shared'&&hasShare)&&!(n==='skins-shared'&&hasSkShare)&&!(n==='handicap-shared'&&pages.some(p=>p[0]==='handicap-calculator'))&&!(n==='scramble-shared'&&pages.some(p=>p[0]==='scramble-handicap-calculator'))&&!(n==='matchplay-shared'&&pages.some(p=>p[0]==='match-play-handicap-calculator'))&&!(n==='nassau-shared'&&pages.some(p=>p[0]==='nassau-calculator')))continue;
+  if(!noLh){for(const [n,u] of [['home','/'],['skins','/skins'],['skins-shared',SKSHARED],['stableford','/stableford'],['stableford-shared',SHARED],['privacy','/privacy'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['handicap-shared','/handicap-calculator#d=181.208.164.181.216.173.218.236'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['scramble-shared','/scramble-handicap-calculator#r=1.eyJ2IjoxLCJzIjo0LCJtIjoidXNnYSIsImsiOiJoaSIsInIiOjAsInAiOltbIkFsZXgiLDguNF0sWyJCbGFrZSIsMTIuNl0sWyJDYXNleSIsMjMuNF0sWyJEcmV3IiwzMS4yXV0sImMiOlsxMzUsNzIuMyw3Ml19'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['matchplay-shared',MPSH],['nassau-calculator','/nassau-calculator'],['nassau-shared',NSSH],['wolf-golf-calculator','/wolf-golf-calculator'],['wolf-shared',WFSH],['feedback','/feedback'],['feedback-thanks','/feedback-thanks']]){
+    if(!pages.some(p=>p[0]===n)&&!(n==='stableford-shared'&&hasShare)&&!(n==='skins-shared'&&hasSkShare)&&!(n==='handicap-shared'&&pages.some(p=>p[0]==='handicap-calculator'))&&!(n==='scramble-shared'&&pages.some(p=>p[0]==='scramble-handicap-calculator'))&&!(n==='matchplay-shared'&&pages.some(p=>p[0]==='match-play-handicap-calculator'))&&!(n==='nassau-shared'&&pages.some(p=>p[0]==='nassau-calculator'))&&!(n==='wolf-shared'&&pages.some(p=>p[0]==='wolf-golf-calculator')))continue;
     const runLh=i=>{const out=path.join(OUT,`lh-${n}${i?'-run'+(i+1):''}.json`);const r=JSON.parse(execFileSync(process.execPath,[path.join(__dirname,'lh.js'),base+u,out],{encoding:'utf8'}).trim().split('\n').pop());r.report=out;return r;};
     const budget=x=>x.perf>=95&&x.a11y>=95&&x.lcpMs<=2500&&x.cls<=0.1;
     let runs=[runLh(0)];if(!budget(runs[0]))runs.push(runLh(1),runLh(2));
