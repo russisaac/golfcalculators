@@ -845,6 +845,29 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       const m=await p.evaluate(()=>{const s=document.getElementById('stake'),e=document.getElementById('stake-err'),r=e.getBoundingClientRect();return {t:e.textContent.trim(),vis:r.width>0&&r.height>0,inv:s.getAttribute('aria-invalid'),d:s.getAttribute('aria-describedby')||'',below:r.top>=s.getBoundingClientRect().bottom-1};});
       v15('nassau: stake 0 shows "Enter a stake above $0, e.g. 5" under the field, aria-invalid, aria-describedby',375,m.t!=='Enter a stake above $0, e.g. 5'||!m.vis||m.inv!=='true'||!m.d.split(/\s+/).includes('stake-err')||!m.below,JSON.stringify(m));await p.context().close();}
   }
+  // v17: the Daily Handicap lookup chart: no sideways page scroll at 375 and 320, the table scrolls inside its own container, 44px buttons, type scale, axe
+  if(pages.some(p=>p[0]==='daily-handicap')){
+    const CH='/daily-handicap?chart=1&slope=135&scratch=73.4&par=72&gender=men&holes=18';
+    const v17log=(name,bad,info)=>{if(bad)fail=1;rows.push({name:'v17 '+name,v17:info});console.log(`${gate(bad)}  v17 ${name}: ${info}`);};
+    const measure=async p=>p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),c=document.getElementById('chart-scroll'),out=document.getElementById('chart-out');
+      const btn=[...document.querySelectorAll('#chart button')].filter(e=>e.offsetParent).map(e=>({t:e.textContent.trim(),h:Math.round(R(e).height),w:Math.round(R(e).width)}));
+      const fs={},fw={};for(const e of document.querySelectorAll('#chart *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const st=getComputedStyle(e);if(st.display==='none')continue;fs[st.fontSize]=1;fw[st.fontWeight]=1;}
+      return {shown:!!out&&!out.hidden,sw:document.documentElement.scrollWidth,vw:innerWidth,cw:c?Math.round(R(c).width):0,cl:c?Math.round(R(c).left):0,cr:c?Math.round(R(c).right):0,ch:c?c.clientHeight:0,sh:c?c.scrollHeight:0,sx:c?c.scrollWidth-c.clientWidth:0,
+        rows:document.querySelectorAll('#chart-body tr').length,btn,sizes:Object.keys(fs),weights:Object.keys(fw),tab:c?c.getAttribute('tabindex'):null,role:c?c.getAttribute('role'):null};});
+    for(const [w,hgt] of [[375,812],[320,568]]){const sz=`${w}x${hgt}`;
+      {const p=await page(w,hgt);const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(base+CH,{waitUntil:'load'});await p.waitForTimeout(300);
+        const m=await measure(p);
+        v17log(`chart from a shared link @${w}: built (${m.rows} bands), no sideways page scroll`,!m.shown||m.rows<30||m.sw>m.vw,`doc ${m.sw}/${m.vw}`);
+        v17log(`chart @${w}: the table scrolls inside its own container (client ${m.ch}px < scroll ${m.sh}px, container ${m.cl}..${m.cr} inside the viewport, no sideways scroll inside, focusable region)`,!(m.sh>m.ch+20)||m.cl<0||m.cr>m.vw||m.sx>1||m.tab!=='0'||m.role!=='region',`${m.ch}<${m.sh} x${m.sx}`);
+        const sc=await p.evaluate(()=>{const c=document.getElementById('chart-scroll'),y0=scrollY;c.scrollTop=300;const a={top:c.scrollTop,page:scrollY===y0};c.scrollTop=0;return a;});
+        v17log(`chart @${w}: scrolling the table moves the table, not the page`,sc.top<200||!sc.page,JSON.stringify(sc));
+        v17log(`chart @${w}: Share/Copy/Print targets >= 44px and type scale 12/16/22/32 with weights 400/700`,m.btn.length<3||m.btn.some(x=>x.h<44||x.w<44)||m.sizes.some(x=>![12,16,22,32].includes(parseFloat(x)))||m.weights.some(x=>!['400','700'].includes(x)),`${m.btn.map(x=>x.t+' '+x.w+'x'+x.h).join(', ')}; sizes ${m.sizes.join(',')}; weights ${m.weights.join(',')}`);
+        v17log(`chart @${w}: no JS error`,errs.length>0,errs.join('; ')||'none');await p.context().close();}
+      await check('v17 DH chart (from link, chart in view)',w,CH,async p=>{await p.evaluate(()=>document.getElementById('chart-out').scrollIntoView({block:'start'}));},`v17-dh-chart-link-${sz}.png`,hgt);
+      await check('v17 DH chart made by hand (open form, then Show chart)',w,'/daily-handicap',async p=>{await p.click('#chart-open');await p.fill('#cslope','135');await p.fill('#cscratch','73.4');await p.fill('#cpar','72');await p.click('#chart-make');await p.waitForTimeout(100);await p.evaluate(()=>document.getElementById('chart').scrollIntoView({block:'start'}));},`v17-dh-chart-hand-${sz}.png`,hgt);
+      await check('v17 DH chart form open with errors',w,'/daily-handicap',async p=>{await p.click('#chart-open');await p.click('#chart-make');await p.waitForTimeout(100);await p.evaluate(()=>document.getElementById('chart').scrollIntoView({block:'start'}));},`v17-dh-chart-errors-${sz}.png`,hgt);
+      await check('v17 DH from the GA Handicap calculator (?ga=16.9&from=handicap)',w,'/daily-handicap?ga=16.9&from=handicap',null,`v17-dh-from-hi-${sz}.png`,hgt);}
+  }
   await b.close();
   const lh=[];
   // the Stableford example as a shared result link (same bytes the page writes; share-link design §3 sample)
