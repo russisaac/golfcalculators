@@ -58,7 +58,7 @@ const fire=(h,id)=>h.$(id).click();
  h.$('score').value='90';fire(h,'btn-add');
  ok('three rounds: index 16.4 − 2.0 = 14.4 in the hero, basis "lowest of 3, −2.0"',h.$('hi-out').textContent==='14.4'&&/lowest of 3, \u22122\.0/.test(h.$('hero').textContent),h.$('hero').textContent);
  ok('the counting round is highlighted and labelled (not colour alone)',h.d.querySelectorAll('#rounds li.is-count').length===1&&/Counts/.test(h.d.querySelector('#rounds li.is-count').textContent));
- ok('bridge to Daily Handicap with the index prefilled',!h.$('bridge').hidden&&h.$('bridge').getAttribute('href')==='/daily-handicap?ga=14.4'&&/Use 14\.4 in Daily Handicap/.test(h.$('bridge').textContent));
+ ok('bridge to Daily Handicap with the index prefilled',!h.$('bridge').hidden&&h.$('bridge').getAttribute('href')==='/daily-handicap?ga=14.4&from=handicap'&&/Now get your Daily Handicap for today's course/.test(h.$('bridge').textContent)&&/GA Handicap of 14\.4/.test(h.$('bridge').textContent));
  h.$('score').value='9x';fire(h,'btn-add');ok('a bad score says what to enter and adds nothing',/adjusted gross score/.test(h.$('round-err').textContent)&&h.w.GCHandicapUI.state().rounds.length===3);
  h.$('score').value='88';h.$('sl').value='200';fire(h,'btn-add');ok('slope outside 55–155 is refused',/Slope/.test(h.$('round-err').textContent)&&h.w.GCHandicapUI.state().rounds.length===3);
  const saved=JSON.parse(h.w.localStorage.getItem('gc_handicap_v1'));ok('rounds are remembered on this device (localStorage)',saved.rounds.length===3&&saved.rounds[0].s===92);
@@ -68,7 +68,7 @@ const fire=(h,id)=>h.$(id).click();
  ok('paste 20 Gross Differentials (spaces, commas, new lines): 10.4, "best 8 of 20", 8 highlighted',h.$('hi-out').textContent==='10.4'&&/best 8 of 20/.test(h.$('hero').textContent)&&h.d.querySelectorAll('#rounds li.is-count').length===8);
  h.$('paste').value='1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23';fire(h,'btn-paste');
  ok('more than 20 pasted: only the latest 20 are kept',h.w.GCHandicapUI.state().rounds.length===20&&h.w.GCHandicapUI.state().rounds[0].d===4);
- h.$('paste').value='+0.5 1.2 2.0';fire(h,'btn-paste');ok('plus differential pasted as +0.5 → index +2.5, and the DH link carries +2.5',h.$('hi-out').textContent==='+2.5'&&h.$('bridge').getAttribute('href')==='/daily-handicap?ga=%2B2.5');
+ h.$('paste').value='+0.5 1.2 2.0';fire(h,'btn-paste');ok('plus differential pasted as +0.5 → index +2.5, and the DH link carries +2.5',h.$('hi-out').textContent==='+2.5'&&h.$('bridge').getAttribute('href')==='/daily-handicap?ga=%2B2.5&from=handicap');
  h.$('paste').value='12 <img src=x onerror=alert(1)> 14';fire(h,'btn-paste');
  ok('hostile paste: refused with a plain-text message, no element injected',!!h.$('paste-err').textContent&&!h.d.querySelector('#paste-err img')&&!h.d.querySelector('#rounds img')&&h.$('hi-out').textContent==='+2.5');}
 // DH prefill from the bridge

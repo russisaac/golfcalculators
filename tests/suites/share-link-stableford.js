@@ -18,7 +18,7 @@ const tasks=[];const later=(f)=>tasks.push(f);
 
 // ---- component ----
 ok('gc-share.js inlined verbatim (byte-identical to /gc-share.js)',(H0.d.querySelector('script[data-src="/gc-share.js"]')||{}).textContent===fs.readFileSync(path.join(SITE,'gc-share.js'),'utf8'));
-ok('the banner is pre-rendered in the HTML (no layout shift), hidden unless a #r= link is open',/<div class="gc-card sk-pad gc-shared" id="gc-shared" role="status"><h1 class="sr-only gc-shared-h1">Stableford calculator<\/h1><h2 id="gc-shared-t">Shared result<\/h2><p id="gc-shared-p">Read-only, as entered by the scorer\.<\/p><\/div>/.test(src)&&H0.w.getComputedStyle(H0.$('gc-shared')).display==='none');
+ok('the banner is pre-rendered in the HTML (no layout shift), hidden unless a #r= link is open',/<div class="gc-card sk-pad gc-shared" id="gc-shared" role="status"><div role="heading" aria-level="1" class="sr-only gc-shared-h1">Stableford calculator<\/div><h2 id="gc-shared-t">Shared result<\/h2><p id="gc-shared-p">Read-only, as entered by the scorer\.<\/p><\/div>/.test(src)&&H0.w.getComputedStyle(H0.$('gc-shared')).display==='none');
 ok('a head script marks #r= pages before first paint (setup never flashes)',/<script>if \(\/\^#r=\/\.test\(location\.hash\)\) document\.documentElement\.classList\.add\('gc-view', 'gc-wait'\)/.test(src));
 ok('fromHash: only "#r=<payload>"',GS.fromHash('#r=1z.abc')==='1z.abc'&&GS.fromHash('#x=1')===null&&GS.fromHash('#r=1.a&x=2')===null&&GS.fromHash('')===null);
 ok('cleanText: NFC, strips C0/C1 and bidi controls, trims, cuts to N code points',GS.cleanText('  Zoe\u0301\u202E\u0007 ',24)==='Zo\u00e9'&&GS.cleanText('\u2066A\u2069B\u200F',24)==='AB'&&GS.cleanText('😀'.repeat(30),24)==='😀'.repeat(24)&&GS.cleanText(42,24)==='');
@@ -110,7 +110,7 @@ const hostile=[
 later(async()=>{const bad=[];for(const [label,frag] of hostile){const h=open({url:URL+(frag.startsWith('#')?frag:'#'+frag),storage:{[KEY]:mine}});await h.w.GCStablefordUI.opened();
     const good=!h.w.GCStablefordUI.viewing()&&txt(h.$('gc-shared-t'))==='This result link can\u2019t be opened'&&txt(h.$('gc-shared-p'))==='It is incomplete or from a newer version of the calculator.'
       &&['setup','course','hole','result'].every(s=>h.$('scr-'+s).hidden)&&!h.d.documentElement.classList.contains('gc-wait')&&h.w.localStorage.getItem(KEY)===mine&&h.$('hero').innerHTML===''&&h.w.getComputedStyle(h.$('gc-own')).display!=='none'&&h.$('gc-shared').nextElementSibling===h.$('view-actions')
-      &&[...h.d.querySelectorAll('h1')].filter(e=>h.w.getComputedStyle(e).display!=='none'&&!e.closest('[hidden]')).length===1;
+      &&[...h.d.querySelectorAll('h1,[role="heading"][aria-level="1"]')].filter(e=>h.w.getComputedStyle(e).display!=='none'&&!e.closest('[hidden]')).length===1;
     if(!good)bad.push(label);}
   ok(`${hostile.length} hostile links (bad base64, unknown/no tag, truncated, >4,096, deflate bomb, bad UTF-8, non-object, wrong version/tool, out-of-range par/SI/handicap/players/scores, wrong types): error card, Start your own round, nothing half-rendered, storage untouched, exactly one h1 (sr-only)`,bad.length===0,bad.join(', '));
   // prototype pollution
