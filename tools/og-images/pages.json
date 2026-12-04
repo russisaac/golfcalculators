@@ -40,11 +40,11 @@
     "file": "daily-handicap.html",
     "url": "https://golfcalculators.com/daily-handicap",
     "kicker": "Free golf calculator",
-    "title": "Daily Handicap Calculator",
-    "value": "Golf Australia 2026 formula, with 0.93 and the Consistency Factor.",
-    "ogTitle": "Daily Handicap Calculator Australia (Golf Australia 2026)",
-    "ogDescription": "Work out your Golf Australia Daily Handicap from your GA Handicap, slope and scratch rating, using the current 0.93 and Consistency Factor formula.",
-    "alt": "Daily Handicap Calculator: Golf Australia 2026 formula, with 0.93 and the Consistency Factor. golfcalculators.com",
+    "title": "Daily Handicap Chart",
+    "value": "Slope, scratch and par in. A printable lookup chart out.",
+    "ogTitle": "Daily Handicap Calculator & Chart | 0.93 Formula (GA)",
+    "ogDescription": "Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.",
+    "alt": "Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -54,8 +54,8 @@
     "kicker": "Free golf calculator",
     "title": "Handicap Index Calculator",
     "value": "Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20.",
-    "ogTitle": "Golf Handicap Calculator Australia (GA / WHS 2026)",
-    "ogDescription": "Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds: score differentials, best 8 of 20, and the table for fewer than 20 scores.",
+    "ogTitle": "GA Handicap Calculator | Golf Handicap Calculator (AU)",
+    "ogDescription": "GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.",
     "alt": "Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
