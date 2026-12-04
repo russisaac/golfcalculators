@@ -45,7 +45,7 @@ for(const p of TOOLS){const f=p+'.html',d=docs[f],url='https://golfcalculators.c
   ok(`${p}: BreadcrumbList Home → tool`,bc.length===2&&bc[0].item==='https://golfcalculators.com/'&&bc[1].item===url&&bc[0].position===1&&bc[1].position===2);
   const ldFaq=((by('FAQPage')||{}).mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer&&q.acceptedAnswer.text)]);
   const visFaq=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]);
-  ok(`${p}: 5–8 visible FAQ questions`,visFaq.length>=5&&visFaq.length<=8,String(visFaq.length));
+  ok(`${p}: 5–8 visible FAQ questions (v17: up to 12 on daily-handicap, which gained chart, Course Handicap, PCC and women/mixed answers)`,visFaq.length>=5&&visFaq.length<=(p==='daily-handicap'?12:8),String(visFaq.length));
   ok(`${p}: FAQ JSON-LD text = visible FAQ text`,JSON.stringify(ldFaq)===JSON.stringify(visFaq));
   const long=visFaq.filter(([,a])=>words(a)>60);ok(`${p}: every FAQ answer ≤ 60 words`,!long.length,long.map(([q,a])=>q+' '+words(a)).join('; '));
   ok(`${p}: H2 "How it's calculated" with a worked example`,[...d.querySelectorAll('h2')].some(h=>norm(h.textContent)==="How it's calculated")&&d.querySelectorAll('[data-ex]').length>3&&/Worked example/.test(d.body.textContent));

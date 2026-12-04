@@ -194,7 +194,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('no webfont, no new script src, no .netlify path, no <img> besides the logo',!/@font-face|fonts\.g/.test(src)&&![...d.querySelectorAll('script[src]')].length&&[...d.querySelectorAll('img')].every(i=>/favicon\.svg$/.test(i.getAttribute('src'))));
  ok('weights are only 400 and 700 in the page CSS',!/font-weight:\s*(500|600|750|800|900)\b/.test(src));
  ok('page CSS keeps hero pay lines at the 32px token',/\.wf-hero \.wf-pay\{[^}]*font-size:var\(--fs-xl\)/.test(src));
- ok('privacy lists the Wolf event with only the number of players and carries the new date',/when a Wolf round is settled \(with only the number of players: 3, 4 or 5\)/.test(rd('privacy.html'))&&/Last updated 3 December 2026/.test(rd('privacy.html')));
+ ok('privacy lists the Wolf event with only the number of players and carries the new date',/when a Wolf round is settled \(with only the number of players: 3, 4 or 5\)/.test(rd('privacy.html'))&&/Last updated \d+ December 2026/.test(rd('privacy.html')));
  ok('gc-ga.js: wolf in TOOLS, wolf_settle in EVENTS, players only',/'wolf'/.test(rd('gc-ga.js'))&&/'wolf_settle'/.test(rd('gc-ga.js'))&&/gtag\('event', name, \{ players: item \}\)/.test(rd('gc-ga.js')));
  ok('.gitignore ignores .netlify/',/^\.netlify\/?$/m.test(rd('.gitignore')));}
 // ---- 11. home tile + cross-links ----

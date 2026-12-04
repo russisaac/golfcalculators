@@ -26,6 +26,19 @@ module.exports = {
   <p class="gc-learn-result">Alex <span data-ex="bal-0">−$75.00</span> · Blake <span data-ex="bal-1">−$75.00</span> · Casey <span data-ex="bal-2">−$35.00</span> · Drew <span data-ex="bal-3">+$185.00</span></p>
   <p>Alex pays Drew <span data-ex="pay-0">$75.00</span>, Blake pays Drew <span data-ex="pay-1">$75.00</span> and Casey pays Drew <span data-ex="pay-2">$35.00</span>. Tap <strong>Load example</strong> at the top to see every hole.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: no governing body publishes skins rules, so this is the common club format. As with any competition, your group decides before the round how tied holes and leftover skins are settled (<a href="${CP5}" rel="noopener">R&amp;A Rules of Golf, Committee Procedures 5A(6)</a>).</p>
+  <h2 id="skins-who-pays-who">Skins: who pays who?</h2>
+  <p>Skins settles between the players themselves, with no pot and no banker. Every skin a player wins is paid for by each of the other players, so in a four-ball a single skin collects the stake three times. The calculator turns that into one balance per player: the stake × (the number of players × your skins − the total skins won). A positive balance is money to collect, a negative balance is money to pay, and all the balances add up to $0.</p>
+  <p>Working out who pays who comes next. The biggest debtor pays the biggest winner, then the next, until every balance is cleared, so the group makes as few payments as possible. In the example above Drew is the only winner, so Alex, Blake and Casey each make one payment to Drew and nobody else has to move any money.</p>
+  <h3>Worked example: one skin changes every payment</h3>
+  <p>In the same round, 3 skins are still carrying after the 18th, so nobody wins them. Now imagine Alex had won the 18th outright. He would collect all 3 carried skins and the totals become Alex 3, Blake 0, Casey 2 and Drew 13, which is 18 skins won.</p>
+  <ul class="gc-learn-list">
+    <li>Alex: $5 × (4 × 3 − 18) = −$30.00</li>
+    <li>Blake: $5 × (4 × 0 − 18) = −$90.00</li>
+    <li>Casey: $5 × (4 × 2 − 18) = −$50.00</li>
+    <li>Drew: $5 × (4 × 13 − 18) = +$170.00</li>
+  </ul>
+  <p>Blake pays Drew $90.00, Casey pays Drew $50.00 and Alex pays Drew $30.00. The balances still add up to $0 and every skin has an owner. Alex lost less because three of the skins are now his, even though he still finishes behind Drew.</p>
+  <p>Two things change the answer. Switching carryovers off means a tied hole is simply dead, so fewer skins are won and the balances shrink. Changing the stake scales every payment by the same amount. The calculator recalculates the settle-up the moment you change either one. To share the result, use <strong>Share result</strong> or <strong>Copy link</strong> and the group sees the same payments.</p>
   <p>Playing net? <a href="/daily-handicap">Work out each player's Daily Handicap first</a>, then <a href="/stableford">count Stableford points from the same round</a>.</p>`,
     faq: [
       ['How do carryovers work in a skins game?', 'If two or more players tie for the lowest score on a hole, nobody wins that skin and it carries to the next hole, which is then worth two skins. Carries keep adding up until one player wins a hole outright. You can switch carryovers off under More options.'],
@@ -53,6 +66,18 @@ module.exports = {
   <p class="gc-learn-result">Total: <span data-ex="total">6</span> points from 3 holes.</p>
   <p>Two points a hole for 18 holes is 36, which means you played to your handicap.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: points from the <a href="${RULE21}" rel="noopener">R&amp;A Rules of Golf, Rule 21.1b</a>. Strokes, 9-hole rounds, plus handicaps and countback from ${GA_CITE}, §3H(iii), §10C and §11.</p>
+  <h2 id="stableford-countback">Stableford countback: how are ties split?</h2>
+  <p>Two players often finish on the same Stableford total. Golf Australia's default tiebreak is the Australian Countback Method: compare the points scored on the last 9 holes (10–18) first. If those are level, compare the last 6 (13–18), then the last 3 (16–18), and finally hole by hole backwards from the 18th. The first stage where the two totals differ decides the tie, and the player with more points ranks higher. The calculator runs this for every tie on the leaderboard and tells you which stage settled it.</p>
+  <h3>Worked example: Mel v Sam</h3>
+  <p>Tap <strong>Load example</strong> for a four-player round. Mel has a Daily Handicap of 12, Sam 2, Jo 24 and Al −2, a plus handicap. Their Stableford totals are Mel 37, Sam 37, Jo 33 and Al 32, so Mel and Sam are tied on 37 for first.</p>
+  <ul class="gc-learn-list">
+    <li>Last 9 holes (10–18): Mel scored 20 points and Sam scored 18.</li>
+    <li>Mel is ahead at the first stage, so there is no need to look at the last 6, the last 3 or any single hole.</li>
+    <li>Mel finishes 1st and Sam 2nd. Jo (33) and Al (32) are not tied, so countback never touches them.</li>
+  </ul>
+  <p class="gc-learn-result">Mel wins on countback: 20 v 18 on holes 10–18.</p>
+  <p>Had the last 9 been level, the next check is holes 13–18, then 16–18, then hole 18 on its own, then 17, then 16 and so on. If every one of those comparisons is level, the players are shown as tied after countback, and the Terms of the Competition decide what happens next, such as a shared prize or a playoff.</p>
+  <p>Countback uses the same net points as the leaderboard, hole by hole, after handicap strokes. If the whole field started on the 10th tee, tick that option in setup so the last nine become holes 1–9. In a 9-hole round countback starts with the last 6 holes.</p>
   <p>Need your strokes? <a href="/daily-handicap">Work out your Daily Handicap first</a>. Playing for money too? <a href="/skins">Settle skins from the same round</a>.</p>`,
     faq: [
       ['How do you calculate Stableford points with a handicap?', 'Take your handicap strokes off your score on each hole to get a net score, then compare it with par: net double bogey or worse 0 points, net bogey 1, net par 2, net birdie 3, net eagle 4 (Rules of Golf, Rule 21.1b). Add up the points for every hole.'],
@@ -80,6 +105,15 @@ module.exports = {
   <p>After <span data-ex="n">8</span> rounds the differentials are <span data-ex="diffs">18.1, 20.8, 16.4, 18.1, 21.6, 17.3, 21.8, 23.6</span>. With 7 or 8 rounds the lowest <span data-ex="count">2</span> count: <span data-ex="low">16.4 and 17.3</span>. Their average is <span data-ex="avg">16.85</span>, which rounds up to:</p>
   <p class="gc-learn-result">GA Handicap estimate <span data-ex="hi">16.9</span></p>
   <p>Round 9 lowers it if its differential is <span data-ex="beat">16.8</span> or better, because the lowest 3 of 9 rounds count from then on. Tap <strong>Load example</strong> at the top to see every round.</p>
+  <h3>Best 8 of 20: a full example</h3>
+  <p>With a full 20 rounds the lowest 8 differentials always count. To keep the maths simple, suppose all 20 rounds were played off a Scratch Rating of 71.3 and a Slope Rating of 129, so only the score changes. Scores of 88, 92, 85, 90, 95, 87, 91, 84, 89, 93, 86, 94, 90, 88, 97, 85, 91, 87, 92 and 89 give these Gross Differentials, in the same order:</p>
+  <p>14.6, 18.1, 12.0, 16.4, 20.8, 13.8, 17.3, 11.1, 15.5, 19.0, 12.9, 19.9, 16.4, 14.6, 22.5, 12.0, 17.3, 13.8, 18.1, 15.5</p>
+  <ol class="gc-learn-list">
+    <li>Sort them and keep the lowest 8: 11.1, 12.0, 12.0, 12.9, 13.8, 13.8, 14.6 and 14.6.</li>
+    <li>Add them: 11.1 + 12.0 + 12.0 + 12.9 + 13.8 + 13.8 + 14.6 + 14.6 = 104.8.</li>
+    <li>Divide by 8: 104.8 ÷ 8 = 13.1.</li>
+  </ol>
+  <p>The other 12 differentials, from 15.5 up to 22.5, do not count today. When round 21 is added, the oldest round drops out and the best 8 of the newest 20 are worked out again. The GA Handicap estimate for this player is <strong>13.1</strong>.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: ${GA_CITE}, §3(B) Gross Differential, §3(C) and §3(D) the GA Handicap calculation, §3(E) rounding and the 54.0 limit; <a href="https://www.randa.org/roh/the-rules-of-handicapping/rule-5" rel="noopener">R&amp;A Rules of Handicapping, Rule 5</a>. This is an estimate: Golf Australia calculates your official GA Handicap.</p>
   <p>Got your GA Handicap? <a href="/daily-handicap">Work out your Daily Handicap for today's tees</a>, then <a href="/stableford">count your Stableford points for the round</a>.</p>`,
     faq: [
@@ -107,16 +141,23 @@ module.exports = {
     <li>Women and girls: × 1.0483 = <span data-ex="raw-women">14.707</span>, which rounds to <strong data-ex="dh-women">15</strong></li>
   </ol>
   <p>The calculator keeps full precision until the final rounding. The steps above are shown to 3 decimal places.</p>
+  <h3 id="dh-chart-how">Daily Handicap lookup chart</h3>
+  <p>A Daily Handicap chart (the US calls the same figure a Course Handicap) lists every GA Handicap against the strokes it gets from one set of tees. It is the table many clubs put up near the first tee. Enter the Slope Rating, Scratch Rating and Par for the tees and the chart above runs every GA Handicap from +5.0 to 54.0 through the same formula, then groups the results into bands that share a Daily Handicap. You can print it or send the link.</p>
+  <p>Worked example (illustrative numbers): slope 135, Scratch Rating 73.4, Par 72, men's tees. A GA Handicap of 14.2 gives 14.2 × 135 ÷ 113 = 16.965, plus 73.4 − 72 = 1.4 makes 18.365, × 0.93 = 17.079, × 0.9986 = 17.055, which rounds to 17. On the chart that is the row for GA Handicaps 13.7 to 14.6, a Daily Handicap of 17.</p>
   <p class="gc-learn-src" id="rules-source">Source: ${GA_CITE}, §3H (Daily Handicap formulas and rounding).</p>
   <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate your GA Handicap from your rounds</a>.</p>`,
     faq: [
       ['What is a Daily Handicap?', 'It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees\' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees.'],
       ['How is a Daily Handicap calculated in 2026?', '((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, §3H). The 0.93 is called the Multiplier.'],
       ['What is the Consistency Factor?', 'It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (§3H).'],
-      ['What is the 0.93 Multiplier?', 'A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H).'],
+      ['What is the 0.93 Multiplier (the 93% allowance)?', 'A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H).'],
       ['How do I work out a 9-hole Daily Handicap?', 'Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (§3H). Choose 9 holes in the calculator.'],
       ['Where do I find the Slope Rating and Scratch Rating?', 'They are set for each set of tees, usually printed on the scorecard or on the club\'s Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop.'],
-      ['How does rounding work?', 'The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H).']
+      ['How does rounding work?', 'The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H).'],
+      ['What is a Daily Handicap chart?', 'A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and the chart on this page builds it with the Golf Australia formula. You can print it or share the link.', {text:'the chart on this page', href:'#chart'}],
+      ['Is a Daily Handicap the same as a Course Handicap?', 'Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia\'s formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula.'],
+      ['Does PCC change my Daily Handicap?', 'No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round\'s score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today\'s strokes (Golf Australia, §3(B) and §3H).'],
+      ['What do women and mixed groups use?', 'Pick each player\'s gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women\'s and men\'s ratings. Check your competition conditions for mixed events.']
     ]
   },
   // v12: Scramble / Texas scramble / Ambrose team handicap. Sources checked 28 Nov 2026 (see the page's engine comment).

@@ -119,7 +119,7 @@ const hostile=[['bad base64','#r=1z.@@@@'],['unknown tag','#r=2z.'+linkOf(okPay)
 later(async()=>{const bad=[];for(const [label,frag] of hostile){const h=open({url:URL+(frag.startsWith('#')?frag:'#'+frag),storage:{[KEY]:mine}});await h.w.GCSkinsUI.opened();
     const good=!h.w.GCSkinsUI.viewing()&&txt(h.$('gc-shared-t'))==='This result link can\u2019t be opened'&&['setup','hole','result'].every(s=>h.$('scr-'+s).hidden)&&!h.d.documentElement.classList.contains('gc-wait')
       &&h.w.localStorage.getItem(KEY)===mine&&h.$('hero').innerHTML===''&&h.$('gc-shared').nextElementSibling===h.$('view-actions')&&h.w.getComputedStyle(h.$('gc-own')).display!=='none'
-      &&[...h.d.querySelectorAll('h1')].filter(e=>h.w.getComputedStyle(e).display!=='none'&&!e.closest('[hidden]')).length===1;
+      &&[...h.d.querySelectorAll('h1,[role="heading"][aria-level="1"]')].filter(e=>h.w.getComputedStyle(e).display!=='none'&&!e.closest('[hidden]')).length===1;
     if(!good)bad.push(label);}
   ok(`${hostile.length} hostile links (encoding, size, deflate bomb, UTF-8, wrong version/tool, stake/allowance/round/scoring/carry/end rule/playoff, par/SI, handicaps, player count, scores, row shape, types): amber error card, Start your own round under it, nothing half-rendered, storage untouched, one h1`,bad.length===0,bad.join(', '));
   const pj='{"v":1,"t":"sk","__proto__":{"polluted":1},"constructor":{"prototype":{"p2":1}},'+JSON.stringify(okPay).slice(1);

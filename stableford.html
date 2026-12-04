@@ -48,10 +48,12 @@
      was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
      v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
@@ -305,6 +307,7 @@ html{scroll-padding-top:60px}
   .sk-actions-2{grid-template-columns:1fr 1fr}
   .sk-holehead{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
   .sk-holeno{font-size:var(--fs-xl);font-weight:700;line-height:1.1}
+  .gc-h1{font-size:var(--fs-lg);font-weight:700;line-height:1.25} /* v17: flow-screen headings that used to be extra h1 tags (role=heading aria-level=1), same look */
   .sk-course{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:end;margin-top:var(--s3)}
   .sk-course .gc-seg{min-width:0}
   .sk-course2{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
@@ -563,7 +566,7 @@ html{scroll-padding-top:60px}
 </div></header>
 
 <main class="gc-main gc-wide">
-<div class="gc-card sk-pad gc-shared" id="gc-shared" role="status"><h1 class="sr-only gc-shared-h1">Stableford calculator</h1><h2 id="gc-shared-t">Shared result</h2><p id="gc-shared-p">Read-only, as entered by the scorer.</p></div>
+<div class="gc-card sk-pad gc-shared" id="gc-shared" role="status"><div role="heading" aria-level="1" class="sr-only gc-shared-h1">Stableford calculator</div><h2 id="gc-shared-t">Shared result</h2><p id="gc-shared-p">Read-only, as entered by the scorer.</p></div>
 <div class="gc-shared-wait" aria-hidden="true"></div>
 
 <!-- SETUP -->
@@ -609,7 +612,7 @@ html{scroll-padding-top:60px}
 
 <!-- COURSE -->
 <section class="sk-screen" id="scr-course" aria-labelledby="course-h" hidden>
-  <div class="sk-title"><h1 id="course-h" tabindex="-1">Course card</h1><button type="button" class="gc-btn gc-btn-ghost" id="btn-cdone-top" data-done="1">Done</button></div>
+  <div class="sk-title"><div id="course-h" role="heading" aria-level="1" tabindex="-1" class="gc-h1">Course card</div><button type="button" class="gc-btn gc-btn-ghost" id="btn-cdone-top" data-done="1">Done</button></div>
   <div class="gc-stack">
     <div class="gc-card sk-pad gc-stack">
       <div id="ctab-wrap" hidden><span class="gc-label" id="ctab-l">Card for</span>
@@ -651,7 +654,7 @@ html{scroll-padding-top:60px}
 <section class="sk-screen" id="scr-hole" aria-labelledby="hole-h" hidden>
   <div class="gc-card">
     <div class="sk-holehead">
-      <h1 id="hole-h" tabindex="-1" class="sk-holeno">Hole 1</h1>
+      <div id="hole-h" role="heading" aria-level="1" tabindex="-1" class="sk-holeno">Hole 1</div>
       <span class="gc-muted" id="hole-of"></span>
     </div>
     <div class="sk-course">
@@ -691,7 +694,7 @@ html{scroll-padding-top:60px}
 
 <!-- RESULT -->
 <section class="sk-screen gc-r-grid" id="scr-result" aria-labelledby="result-h" hidden>
-  <h1 id="result-h" class="sr-only" tabindex="-1">Stableford leaderboard</h1>
+  <div id="result-h" role="heading" aria-level="1" class="sr-only" tabindex="-1">Stableford leaderboard</div>
   <div class="gc-hero" id="hero"></div>
   <div class="gc-view-actions" id="view-actions"><button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="gc-own">Start your own round</button><div class="gc-view-links"><button type="button" class="gc-btn gc-btn-ghost" id="gc-reshare">Share result</button><button type="button" class="gc-btn gc-btn-ghost" id="gc-copy">Copy link</button></div></div>
   <div class="gc-share-row gc-own-only" id="share-row"><button type="button" class="gc-btn gc-btn-primary" id="btn-share">Share result</button><button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button></div>
@@ -730,6 +733,18 @@ html{scroll-padding-top:60px}
   <p class="gc-learn-result">Total: <span data-ex="total">6</span> points from 3 holes.</p>
   <p>Two points a hole for 18 holes is 36, which means you played to your handicap.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: points from the <a href="https://www.randa.org/en/rog/the-rules-of-golf/rule-21" rel="noopener">R&amp;A Rules of Golf, Rule 21.1b</a>. Strokes, 9-hole rounds, plus handicaps and countback from Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, §3H(iii), §10C and §11.</p>
+  <h2 id="stableford-countback">Stableford countback: how are ties split?</h2>
+  <p>Two players often finish on the same Stableford total. Golf Australia's default tiebreak is the Australian Countback Method: compare the points scored on the last 9 holes (10–18) first. If those are level, compare the last 6 (13–18), then the last 3 (16–18), and finally hole by hole backwards from the 18th. The first stage where the two totals differ decides the tie, and the player with more points ranks higher. The calculator runs this for every tie on the leaderboard and tells you which stage settled it.</p>
+  <h3>Worked example: Mel v Sam</h3>
+  <p>Tap <strong>Load example</strong> for a four-player round. Mel has a Daily Handicap of 12, Sam 2, Jo 24 and Al −2, a plus handicap. Their Stableford totals are Mel 37, Sam 37, Jo 33 and Al 32, so Mel and Sam are tied on 37 for first.</p>
+  <ul class="gc-learn-list">
+    <li>Last 9 holes (10–18): Mel scored 20 points and Sam scored 18.</li>
+    <li>Mel is ahead at the first stage, so there is no need to look at the last 6, the last 3 or any single hole.</li>
+    <li>Mel finishes 1st and Sam 2nd. Jo (33) and Al (32) are not tied, so countback never touches them.</li>
+  </ul>
+  <p class="gc-learn-result">Mel wins on countback: 20 v 18 on holes 10–18.</p>
+  <p>Had the last 9 been level, the next check is holes 13–18, then 16–18, then hole 18 on its own, then 17, then 16 and so on. If every one of those comparisons is level, the players are shown as tied after countback, and the Terms of the Competition decide what happens next, such as a shared prize or a playoff.</p>
+  <p>Countback uses the same net points as the leaderboard, hole by hole, after handicap strokes. If the whole field started on the 10th tee, tick that option in setup so the last nine become holes 1–9. In a 9-hole round countback starts with the last 6 holes.</p>
   <p>Need your strokes? <a href="/daily-handicap">Work out your Daily Handicap first</a>. Playing for money too? <a href="/skins">Settle skins from the same round</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
@@ -746,6 +761,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="stableford"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=stableford">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
