@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Golf Handicap Calculator Australia (GA / WHS 2026)</title>
-<meta name="description" content="Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds: score differentials, best 8 of 20, and the table for fewer than 20 scores.">
+<title>GA Handicap Calculator | Golf Handicap Calculator (AU)</title>
+<meta name="description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
 <link rel="canonical" href="https://golfcalculators.com/handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Golf Handicap Calculator Australia (GA / WHS 2026)">
-<meta property="og:description" content="Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds: score differentials, best 8 of 20, and the table for fewer than 20 scores.">
+<meta property="og:title" content="GA Handicap Calculator | Golf Handicap Calculator (AU)">
+<meta property="og:description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
 <meta property="og:url" content="https://golfcalculators.com/handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Golf Handicap Calculator Australia (GA / WHS 2026)">
-<meta name="twitter:description" content="Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds: score differentials, best 8 of 20, and the table for fewer than 20 scores.">
+<meta name="twitter:title" content="GA Handicap Calculator | Golf Handicap Calculator (AU)">
+<meta name="twitter:description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta name="twitter:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -267,7 +267,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/handicap-calculator#app",
    "name": "Golf Handicap Calculator",
    "url": "https://golfcalculators.com/handicap-calculator",
-   "description": "Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds: score differentials, best 8 of 20, and the table for fewer than 20 scores.",
+   "description": "GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "offers": {
@@ -383,10 +383,12 @@ html{scroll-padding-top:60px}
      was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
      v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
@@ -487,7 +489,7 @@ html{scroll-padding-top:60px}
     <button type="button" class="gc-btn gc-btn-primary" id="btn-share">Share</button>
     <button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button>
   </div>
-  <a class="hi-bridge" id="bridge" href="/daily-handicap" hidden><strong id="bridge-t">Use in Daily Handicap →</strong><span>Today's strokes for your course and tees, Golf Australia formula.</span></a>
+  <a class="hi-bridge" id="bridge" href="/daily-handicap" hidden><strong id="bridge-t">Now get your Daily Handicap for today's course →</strong><span id="bridge-s">Today's strokes for your course and tees, Golf Australia formula.</span></a>
   <div class="gc-card gc-nl-card hi-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
   <p class="gc-muted" style="margin-top:var(--s3)">An estimate: Golf Australia calculates your official GA Handicap, including caps and exceptional score reductions. <a href="#how-h">How it's calculated</a></p>
   <div class="gc-card gc-r-side" style="margin-top:var(--s3)" id="rounds-card" hidden>
@@ -520,6 +522,15 @@ html{scroll-padding-top:60px}
   <p>After <span data-ex="n">8</span> rounds the differentials are <span data-ex="diffs">18.1, 20.8, 16.4, 18.1, 21.6, 17.3, 21.8, 23.6</span>. With 7 or 8 rounds the lowest <span data-ex="count">2</span> count: <span data-ex="low">16.4 and 17.3</span>. Their average is <span data-ex="avg">16.85</span>, which rounds up to:</p>
   <p class="gc-learn-result">GA Handicap estimate <span data-ex="hi">16.9</span></p>
   <p>Round 9 lowers it if its differential is <span data-ex="beat">16.8</span> or better, because the lowest 3 of 9 rounds count from then on. Tap <strong>Load example</strong> at the top to see every round.</p>
+  <h3>Best 8 of 20: a full example</h3>
+  <p>With a full 20 rounds the lowest 8 differentials always count. To keep the maths simple, suppose all 20 rounds were played off a Scratch Rating of 71.3 and a Slope Rating of 129, so only the score changes. Scores of 88, 92, 85, 90, 95, 87, 91, 84, 89, 93, 86, 94, 90, 88, 97, 85, 91, 87, 92 and 89 give these Gross Differentials, in the same order:</p>
+  <p>14.6, 18.1, 12.0, 16.4, 20.8, 13.8, 17.3, 11.1, 15.5, 19.0, 12.9, 19.9, 16.4, 14.6, 22.5, 12.0, 17.3, 13.8, 18.1, 15.5</p>
+  <ol class="gc-learn-list">
+    <li>Sort them and keep the lowest 8: 11.1, 12.0, 12.0, 12.9, 13.8, 13.8, 14.6 and 14.6.</li>
+    <li>Add them: 11.1 + 12.0 + 12.0 + 12.9 + 13.8 + 13.8 + 14.6 + 14.6 = 104.8.</li>
+    <li>Divide by 8: 104.8 ÷ 8 = 13.1.</li>
+  </ol>
+  <p>The other 12 differentials, from 15.5 up to 22.5, do not count today. When round 21 is added, the oldest round drops out and the best 8 of the newest 20 are worked out again. The GA Handicap estimate for this player is <strong>13.1</strong>.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, §3(B) Gross Differential, §3(C) and §3(D) the GA Handicap calculation, §3(E) rounding and the 54.0 limit; <a href="https://www.randa.org/roh/the-rules-of-handicapping/rule-5" rel="noopener">R&amp;A Rules of Handicapping, Rule 5</a>. This is an estimate: Golf Australia calculates your official GA Handicap.</p>
   <p>Got your GA Handicap? <a href="/daily-handicap">Work out your Daily Handicap for today's tees</a>, then <a href="/stableford">count your Stableford points for the round</a>.</p>
 
@@ -536,6 +547,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=handicap-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
@@ -614,7 +626,12 @@ function render() {
   }
   $('actions').hidden = r.index == null;
   var br = $('bridge'); br.hidden = r.index == null || !!VIEW;
-  if (r.index != null) { br.href = '/daily-handicap?ga=' + encodeURIComponent(fmt(r.index).replace(/\.0$/, '')); $('bridge-t').textContent = 'Use ' + fmt(r.index) + ' in Daily Handicap \u2192'; }
+  if (r.index != null) { // v17: the index travels in the URL (from=handicap lets Daily Handicap show where it came from and link back)
+    var gaQ = encodeURIComponent(fmt(r.index).replace(/\.0$/, '')); // plus handicaps travel as %2B2.5
+    br.href = '/daily-handicap?ga=' + gaQ + '&from=handicap';
+    $('bridge-s').textContent = 'Uses your GA Handicap of ' + fmt(r.index) + ' with the Slope, Scratch Rating and Par for the tees you play.';
+    document.querySelectorAll('.gc-learn a[href^="/daily-handicap"]').forEach(function (a) { a.href = br.href; });
+  }
   $('rounds-card').hidden = !rs.length;
   var cnt = r.counting || [], first = rounds().length - r.n; // only the latest 20 are in r
   $('rounds-note').textContent = r.index == null ? rs.length + ' of at least 3 rounds.' : 'Highlighted: the ' + cnt.length + ' round' + (cnt.length === 1 ? '' : 's') + ' that count' + (cnt.length === 1 ? 's' : '') + '. Oldest first; only the latest 20 count.';

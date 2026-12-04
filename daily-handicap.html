@@ -12,23 +12,23 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Daily Handicap Calculator Australia (Golf Australia 2026)</title>
-<meta name="description" content="Work out your Golf Australia Daily Handicap from your GA Handicap, slope and scratch rating, using the current 0.93 and Consistency Factor formula.">
+<title>Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)</title>
+<meta name="description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <link rel="canonical" href="https://golfcalculators.com/daily-handicap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Daily Handicap Calculator Australia (Golf Australia 2026)">
-<meta property="og:description" content="Work out your Golf Australia Daily Handicap from your GA Handicap, slope and scratch rating, using the current 0.93 and Consistency Factor formula.">
+<meta property="og:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
+<meta property="og:description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <meta property="og:url" content="https://golfcalculators.com/daily-handicap">
 <meta property="og:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Daily Handicap Calculator: Golf Australia 2026 formula, with 0.93 and the Consistency Factor. golfcalculators.com">
+<meta property="og:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Handicap Calculator Australia (Golf Australia 2026)">
-<meta name="twitter:description" content="Work out your Golf Australia Daily Handicap from your GA Handicap, slope and scratch rating, using the current 0.93 and Consistency Factor formula.">
+<meta name="twitter:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
+<meta name="twitter:description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/daily-handicap.png">
-<meta name="twitter:image:alt" content="Daily Handicap Calculator: Golf Australia 2026 formula, with 0.93 and the Consistency Factor. golfcalculators.com">
+<meta name="twitter:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css (v11: Daily Handicap moved onto it). tests/run fails if it drifts. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
    One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
@@ -230,6 +230,34 @@ html{scroll-padding-top:60px}
   .dh-result{margin-top:var(--s4)}
   .dh-result .gc-big{font-size:var(--fs-xl);line-height:1.1}
   .dh-result .how{font-size:var(--fs-sm);margin-top:var(--s2);overflow-wrap:anywhere}
+  /* v17: Daily Handicap lookup chart. The table scrolls inside its own container; the page itself never scrolls sideways. */
+  .dh-chart{margin-top:var(--s4)}
+  .dh-chart h2{margin-bottom:var(--s2)}
+  .dh-chart-go{margin-top:var(--s3)}
+  .dh-chart-start,.dh-chart-form{margin-top:var(--s4)}
+  .dh-chart-out{margin-top:var(--s4)}
+  .dh-chart-sub{font-weight:700;overflow-wrap:anywhere}
+  .dh-chart-scroll{margin-top:var(--s3);max-height:min(60vh,26rem);overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overscroll-behavior:contain}
+  .dh-tbl{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .dh-tbl th,.dh-tbl td{text-align:left;padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);font-size:var(--fs-md)}
+  .dh-tbl thead th{position:sticky;top:0;z-index:1;background:var(--card);font-weight:700}
+  .dh-tbl td:last-child{font-weight:700}
+  .dh-tbl tbody tr:last-child td{border-bottom:0}
+  .dh-chart-actions{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+  .dh-chart-actions .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
+  .dh-chart-actions .dh-print-btn{grid-column:1/-1}
+  .dh-chart-out[hidden],.dh-from[hidden]{display:none}
+  .dh-print-only{display:none}
+  @media print{
+    html.dh-print .gc-header,html.dh-print .gc-footer,html.dh-print .gc-toast,html.dh-print main>*:not(#chart){display:none!important}
+    html.dh-print #chart{border:0;box-shadow:none;padding:0;margin:0;background:none}
+    html.dh-print #chart .dh-chart-start,html.dh-print #chart .dh-chart-form,html.dh-print #chart .dh-chart-actions,html.dh-print #chart-intro{display:none!important}
+    html.dh-print .dh-chart-scroll{max-height:none;overflow:visible;border:0}
+    html.dh-print .dh-tbl thead th{position:static}
+    html.dh-print .dh-tbl tr{break-inside:avoid}
+    html.dh-print .dh-tbl th,html.dh-print .dh-tbl td{padding-top:var(--s1);padding-bottom:var(--s1)}
+    html.dh-print .dh-print-only{display:block;margin-top:var(--s3);font-size:var(--fs-sm)}
+  }
   #dh-after{margin-top:var(--s3)}
   #dh-after[hidden]{display:none}
   .dh-src a{font-weight:700;display:inline;min-height:0}
@@ -261,7 +289,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/daily-handicap#app",
    "name": "Daily Handicap Calculator",
    "url": "https://golfcalculators.com/daily-handicap",
-   "description": "Work out your Golf Australia Daily Handicap from your GA Handicap, slope and scratch rating, using the current 0.93 and Consistency Factor formula.",
+   "description": "Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "offers": {
@@ -303,7 +331,7 @@ html{scroll-padding-top:60px}
     },
     {
      "@type": "Question",
-     "name": "What is the 0.93 Multiplier?",
+     "name": "What is the 0.93 Multiplier (the 93% allowance)?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H)."
@@ -331,6 +359,38 @@ html{scroll-padding-top:60px}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a Daily Handicap chart?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and the chart on this page builds it with the Golf Australia formula. You can print it or share the link."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a Daily Handicap the same as a Course Handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does PCC change my Daily Handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, §3(B) and §3H)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do women and mixed groups use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events."
      }
     }
    ]
@@ -377,10 +437,12 @@ html{scroll-padding-top:60px}
      was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
      v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
@@ -470,6 +532,7 @@ html{scroll-padding-top:60px}
         <input class="gc-input" type="text" id="ga" placeholder="14.2 or +1.6" oninput="calculate()" inputmode="decimal" autocomplete="off">
       </div>
       <div id="gaErr" class="error" style="display:none"></div>
+      <p class="dh-note dh-from" id="hi-back" hidden>Using the GA Handicap <strong id="hi-back-ga"></strong> from your result. Add the course Slope, Scratch Rating and Par. <a class="dh-link" href="/handicap-calculator">← Back to the GA Handicap calculator</a></p>
   </div>
   <div class="dh-3">
     <div>
@@ -489,6 +552,7 @@ html{scroll-padding-top:60px}
     </div>
   </div>
   <button type="button" class="gc-btn gc-btn-secondary gc-btn-block dh-ex" id="dh-example">Load example</button>
+  <p class="dh-note" id="chart-link">Daily Handicap is called Course Handicap in the US. Need the whole table for a course? <a class="dh-link" href="#chart">Make a printable Daily Handicap chart</a></p>
   <p class="dh-note" id="hi-link">No GA Handicap yet? <a class="dh-link" href="/handicap-calculator">Estimate it from your rounds</a></p>
   <p class="dh-note">Formula: ((GA Handicap × Slope ÷ 113) + (Scratch − Par)) × 0.93 × Consistency Factor. <a href="https://www.golf.org.au/your-handicap-has-changed/" target="_blank" rel="noopener">Golf Australia guide</a></p>
 </div>
@@ -505,6 +569,33 @@ html{scroll-padding-top:60px}
   <p class="gc-muted" id="fb-after">How did the calculator go? <a class="dh-link" href="/feedback?from=daily-handicap">Send feedback</a></p>
 </div>
 </div>
+
+<section class="gc-card dh-chart" id="chart" aria-labelledby="chart-h">
+  <h2 id="chart-h">Daily Handicap lookup chart</h2>
+  <p class="gc-muted" id="chart-intro">A table of GA Handicap bands and the Daily Handicap (Course Handicap in the US) each one gets on one set of tees. Enter the Slope, Scratch Rating and Par, then print it or send the link to your group.</p>
+  <div class="dh-chart-start" id="chart-start">
+    <button type="button" class="gc-btn gc-btn-primary gc-btn-block dh-chart-go" id="chart-open" aria-controls="chart-form" aria-expanded="false">Make a chart</button>
+    <button type="button" class="gc-btn gc-btn-secondary gc-btn-block dh-ex" id="chart-example">Load example</button>
+  </div>
+  <div class="dh-chart-form" id="chart-form" hidden></div>
+  <div class="dh-chart-out" id="chart-out" hidden>
+    <p class="dh-chart-sub" id="chart-sub"></p>
+    <div class="dh-chart-scroll" id="chart-scroll" role="region" aria-label="Daily Handicap chart, scrolls" tabindex="0">
+      <table class="dh-tbl" id="chart-table">
+        <caption class="sr-only" id="chart-cap">Daily Handicap by GA Handicap band</caption>
+        <thead><tr><th scope="col">GA Handicap</th><th scope="col">Daily Handicap</th></tr></thead>
+        <tbody id="chart-body"></tbody>
+      </table>
+    </div>
+    <div class="dh-chart-actions">
+      <button type="button" class="gc-btn gc-btn-primary" id="chart-share">Share chart</button>
+      <button type="button" class="gc-btn gc-btn-secondary" id="chart-copy">Copy link</button>
+      <button type="button" class="gc-btn gc-btn-secondary dh-print-btn" id="chart-print">Print chart</button>
+    </div>
+    <p class="dh-print-only">Daily Handicap = ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor (Golf Australia WHS reference guide, Edition January 2026, §3H). Made at golfcalculators.com/daily-handicap for social scoring, not for submitting an official handicap score.</p>
+  </div>
+</section>
+<div class="gc-toast" id="dh-toast" role="status" aria-live="polite"></div>
 
 <div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 <div class="gc-gear " id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
@@ -523,6 +614,9 @@ html{scroll-padding-top:60px}
     <li>Women and girls: × 1.0483 = <span data-ex="raw-women">14.707</span>, which rounds to <strong data-ex="dh-women">15</strong></li>
   </ol>
   <p>The calculator keeps full precision until the final rounding. The steps above are shown to 3 decimal places.</p>
+  <h3 id="dh-chart-how">Daily Handicap lookup chart</h3>
+  <p>A Daily Handicap chart (the US calls the same figure a Course Handicap) lists every GA Handicap against the strokes it gets from one set of tees. It is the table many clubs put up near the first tee. Enter the Slope Rating, Scratch Rating and Par for the tees and the chart above runs every GA Handicap from +5.0 to 54.0 through the same formula, then groups the results into bands that share a Daily Handicap. You can print it or send the link.</p>
+  <p>Worked example (illustrative numbers): slope 135, Scratch Rating 73.4, Par 72, men's tees. A GA Handicap of 14.2 gives 14.2 × 135 ÷ 113 = 16.965, plus 73.4 − 72 = 1.4 makes 18.365, × 0.93 = 17.079, × 0.9986 = 17.055, which rounds to 17. On the chart that is the row for GA Handicaps 13.7 to 14.6, a Daily Handicap of 17.</p>
   <p class="gc-learn-src" id="rules-source">Source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, §3H (Daily Handicap formulas and rounding).</p>
   <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate your GA Handicap from your rounds</a>.</p>
 
@@ -530,14 +624,19 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>What is a Daily Handicap?</h3><p>It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees.</p></div>
   <div class="gc-faq-item"><h3>How is a Daily Handicap calculated in 2026?</h3><p>((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, §3H). The 0.93 is called the Multiplier.</p></div>
   <div class="gc-faq-item"><h3>What is the Consistency Factor?</h3><p>It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (§3H).</p></div>
-  <div class="gc-faq-item"><h3>What is the 0.93 Multiplier?</h3><p>A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H).</p></div>
+  <div class="gc-faq-item"><h3>What is the 0.93 Multiplier (the 93% allowance)?</h3><p>A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H).</p></div>
   <div class="gc-faq-item"><h3>How do I work out a 9-hole Daily Handicap?</h3><p>Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (§3H). Choose 9 holes in the calculator.</p></div>
   <div class="gc-faq-item"><h3>Where do I find the Slope Rating and Scratch Rating?</h3><p>They are set for each set of tees, usually printed on the scorecard or on the club's Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop.</p></div>
   <div class="gc-faq-item"><h3>How does rounding work?</h3><p>The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H).</p></div>
+  <div class="gc-faq-item"><h3>What is a Daily Handicap chart?</h3><p>A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and <a href="#chart">the chart on this page</a> builds it with the Golf Australia formula. You can print it or share the link.</p></div>
+  <div class="gc-faq-item"><h3>Is a Daily Handicap the same as a Course Handicap?</h3><p>Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula.</p></div>
+  <div class="gc-faq-item"><h3>Does PCC change my Daily Handicap?</h3><p>No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, §3(B) and §3H).</p></div>
+  <div class="gc-faq-item"><h3>What do women and mixed groups use?</h3><p>Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events.</p></div>
 <!-- seo:content:end --></section>
 </main>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/handicap-calculator">GA Handicap calculator</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=daily-handicap">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
@@ -594,6 +693,16 @@ function sfLinks(display, is9) {
   const href = display == null ? '/stableford' : '/stableford?dh=' + encodeURIComponent(display) + '&holes=' + (is9 ? '9' : '18');
   const next = document.getElementById('sfNext'); if (next) next.href = href;
   document.querySelectorAll('.gc-learn a[href^="/stableford"]').forEach(function (a) { a.href = href; });
+}
+// v17: the lookup chart's per-row engine. calculate() below is left byte-for-byte as it was (the v14 rounding-lines guard still reads it);
+// dhCalc repeats its five engine lines exactly, and tests/suites/v17-search.js proves every chart row equals the calculator's own output.
+function dhCalc(ga, slope, scratch, par, gender, is9) {
+  const gaUse = is9 ? ga / 2 : ga;
+  const cf = CF[gender];
+  const raw = ((gaUse * slope / 113) + (scratch - par)) * 0.93 * cf;
+  let daily = Math.round(raw);
+  if (raw > -0.5 && raw < 0) daily = 0;
+  return { gaUse, cf, raw, daily };
 }
 function calculate() {
   showErr('gaErr',''); showErr('slopeErr',''); showErr('scratchErr',''); showErr('parErr','');
@@ -710,7 +819,170 @@ document.getElementById('dh-example').addEventListener('click', function () {
   DH_EX = true; calculate(); DH_EX = false;
   const r = document.getElementById('result'); if (r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 });
+// v17: Daily Handicap lookup chart. Every row is dhCalc(), the same function as the calculator. GA Handicap runs +5.0 to 54.0 in tenths.
+const CH_MIN = -50, CH_MAX = 540; // tenths: -50 = +5.0 (plus handicap), 540 = 54.0
+const CHART_FORM = `
+    <div class="dh-grid">
+      <div>
+        <span class="gc-label" id="cgender-l">Gender</span>
+        <div class="gc-seg" role="radiogroup" aria-labelledby="cgender-l" id="cgender-seg"><label><input type="radio" name="cgender-r" value="men" checked><span>Men / Boys</span></label><label><input type="radio" name="cgender-r" value="women"><span>Women / Girls</span></label></div>
+      </div>
+      <div>
+        <span class="gc-label" id="choles-l">Holes</span>
+        <div class="gc-seg" role="radiogroup" aria-labelledby="choles-l" id="choles-seg"><label><input type="radio" name="choles-r" value="18" checked><span>18 holes</span></label><label><input type="radio" name="choles-r" value="9"><span>9 holes</span></label></div>
+      </div>
+    </div>
+    <div class="dh-3">
+      <div>
+        <label class="gc-label" id="cslopeLabel" for="cslope">Slope</label>
+        <input class="gc-input" type="text" id="cslope" inputmode="numeric" autocomplete="off">
+        <div id="cslopeErr" class="error" style="display:none"></div>
+      </div>
+      <div>
+        <label class="gc-label" id="cscratchLabel" for="cscratch">Scratch Rating</label>
+        <input class="gc-input" type="text" id="cscratch" inputmode="decimal" autocomplete="off">
+        <div id="cscratchErr" class="error" style="display:none"></div>
+      </div>
+      <div>
+        <label class="gc-label" id="cparLabel" for="cpar">Par</label>
+        <input class="gc-input" type="text" id="cpar" inputmode="numeric" autocomplete="off">
+        <div id="cparErr" class="error" style="display:none"></div>
+      </div>
+    </div>
+    <button type="button" class="gc-btn gc-btn-primary gc-btn-block dh-chart-go" id="chart-make">Make chart</button>
+`;
+let DH_CHART_SENT = false, CHART = null; // dh_chart_generated is sent once per visit, only for a chart the user makes (never the example or a shared link)
+function chGa(t) { return t < 0 ? '+' + (Math.abs(t) / 10).toFixed(1) : (t / 10).toFixed(1); }
+function chDh(d) { return d < 0 ? '+' + Math.abs(d) : String(d); }
+function dhChartRows(slope, scratch, par, gender, is9) {
+  const rows = [];
+  for (let t = CH_MIN; t <= CH_MAX; t++) {
+    const daily = dhCalc(t / 10, slope, scratch, par, gender, is9).daily;
+    const last = rows[rows.length - 1];
+    if (last && last.daily === daily) last.to = t; else rows.push({ daily: daily, from: t, to: t });
+  }
+  return rows;
+}
+function chRadio(name) { const r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+function chSetRadio(name, v) { document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) { r.checked = r.value === v; }); }
+function chLabels() {
+  const is9 = chRadio('choles-r') === '9';
+  document.getElementById('cslopeLabel').textContent = is9 ? '9-hole Slope' : 'Slope';
+  document.getElementById('cscratchLabel').textContent = is9 ? '9-hole Scratch Rating' : 'Scratch Rating';
+  document.getElementById('cparLabel').textContent = is9 ? '9-hole Par' : 'Par';
+}
+function chRead() { // same limits as the calculator: Slope 55-155, Par 54-80 (27-40 for 9 holes), ratings within 10 of par
+  ['cslopeErr', 'cscratchErr', 'cparErr'].forEach(function (id) { showErr(id, ''); });
+  const sR = document.getElementById('cslope').value.trim(), cR = document.getElementById('cscratch').value.trim(), pR = document.getElementById('cpar').value.trim();
+  const gender = chRadio('cgender-r') || 'men', is9 = chRadio('choles-r') === '9';
+  let ok = true;
+  const slope = parseFloat(sR), scratch = parseFloat(cR), par = parseFloat(pR);
+  if (!sR || isNaN(slope) || slope < 55 || slope > 155) { showErr('cslopeErr', sR ? 'Slope must be 55–155' : 'Enter the Slope'); ok = false; }
+  if (!cR || isNaN(scratch)) { showErr('cscratchErr', 'Enter Scratch Rating'); ok = false; }
+  const minP = is9 ? 27 : 54, maxP = is9 ? 40 : 80;
+  if (!pR || isNaN(par)) { showErr('cparErr', 'Enter Par'); ok = false; }
+  else if (par < minP || par > maxP) { showErr('cparErr', 'Par must be ' + minP + '–' + maxP + ' for ' + (is9 ? '9' : '18') + ' holes'); ok = false; }
+  if (ok && Math.abs(scratch - par) > 10) { showErr('cscratchErr', 'Looks like 18-hole ratings. Use the 9-hole Slope, Scratch and Par from the scorecard.'); ok = false; }
+  return ok ? { slope: slope, scratch: scratch, par: par, gender: gender, is9: is9 } : null;
+}
+function chartMake(src) { // src: 'user' | 'example' | 'link'
+  const c = chRead(); if (!c) return false;
+  const rows = dhChartRows(c.slope, c.scratch, c.par, c.gender, c.is9);
+  document.getElementById('chart-body').innerHTML = rows.map(function (r) {
+    return '<tr><td>' + chGa(r.from) + ' to ' + chGa(r.to) + '</td><td>' + chDh(r.daily) + '</td></tr>';
+  }).join('');
+  const who = c.gender === 'women' ? 'Women / Girls' : 'Men / Boys', holes = c.is9 ? '9 holes' : '18 holes';
+  const sub = 'Slope ' + c.slope + ' · Scratch ' + c.scratch + ' · Par ' + c.par + ' · ' + who + ' · ' + holes;
+  document.getElementById('chart-sub').textContent = sub;
+  document.getElementById('chart-cap').textContent = 'Daily Handicap by GA Handicap band: ' + sub;
+  document.getElementById('chart-out').hidden = false;
+  CHART = { slope: c.slope, scratch: c.scratch, par: c.par, gender: c.gender, holes: c.is9 ? '9' : '18', sub: sub };
+  if (src === 'user' && !DH_CHART_SENT) { DH_CHART_SENT = true; if (window.gcTrack) gcTrack('dh_chart_generated', 'daily-handicap'); } // anonymous: the event and the tool only, never the slope, ratings or any handicap
+  return true;
+}
+function chartUrl() {
+  const o = /^https?:$/.test(location.protocol) ? location.origin : 'https://golfcalculators.com';
+  return o + '/daily-handicap?chart=1&slope=' + encodeURIComponent(CHART.slope) + '&scratch=' + encodeURIComponent(CHART.scratch) + '&par=' + encodeURIComponent(CHART.par) + '&gender=' + CHART.gender + '&holes=' + CHART.holes + '#chart';
+}
+let dhToastT = 0;
+function dhToast(msg) { const t = document.getElementById('dh-toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(dhToastT); dhToastT = setTimeout(function () { t.classList.remove('show'); }, 2000); }
+function chartCopy() {
+  if (!CHART) return;
+  const url = chartUrl();
+  const done = function () { dhToast('Link copied'); };
+  const legacy = function () { const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { dhToast('Press and hold the address bar to copy'); } document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, legacy); else legacy();
+}
+function chartShare() {
+  if (!CHART) return;
+  const url = chartUrl();
+  if (navigator.share) { navigator.share({ title: 'Daily Handicap chart', text: 'Daily Handicap chart: ' + CHART.sub, url: url }).catch(function () {}); } else chartCopy();
+}
+function chartPrint() {
+  if (!CHART) return;
+  const root = document.documentElement;
+  const done = function () { root.classList.remove('dh-print'); window.removeEventListener('afterprint', done); };
+  root.classList.add('dh-print');
+  window.addEventListener('afterprint', done);
+  window.print();
+  setTimeout(done, 60000);
+}
+// Opened from a shared link: /daily-handicap?chart=1&slope=135&scratch=73.4&par=72&gender=men&holes=18#chart (strictly validated, never trusted)
+function chartFromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('chart') !== '1') return;
+  const g = q.get('gender'), h = q.get('holes'), sl = q.get('slope'), sc = q.get('scratch'), pa = q.get('par');
+  if (g !== 'men' && g !== 'women') return;
+  if (h !== '9' && h !== '18') return;
+  if (!/^\d{2,3}(\.\d)?$/.test(sl || '') || !/^\d{1,3}(\.\d{1,2})?$/.test(sc || '') || !/^\d{2}$/.test(pa || '')) return;
+  chartOpen(); chSetRadio('cgender-r', g); chSetRadio('choles-r', h); chLabels();
+  document.getElementById('cslope').value = sl; document.getElementById('cscratch').value = sc; document.getElementById('cpar').value = pa;
+  if (chartMake('link')) { const el = document.getElementById('chart'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }
+}
+function chartOpen() { // the form is created on first use, so the calculator's own form (and its saved state) is exactly what it was before v17
+  const box = document.getElementById('chart-form');
+  if (box.innerHTML === '') {
+    box.innerHTML = CHART_FORM;
+    document.getElementById('choles-seg').addEventListener('change', chLabels);
+    document.getElementById('chart-make').addEventListener('click', function () { chartMake('user'); });
+    try { // start from the details already used in the calculator on this device
+      const s = JSON.parse(localStorage.getItem(STORAGE) || '{}');
+      if (s.gender) chSetRadio('cgender-r', s.gender);
+      if (s.holes) chSetRadio('choles-r', s.holes);
+      chLabels();
+      if (s.slope) document.getElementById('cslope').value = s.slope;
+      if (s.scratch) document.getElementById('cscratch').value = s.scratch;
+      if (s.par) document.getElementById('cpar').value = s.par;
+    } catch (e) {}
+  }
+  box.hidden = false;
+  document.getElementById('chart-start').hidden = true;
+  return box;
+}
+function chartInit() {
+  document.getElementById('chart-open').addEventListener('click', function () { chartOpen(); document.getElementById('cslope').focus(); });
+  document.getElementById('chart-example').addEventListener('click', function () { // illustrative ratings (the same as the worked example under the chart): not counted as a chart made
+    chartOpen();
+    chSetRadio('cgender-r', 'men'); chSetRadio('choles-r', '18'); chLabels();
+    document.getElementById('cslope').value = '135'; document.getElementById('cscratch').value = '73.4'; document.getElementById('cpar').value = '72';
+    chartMake('example');
+  });
+  document.getElementById('chart-share').addEventListener('click', chartShare);
+  document.getElementById('chart-copy').addEventListener('click', chartCopy);
+  document.getElementById('chart-print').addEventListener('click', chartPrint);
+  chartFromUrl();
+}
+// v17: opened from the GA Handicap calculator ("Now get your Daily Handicap"): say where the index came from and offer the way back
+(function () {
+  if (!/[?&]from=handicap(&|$)/.test(location.search)) return;
+  const qGa = (location.search.match(/[?&]ga=([^&]*)/) || [])[1];
+  const g = qGa != null ? decodeURIComponent(qGa.replace(/\+/g, '%2B')).trim() : '';
+  if (GA_RE.test(g)) document.getElementById('hi-back-ga').textContent = g;
+  else document.getElementById('hi-back-ga').textContent = 'above';
+  document.getElementById('hi-back').hidden = false;
+})();
 loadSaved();
+chartInit();
 </script>
 <!-- Email signup + gear (v11): verbatim copy of /gc-grow.js. tests/run fails if it drifts. -->
 <script type="application/json" data-src="/affiliates.json">{
