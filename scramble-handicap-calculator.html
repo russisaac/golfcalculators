@@ -382,10 +382,12 @@ html{scroll-padding-top:60px}
      was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
      v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
@@ -558,6 +560,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="scramble"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=scramble-handicap-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
