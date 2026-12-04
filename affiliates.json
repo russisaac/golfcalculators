@@ -16,6 +16,7 @@
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "nassau": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "wolf": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }

@@ -219,5 +219,42 @@ module.exports = {
       ['Do you round each player or the team total?', 'The team total, once. The USGA applies the percentages to unrounded Course Handicaps, adds them and rounds the total to the nearest whole number, with .5 rounding up (Rule 6.2a). Rounding each player first can put you a stroke out. A plus team handicap rounds toward zero.'],
       ['Can our event use different percentages?', 'Yes. The Appendix C allowances are recommendations for a normal field, and a committee can set its own in the terms of the competition. Choose Custom % and enter them, lowest handicap first.']
     ]
+  },
+  'wolf-golf-calculator': {
+    name: 'Wolf Golf Calculator',
+    how: `
+  <h2 id="how-h">How it's calculated</h2>
+  <p>Wolf is a betting game for 3, 4 or 5 players with house rules. There is no official rulebook (it is not in the Rules of Golf or the Rules of Handicapping), so groups play it differently. This calculator uses one common default, shown below, and lists every hole so you can check it.</p>
+  <ul class="gc-learn-list">
+    <li>Tee order is fixed and the Wolf rotates: player 1 is Wolf on hole 1, player 2 on hole 2, and so on. The Wolf tees off last, after watching everyone else.</li>
+    <li>On each hole the Wolf calls one of three things. <strong>Partner</strong>: picks a named player after seeing their drive, and a pass on a drive is final. <strong>Lone Wolf</strong>: plays alone, decided after watching the drives. <strong>Blind Wolf</strong>: plays alone, declared before anyone tees off.</li>
+    <li>The best ball of each side decides the hole (gross or net). With four players a Partner hole is 2 v 2 and a Lone or Blind hole is 1 v 3; with three it is 2 v 1 or 1 v 2; with five it is 2 v 3 or 1 v 4.</li>
+    <li>Every winner takes N units from every loser. N is 1 on a Partner hole, 2 on Lone Wolf and 3 on Blind Wolf, win or lose. You can change the three rates under More options. Units always add to zero.</li>
+    <li>A tie pays nothing. With <strong>Carry halved holes</strong> on, a halved hole adds its rate to a pot, and the next hole that is won or lost pays its own rate plus the pot. Consecutive halves stack, and a pot still open after the last hole is left on the table.</li>
+    <li><strong>Catch-up</strong> (on by default): when the holes don't divide evenly by the players, the player with the lowest balance is Wolf on each leftover hole, recomputed after every hole. That is holes 17 and 18 with four players, 16 to 18 with five, and hole 9 of a nine-hole round with four. With three players there are no leftover holes. A tie for last goes to the earlier player in tee order.</li>
+    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (the same singles allowance as our match play and Nassau calculators; Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, January 2026, §10B).</li>
+  </ul>
+  <p>Units become dollars at your stake per unit ($5 by default), then the payments are settled in the fewest transfers, the same way as our Skins calculator. A lost Blind Wolf in a foursome costs 9 units, $45 at the default, so many groups play for less.</p>
+  <h3>Worked example</h3>
+  <p>$5 a unit, four players, gross, default rates, carry off. Hole 1: Alex is Wolf and takes Blake. The best ball is 4 against 5, so Alex and Blake each win 1 unit from each of Casey and Drew. Hole 2: Blake goes Lone Wolf and scores 3 against a best of 4, so Alex, Casey and Drew each pay Blake 2 units. Hole 3: Casey goes Blind Wolf and scores 3 against a best of 4, so each of the others pays Casey 3 units. Hole 4: Drew takes Alex and the best balls tie at 4, so nothing is paid.</p>
+  <ul class="gc-learn-list">
+    <li>Units: Alex −3, Blake +5, Casey +5, Drew −7.</li>
+    <li>At $5 a unit: Alex −$15, Blake +$25, Casey +$25, Drew −$35.</li>
+  </ul>
+  <p class="gc-learn-result">Drew pays Blake $25.00, Alex pays Casey $15.00 and Drew pays Casey $10.00.</p>
+  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>
+  <p class="gc-learn-src" id="rules-source">Wolf has no official rules; this is the default variant (every winner takes the units from every loser, Lone Wolf double, Blind Wolf triple). Sources checked 30 Nov 2026: Live Links Golf and WhyGolf (the same principle, for 3 to 5 players). Divot Golf (18 Nov 2026) and National Club Golfer (25 Jun 2025) describe a different points table (2/3/4/8, points only) that this calculator does not use. “Best ball of a side” as in <a href="https://www.randa.org/en/rog/the-rules-of-golf/rule-23" rel="noopener"><cite>R&amp;A Rule 23</cite></a>.</p>`,
+    faq: [
+      ['What is Wolf in golf?', 'Wolf is a betting game for 3 to 5 players. The players tee off in a fixed order and the Wolf rotates each hole, teeing off last. On each hole the Wolf picks a partner, or plays alone as a Lone Wolf or Blind Wolf, and the best ball of each side wins the hole. It is a house game, not part of the Rules of Golf.'],
+      ['What is the difference between Lone Wolf and Blind Wolf?', 'A Lone Wolf decides to play alone after watching everyone drive. A Blind Wolf declares before anyone tees off, so it is riskier and pays more: by default a Partner hole is worth 1 unit, a Lone Wolf 2 and a Blind Wolf 3, from every opponent, win or lose.'],
+      ['How much can a Blind Wolf lose?', 'In a foursome a lost Blind Wolf is 3 units to each of the other three players: 9 units, which is $45 at the default $5 a unit. You can lower the stake or change the three rates under More options.'],
+      ['Can a player pass on a drive and pick them later?', 'No. In the default variant, passing on a player after their drive is final: the Wolf may not come back to them. Choose the call that matches what happened, then enter the scores.'],
+      ['What happens when the best balls tie?', 'A tie pays nothing by default. Switch on “Carry halved holes” and a halved hole adds its rate to a pot, which the next hole that is won or lost pays on top of its own rate. Halves stack, and a pot still open after the last hole is left on the table.'],
+      ['Who is Wolf on holes 17 and 18?', 'With four players over 18 holes the rotation covers 16 holes, so with Catch-up on (the default) the player with the lowest balance is Wolf on 17 and 18, recomputed after hole 17. Five players get this on 16, 17 and 18, and a nine-hole round with four players on hole 9. Three players have no leftover holes. Turn Catch-up off to keep rotating in tee order.'],
+      ['Is there an official rulebook for Wolf?', 'No. Wolf is a social game and the rules vary by group. This calculator uses the most common default (checked 30 Nov 2026) and lists every hole. Other versions exist: a 2/3/4/8 points table, a Wolf who tees off first, or different names for Lone and Blind Wolf. They are not built in, so agree your rules on the first tee.'],
+      ['Should Australians enter their Daily Handicap?', 'Yes. Golf Australia\'s WHS guide (January 2026, §10B) works match play strokes from the difference between the players\' Daily Handicaps, so enter each player\'s Daily Handicap for the tees being played and choose Course Handicap. It already includes Golf Australia\'s 0.93 multiplier and the Consistency Factor, so it is not the same number as a USGA Course Handicap.'],
+      ['How are handicaps used in a net Wolf?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference, on the holes with the lowest stroke index, the same as singles match play. The calculator uses the net score of each player to find the best ball of each side. Our Match play strokes calculator shows the same strokes for a pair of players.', {text:'Match play strokes calculator', href:'/match-play-handicap-calculator'}],
+      ['Can you play Wolf with 3 or 5 players?', 'Yes. With three players the sides are 2 v 1 (or 1 v 2) and everyone is Wolf equally often over 18 holes. With five players a Partner hole is 2 v 3 and a Lone or Blind hole is 1 v 4, and the Wolf still takes the same units from every loser.']
+    ]
   }
 };
