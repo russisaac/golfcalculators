@@ -491,7 +491,7 @@ html{scroll-padding-top:60px}
      "name": "Can players on different tees play skins together?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Each player gets shots by their own tee's stroke index, and a hole is decided on net score against each player's own par, so a net 6 on a par 5 ties a net 5 on a par 4 (Golf Australia WHS guide, January 2026, §3(I)). Turn on “Players on different tees” in setup."
+      "text": "Yes. Each player gets shots by their own tee's stroke index, and a hole is decided on net score against each player's own par, so a net 6 on a par 5 ties a net 5 on a par 4 (Golf Australia WHS guide, January 2026, section 3(I)). Turn on “Players on different tees” in setup."
      }
     }
    ]
@@ -594,7 +594,7 @@ html{scroll-padding-top:60px}
     </div>
     <p class="gc-muted" id="course-help" style="margin-top:var(--s2)">Par and stroke index go in hole by hole. Name the course and you can save the card at the end, so next time it fills in with one tap.</p>
     <label class="sk-switch" id="mixed-wrap" style="margin-top:var(--s2)"><input type="checkbox" id="mixed" aria-describedby="mixed-help"> Players on different tees</label>
-    <p class="gc-muted" id="mixed-help">Each player uses their own tee’s par and stroke index, and skins compare net scores against each player’s own par (Golf Australia §3(I)).</p>
+    <p class="gc-muted" id="mixed-help">Each player uses their own tee’s par and stroke index, and skins compare net scores against each player’s own par (Golf Australia section 3(I)).</p>
     <div id="tee2-box" style="margin-top:var(--s2)" hidden>
       <div class="sk-cname sk-tee2"><div><label class="gc-label" for="t2name">Second tee</label><input class="gc-input" id="t2name" type="text" autocomplete="off" autocapitalize="words" maxlength="20" placeholder="e.g. Red"></div></div>
       <div id="saved2-wrap" style="margin-top:var(--s3)" hidden><h3 class="gc-label" id="saved2-l">Second tee card from Your courses</h3>
@@ -725,7 +725,7 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>How are skins payouts split?</h3><p>Each player's balance is the stake × (number of players × their skins − total skins won), so the balances always add up to $0. The calculator then lists who pays whom, matching the biggest debts with the biggest winnings so the group needs only a few payments.</p></div>
   <div class="gc-faq-item"><h3>How are handicap strokes given in net skins?</h3><p>Players get one stroke on each hole whose stroke index is at or below their Daily Handicap, and a second on the hardest holes if it is over 18. A plus handicap gives strokes back from stroke index 18. For 9 holes, use each player's 9-hole Daily Handicap (from the <a href="/daily-handicap">Daily Handicap calculator</a>), not half the 18-hole one.</p></div>
   <div class="gc-faq-item"><h3>Pot or pay each other?</h3><p>Paying each other is the classic way: every skin is worth the stake from each of the other players. With a pot, everyone puts in an equal share of the skins won × the stake, and each winner takes the stake for every skin. Pot amounts are smaller: a quarter of pay-each-other in a four-ball. Choose under More options.</p></div>
-  <div class="gc-faq-item"><h3>Can players on different tees play skins together?</h3><p>Yes. Each player gets shots by their own tee's stroke index, and a hole is decided on net score against each player's own par, so a net 6 on a par 5 ties a net 5 on a par 4 (Golf Australia WHS guide, January 2026, §3(I)). Turn on “Players on different tees” in setup.</p></div>
+  <div class="gc-faq-item"><h3>Can players on different tees play skins together?</h3><p>Yes. Each player gets shots by their own tee's stroke index, and a hole is decided on net score against each player's own par, so a net 6 on a par 5 ties a net 5 on a par 4 (Golf Australia WHS guide, January 2026, section 3(I)). Turn on “Players on different tees” in setup.</p></div>
 <!-- seo:content:end --></section>
 </main>
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
@@ -969,7 +969,7 @@ function hcp9Of(p) { return p.hcp9 != null && p.hcp9 !== '' ? parseHcp(p.hcp9) :
 function hcpFor(st, p) { return isNine(st) ? hcp9Of(p) : parseHcp(p.hcp); }
 function needsCheck9(st, p) { return isNine(st) && (p.hcp9 == null || p.hcp9 === '') && parseHcp(p.hcp) !== 0; }
 function check9Note(p) { return 'Half of 18-hole DH ' + fmtHcp(parseHcp(p.hcp)) + ': please check'; } // one line at 320 px
-// Mixed tees (v9 P3, Golf Australia WHS reference guide, January 2026, §3(I)): each player plays their own tee's par
+// Mixed tees (v9 P3, Golf Australia WHS reference guide, January 2026, section 3(I)): each player plays their own tee's par
 // and stroke index (st.tee2 for players with tee 1). The Daily Handicap already allows for the tees, so no strokes are
 // added for the par difference; a skin is won on net score relative to each player's own par (a net 6 on a par 5 ties
 // a net 5 on a par 4). Off (or no tee2): exactly the previous rule.
@@ -997,7 +997,7 @@ function compute(st) {
     played++; e.played = true; e.gross = sc.slice();
     e.net = sc.map(function (g, i) { return g - strokes[i]; });
     var cmp = e.net;
-    if (mixed) { e.rel = e.net.map(function (v, i) { return v - e.pars[i]; }); cmp = e.rel; } // §3(I): versus own par
+    if (mixed) { e.rel = e.net.map(function (v, i) { return v - e.pars[i]; }); cmp = e.rel; } // section 3(I): versus own par
     var low = Math.min.apply(null, cmp);
     var win = []; cmp.forEach(function (v, i) { if (v === low) win.push(i); });
     e.low = low; e.carryIn = carry;
@@ -1070,7 +1070,7 @@ function shareText(st, r, link) { // plain ASCII (GSM-7 for SMS); the last line 
   lines.push('Settled at ' + (link || URL));
   return window.GCShare ? window.GCShare.gsm(lines.join('\n')) : lines.join('\n');
 }
-// Result link payload (share-link design §2): only the inputs; the viewer recomputes with this engine.
+// Result link payload (share-link design section 2): only the inputs; the viewer recomputes with this engine.
 // {"v":1,"t":"sk","$":"5","r":"18"|"f"|"b","m":"f"|"o"|"g","a":100,"c":0|1,"e":"n"|"p","o":playoff winner|null,
 //  "par":"443544345…","si":"53179bdfh…" (base36),"pl":[[name, 18-hole DH, 9-hole DH|null, "45453-…" (base36 1-20, - not played)],…]}
 var HMIN = -10, HMAX = 54;
@@ -1093,7 +1093,7 @@ function toPayload(st) {
       return row;
     }), tees: mixed ? { a: String((st.course && st.course.tee) || '').trim().slice(0, 20), b: String(st.tee2.name || '').trim().slice(0, 20), par: st.tee2.par.map(Number).join(''), si: st.tee2.si.map(function (x) { return (+x).toString(36); }).join('') } : undefined };
 }
-function fromPayload(o) { // whitelist rebuild; null on anything out of range (share-link design §6)
+function fromPayload(o) { // whitelist rebuild; null on anything out of range (share-link design section 6)
   var G = window.GCShare, get = G.get;
   if (!o || typeof o !== 'object' || get(o, 'v') !== 1 || get(o, 't') !== 'sk') return null;
   var st$ = get(o, '$'), r = get(o, 'r'), m = get(o, 'm'), a = get(o, 'a'), c = get(o, 'c'), e = get(o, 'e'), po = get(o, 'o'), par = get(o, 'par'), si = get(o, 'si'), pl = get(o, 'pl'), tz = get(o, 'tees'), py = get(o, 'pay');
@@ -1581,7 +1581,7 @@ var dhSet = null;
     if (v != null && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
   } catch (e) {}
 })();
-/* Shared result viewer (share-link design §5) */
+/* Shared result viewer (share-link design section 5) */
 var opening = Promise.resolve();
 function openShared(raw) {
   RAW = raw; VIEW = null; LINK = null; document.documentElement.classList.add('gc-view', 'gc-wait');
