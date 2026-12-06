@@ -1,5 +1,5 @@
 // Stableford fixes (P3): plus-handicap note beside the field; 9-hole strokes go by the rank of the 18-hole stroke indexes, and a
-// "+" handicap is a plus handicap (strokes given back from SI 18 up, GA WHS guide §10C).
+// "+" handicap is a plus handicap (strokes given back from SI 18 up, GA WHS guide section 10(C)).
 // Expected strokes are written out by hand from the built-in card, not computed by the page.
 const {SITE,boot,ok,report,path,fs}=require('../lib/harness');
 const file=path.join(SITE,'stableford.html');

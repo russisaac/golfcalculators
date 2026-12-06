@@ -21,7 +21,7 @@ const PAR=[4,4,3,5,4,4,3,4,5,4,4,3,5,4,4,3,4,5],SI=[5,3,1,7,9,11,13,15,17,2,4,6,
  ok('nav links all three calculators',['/skins','/stableford','/daily-handicap'].every(u=>d.querySelector(`nav a[href="${u}"]`))&&!!d.querySelector('a.gc-brand[href="/"]'));
  ok('Next step card → Skins, Privacy footer',!!d.querySelector('a.next-card[href="/skins"]')&&!!d.querySelector('footer a[href="/privacy"]'));
  ok('no Calculate button: results update live',![...d.querySelectorAll('button')].some(b=>/calculate/i.test(b.textContent)));
- ok('countback source and edition cited by the result',/Australian Countback Method, Golf Australia WHS Official reference guide for Australian administrators, Edition January 2026, §11/.test(txt(h.$('result-src')))&&/Rule 21\.1b/.test(txt(h.$('result-src'))));
+ ok('countback source and edition cited by the result',/Australian Countback Method, Golf Australia WHS Official reference guide for Australian administrators, Edition January 2026, section 11/.test(txt(h.$('result-src')))&&/Rule 21\.1b/.test(txt(h.$('result-src'))));
  ok('OG/Twitter tags present (P2)',['og:title','og:image','og:image:alt'].every(p=>d.querySelector(`meta[property="${p}"]`))&&!!d.querySelector('meta[name="twitter:image"]'));
  ok('opens on setup with 1 player and the standard card',!h.$('scr-setup').hidden&&h.w.GCStablefordUI.state().players.length===1&&h.w.GCStablefordUI.state().course.si.join()===SI.join());}
 
