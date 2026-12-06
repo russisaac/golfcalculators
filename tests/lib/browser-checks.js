@@ -393,7 +393,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       await check('v9 P2 stableford result: Update saved course?',w,'/stableford',async p=>{await sfAskUpd(p);await p.evaluate(()=>document.getElementById('course-ask').scrollIntoView({block:'center'}));},`v9-p2-stableford-result-update-ask-${sz}.png`,hgt);
     }
   }
-  // v9 P3 mixed tees (GA §3(I)): setup with tees, hole screen with the second tee row, result, Stableford tab 2
+  // v9 P3 mixed tees (GA section 3(I)): setup with tees, hole screen with the second tee row, result, Stableford tab 2
   const hasMixed=/id="mixed"/.test(fs.readFileSync(path.join(SITE,'skins.html'),'utf8'));
   if(hasMixed){
     const skMix=async (p,scr)=>{await p.evaluate(scr=>{localStorage.clear();const U=GCSkinsUI,s=GCSkins.exampleState();s.mixed=true;s.course={name:'Lakes',tee:'Blue'};
@@ -870,7 +870,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   }
   await b.close();
   const lh=[];
-  // the Stableford example as a shared result link (same bytes the page writes; share-link design §3 sample)
+  // the Stableford example as a shared result link (same bytes the page writes; share-link design section 3 sample)
   const SHARED='/stableford#r=1z.TY7BSsNQFER_Rc76Cibvzk19uy66EVy5DFk801QLKQ2tSEH899JHEWc1zDCH-eGb3BhfZM47jJHM5lIOyzw9jOW0xTiRaVYYF_KTsZRb4J7knlx_BuO8J6PUdM_v291n67Eq4_Sxx1hmct_zOs1Y0xqSh9wleQp5khis560csNbwqkr3O_1Wvxyx1o0IdQqPCHknSVHr9Yw91vW_bxXBMPxeAQ';
   const SKSHARED='/skins#r=1z.Tc5NbsJADEDhuzyx9CJDbEi9K-0tIhYDDC1ioIj0DyHujiZAhLwZyd88-cwvHoRvnG6LMMIxhCNOaBB2OGuEiIeqEpa9Tzh7hC98_5OzcIjlh2ptqrXa8EDoNqVZh-nLYrX-HOukicv0sUE4ZLxtec3pH6nkVlKrTSdqpXAb5tIyy3GbEL0r07Iq2zuyXr3FLp2QZmhpQU-wV-_H9IeE8dCycuojqaU1v1wB'; // the Skins example link (tests/baseline/skins-share-link-12nov.json)
   if(!noLh){for(const [n,u] of [['home','/'],['skins','/skins'],['skins-shared',SKSHARED],['stableford','/stableford'],['stableford-shared',SHARED],['privacy','/privacy'],['daily-handicap','/daily-handicap'],['handicap-calculator','/handicap-calculator'],['handicap-shared','/handicap-calculator#d=181.208.164.181.216.173.218.236'],['scramble-handicap-calculator','/scramble-handicap-calculator'],['scramble-shared','/scramble-handicap-calculator#r=1.eyJ2IjoxLCJzIjo0LCJtIjoidXNnYSIsImsiOiJoaSIsInIiOjAsInAiOltbIkFsZXgiLDguNF0sWyJCbGFrZSIsMTIuNl0sWyJDYXNleSIsMjMuNF0sWyJEcmV3IiwzMS4yXV0sImMiOlsxMzUsNzIuMyw3Ml19'],['match-play-handicap-calculator','/match-play-handicap-calculator'],['matchplay-shared',MPSH],['nassau-calculator','/nassau-calculator'],['nassau-shared',NSSH],['wolf-golf-calculator','/wolf-golf-calculator'],['wolf-shared',WFSH],['feedback','/feedback'],['feedback-thanks','/feedback-thanks']]){
