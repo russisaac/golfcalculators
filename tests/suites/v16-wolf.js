@@ -183,7 +183,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('How says there is no official rulebook and names the default variant',/no official rulebook/i.test(how)&&/default/i.test(how));
  ok('How defines Lone vs Blind Wolf and says a lost Blind Wolf in a foursome is 9 units ($45)',/Lone Wolf/.test(how)&&/Blind Wolf/.test(how)&&/9 units/.test(how)&&/\$45/.test(how+faq));
  ok('How: sources dated 30 Nov 2026 (Live Links Golf, WhyGolf); Divot Golf / National Club Golfer are a different table; R&A Rule 23 for best ball only',/30 Nov 2026/.test(txt(d.getElementById('rules-source')))&&/Live Links Golf/.test(how)&&/WhyGolf/.test(how)&&/Divot Golf/.test(how)&&/National Club Golfer/.test(how)&&/Rule 23/.test(how));
- ok('FAQ: AU §10B Daily Handicap answer, catch-up, carry and ties are covered',/Daily Handicap/.test(faq)&&/§10B/.test(faq)&&/catch-up/i.test(faq)&&/carry/i.test(faq)&&/tie/i.test(faq));
+ ok('FAQ: AU section 10(B) Daily Handicap answer, catch-up, carry and ties are covered',/Daily Handicap/.test(faq)&&/section 10\(B\)/.test(faq)&&/catch-up/i.test(faq)&&/carry/i.test(faq)&&/tie/i.test(faq));
  const ld=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
  ok('JSON-LD: WebApplication + FAQPage + BreadcrumbList; FAQ count matches the visible FAQ',ld['@graph'].map(x=>x['@type']).join()==='WebApplication,FAQPage,BreadcrumbList'&&ld['@graph'][1].mainEntity.length===d.querySelectorAll('.gc-faq-item').length);
  ok('/wolf-golf-calculator.html redirects (301!) to the clean URL',/^\/wolf-golf-calculator\.html \/wolf-golf-calculator 301!$/m.test(rd('_redirects')));
