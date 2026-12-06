@@ -13,22 +13,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
 <title>Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)</title>
-<meta name="description" content="Eight free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, Wolf, scramble, Handicap Index and Daily Handicap.">
+<meta name="description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <link rel="canonical" href="https://golfcalculators.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
 <meta property="og:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta property="og:description" content="Eight free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, Wolf, scramble, Handicap Index and Daily Handicap.">
+<meta property="og:description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <meta property="og:url" content="https://golfcalculators.com/">
 <meta property="og:image" content="https://golfcalculators.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golf Calculators: eight golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
+<meta property="og:image:alt" content="Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta name="twitter:description" content="Eight free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, Wolf, scramble, Handicap Index and Daily Handicap.">
+<meta name="twitter:description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/home.png">
-<meta name="twitter:image:alt" content="Golf Calculators: eight golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
+<meta name="twitter:image:alt" content="Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
 <meta name="google-site-verification" content="NdvPQyGmfWnsZmDl3yXK1pseexI_t8DYFPOClJAqC3I" />
 <script type="application/ld+json">
 {
@@ -291,13 +291,17 @@ html{scroll-padding-top:60px}
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
      v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
      opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
+     v19: the tool may also be "vegas" or "nines". vegas_settle (a Las Vegas round was settled; never the Load example)
+     carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
+     example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
+     Never names, handicaps, scores or money.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -332,6 +336,11 @@ html{scroll-padding-top:60px}
       var P = PLAYERS[name];
       if (!ON || tool !== P[0] || typeof item !== 'string' || P[1].indexOf(item) < 0) return false;
       gtag('event', name, { players: item });
+      return true;
+    }
+    if (name === 'nines_settle') { // v19: {mode, players} only; Nines is 3 players, Split Sixes 3 or 4
+      if (!ON || tool !== 'nines' || !((item === 'nines' && store === '3') || (item === 'split6' && (store === '3' || store === '4')))) return false;
+      gtag('event', name, { mode: item, players: store });
       return true;
     }
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
@@ -382,6 +391,8 @@ html{scroll-padding-top:60px}
     <a href="/match-play-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg><strong>Match Play Strokes →</strong><span>Who gets how many strokes on which holes: singles, four-ball, foursomes.</span><b class="lp-eg">Strokes: Blake 7</b></a>
     <a href="/nassau-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.5 4.5 3 4.5 1.3 4.5 3.5-2 3.5-4.5 3.5-4.5-1.5-4.5-3.5"/></svg><strong>Nassau →</strong><span>Front, back and overall with 2-down presses, 1v1 or 2v2. Who pays whom.</span><b class="lp-eg">Blake pays Alex $5</b></a>
     <a href="/wolf-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3l4.5 3.5h7L20 3v9.5c0 4.5-3.5 7.5-8 8.5-4.5-1-8-4-8-8.5z"/><path d="M9 12.5h.01M15 12.5h.01M10.5 17h3"/></svg><strong>Wolf →</strong><span>3 to 5 players: Partner, Lone or Blind Wolf. Who pays whom.</span><b class="lp-eg">Drew pays Blake $25</b></a>
+    <a href="/las-vegas-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg><strong>Las Vegas →</strong><span>Four players, two teams, team numbers and the birdie flip. Who pays whom.</span><b class="lp-eg">Casey pays Alex $25</b></a>
+    <a href="/nines-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg><strong>Nines &amp; Split Sixes →</strong><span>3 or 4 players: 5-3-1 or 4-2-0 a hole, ties included. Who pays whom.</span><b class="lp-eg">Casey pays Alex $75</b></a>
   </div>
   <section class="lp-how" id="how-we-calculate" aria-labelledby="how-we-h">
     <h2 id="how-we-h">How we calculate</h2>
@@ -393,6 +404,8 @@ html{scroll-padding-top:60px}
       <li><a href="/match-play-handicap-calculator#how-h">Match play strokes</a>: the Appendix C allowances (100% singles, 90% of the difference for four-ball since 2024, 50% of combined for foursomes), applied to the unrounded Course Handicap and rounded once.</li>
       <li><a href="/nassau-calculator#how-h">Nassau</a>: front, back and overall bets with the usual 2-down automatic presses (a house convention, not a Rule of Golf), settled in the fewest payments.</li>
       <li><a href="/wolf-golf-calculator#how-h">Wolf</a>: Partner, Lone and Blind Wolf with a rotating Wolf, best ball of each side and every winner taking units from every loser (a house game with no official rulebook), settled in the fewest payments.</li>
+      <li><a href="/las-vegas-golf-calculator#how-h">Las Vegas</a>: two teams of two make a number from their scores, lower score first, with the birdie flip and partners rotating every six holes (a house game with no official rulebook), settled in the fewest payments.</li>
+      <li><a href="/nines-calculator#how-h">Nines and Split Sixes</a>: 5-3-1 or 4-2-0 points a hole with the usual tie splits, each pair settling its points difference (house games with no official rulebook), in the fewest payments.</li>
       <li><a href="/stableford#how-h">Stableford</a>: points per hole against your net par, as in the Rules of Golf, Rule 21, with the countback.</li>
       <li><a href="/skins#how-h">Skins</a>: lowest score wins each hole, gross or net, with carryovers, then one settle-up showing who pays whom.</li>
     </ul>
