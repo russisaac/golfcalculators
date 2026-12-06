@@ -49,7 +49,7 @@ for(const [name,mode,chs,hi,raw,team] of EX){const h=mk();
   else chs.forEach((v,i)=>h.set('ph'+i,String(v)));
   ok('example typed into the page: '+name,txt(h.$('sc-out'))===String(team)&&/^Team handicap: \S+ → \S+$/.test(txt(h.$('sc-result'))),txt(h.$('sc-result')));}
 {const h=mk();radio(h,'size','4');radio(h,'mode','ambrose');[10,15,20,25].forEach((v,i)=>h.set('ph'+i,String(v)));radio(h,'round','1');
- ok('one decimal place (GA §10(A) note): Ambrose 10, 15, 20, 25 → 8.75 → 8.8, and the hero says so',txt(h.$('sc-out'))==='8.8'&&/one decimal place/.test(txt(h.$('sc-rule'))),txt(h.$('sc-result')));}
+ ok('one decimal place (GA section 10(A) note): Ambrose 10, 15, 20, 25 → 8.75 → 8.8, and the hero says so',txt(h.$('sc-out'))==='8.8'&&/one decimal place/.test(txt(h.$('sc-rule'))),txt(h.$('sc-result')));}
 // ---- 4. rounding and plus handicaps ----
 ok('rounding: .5 up (Rule 6.2a): 6.5 → 7, 13.65 → 14, 5.49 → 5',G.roundTo(6.5,0)===7&&G.roundTo(13.65,0)===14&&G.roundTo(5.49,0)===5);
 ok('rounding: a plus total moves toward zero (GA): +0.5 → 0 (not −0), +2.5 → +2, +2.501 → +3, +1.35 → +1',Object.is(G.roundTo(-0.5,0),0)&&G.roundTo(-2.5,0)===-2&&G.roundTo(-2.501,0)===-3&&G.roundTo(-1.35,0)===-1);
@@ -123,7 +123,7 @@ for(const [label,obj] of [['5 players',{v:1,s:4,m:'usga',k:'ch',r:0,p:[['a',1],[
  const vis=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]),ld=(faq.mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer.text)]);
  ok('FAQ: 5–8 questions, JSON-LD = visible text, each answer ≤ 60 words',vis.length>=5&&vis.length<=8&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([,a])=>words(a)<=60),vis.map(([q,a])=>words(a)).join());
  ok('FAQ covers Ambrose vs Texas scramble and the 4-person allowances, citing USGA and Golf Australia with dates',vis.some(([q])=>/Ambrose and a Texas scramble/.test(q))&&vis.some(([q,a])=>/4-person/.test(q)&&/25%, 20%/.test(a)+/USGA/.test(a))&&vis.some(([,a])=>/Golf Australia.*January 2026/.test(a))&&vis.some(([,a])=>/USGA, checked 28 Nov 2026/.test(a)));
- const rs=d.getElementById('rules-source');ok('rules source links USGA Appendix C and the Golf Australia guide (Edition January 2026, §10(A))',!!rs.querySelector('a[href="https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h5.htm"]')&&!!rs.querySelector('a[href*="static.golf.com.au"]')&&/Edition January 2026, §10\(A\)/.test(txt(rs)));
+ const rs=d.getElementById('rules-source');ok('rules source links USGA Appendix C and the Golf Australia guide (Edition January 2026, section 10(A))',!!rs.querySelector('a[href="https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h5.htm"]')&&!!rs.querySelector('a[href*="static.golf.com.au"]')&&/Edition January 2026, section 10\(A\)/.test(txt(rs)));
  const ex={};for(const e of d.querySelectorAll('[data-ex]'))ex[e.getAttribute('data-ex')]=txt(e);
  const E=G.EXAMPLE,chs=E.players.map(p=>G.courseHcp(p[1],E.course.sl,E.course.cr,E.course.par)),r=G.team(C(chs),'usga'),amb=G.team(C([10,15,28,38]),'ambrose');
  const want={'hi-0':'8.4','hi-1':'12.6','hi-2':'23.4','hi-3':'31.2',cr:'72.3',sl:'135',par:'72',raw:G.fmtRaw(r.raw,0),team:String(G.roundTo(r.raw,0)),'amb-raw':G.fmtRaw(amb.raw,0),'amb-team':String(G.roundTo(amb.raw,0))};

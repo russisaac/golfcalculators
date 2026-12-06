@@ -43,7 +43,7 @@
     "title": "Daily Handicap Chart",
     "value": "Slope, scratch and par in. A printable lookup chart out.",
     "ogTitle": "Daily Handicap Calculator & Chart | 0.93 Formula (GA)",
-    "ogDescription": "Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.",
+    "ogDescription": "Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.",
     "alt": "Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -66,8 +66,8 @@
     "kicker": "Free golf calculator",
     "title": "Scramble & Ambrose",
     "value": "Team handicaps for 2, 3 or 4 players, USGA or Ambrose.",
-    "ogTitle": "Scramble Handicap Calculator – Texas Scramble & Ambrose",
-    "ogDescription": "Team handicap for a 2, 3 or 4-person scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%), Ambrose ÷ 8 or your own %, with the working shown.",
+    "ogTitle": "Scramble Handicap Calculator | Texas Scramble & Ambrose",
+    "ogDescription": "Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.",
     "alt": "Scramble & Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -78,8 +78,8 @@
     "kicker": "Free golf calculator",
     "title": "Match Play Strokes",
     "value": "Singles, four-ball and foursomes, the 2024 way.",
-    "ogTitle": "Match Play Handicap Calculator – Four-Ball & Foursomes",
-    "ogDescription": "Who gets how many strokes, on which holes: singles 100%, four-ball 90% of the difference (2024), foursomes 50%. Stroke table and live match tracker.",
+    "ogTitle": "Match Play Handicap Calculator | Four-Ball & Foursomes",
+    "ogDescription": "Who gets how many strokes, and on which holes: singles 100%, four-ball (4BBB) 90% of the difference (2024), foursomes 50%. Stroke table included.",
     "alt": "Match Play Strokes: Singles, four-ball and foursomes, the 2024 way. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -90,8 +90,8 @@
     "kicker": "Free golf calculator",
     "title": "Nassau",
     "value": "Front, back and overall, with presses. Who pays whom.",
-    "ogTitle": "Nassau Golf Calculator – Presses, 1v1 & 2v2 Better Ball",
-    "ogDescription": "Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.",
+    "ogTitle": "Nassau Golf Calculator | Presses & Who Pays Whom",
+    "ogDescription": "Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.",
     "alt": "Nassau: Front, back and overall, with presses. Who pays whom. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },

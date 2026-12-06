@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Nassau Golf Calculator – Presses, 1v1 &amp; 2v2 Better Ball</title>
-<meta name="description" content="Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
+<title>Nassau Golf Calculator | Presses &amp; Who Pays Whom</title>
+<meta name="description" content="Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
 <link rel="canonical" href="https://golfcalculators.com/nassau-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Nassau Golf Calculator – Presses, 1v1 &amp; 2v2 Better Ball">
-<meta property="og:description" content="Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
+<meta property="og:title" content="Nassau Golf Calculator | Presses &amp; Who Pays Whom">
+<meta property="og:description" content="Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
 <meta property="og:url" content="https://golfcalculators.com/nassau-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/nassau-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nassau: Front, back and overall, with presses. Who pays whom. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nassau Golf Calculator – Presses, 1v1 &amp; 2v2 Better Ball">
-<meta name="twitter:description" content="Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
+<meta name="twitter:title" content="Nassau Golf Calculator | Presses &amp; Who Pays Whom">
+<meta name="twitter:description" content="Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/nassau-calculator.png">
 <meta name="twitter:image:alt" content="Nassau: Front, back and overall, with presses. Who pays whom. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -338,7 +338,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/nassau-calculator#app",
    "name": "Nassau Golf Calculator",
    "url": "https://golfcalculators.com/nassau-calculator",
-   "description": "Score a Nassau hole by hole: front, back and overall bets, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.",
+   "description": "Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "offers": {
@@ -367,7 +367,7 @@ html{scroll-padding-top:60px}
      "name": "How does a 2-down automatic press work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "When a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and none starts if the trigger is on the 9th or 18th. This is the usual convention (28 Nov 2026), so agree it on the first tee."
+      "text": "When a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and none starts on the 9th or 18th. This is the usual convention (28 Nov 2026), so agree it on the first tee."
      }
     },
     {
@@ -407,15 +407,15 @@ html{scroll-padding-top:60px}
      "name": "How are handicaps used in a net Nassau?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Strokes come off the low player. For 2 v 2 better ball the calculator uses the four-ball match play allowance, 90% of the difference in Course Handicap from the lowest player; for 1 v 1, 100% of the difference (Rules of Handicapping, Appendix C, checked 28 Nov 2026). In Australia, enter each player's Daily Handicap. You can change the allowance under More options."
+      "text": "Strokes come off the low player: 90% of the difference for 2 v 2 better ball, the four-ball match play allowance, and 100% for 1 v 1 (Appendix C, checked 28 Nov 2026). In Australia, enter each player's Daily Handicap. You can change the allowance under More options."
      }
     },
     {
      "@type": "Question",
-     "name": "Is a Nassau in the Rules of Golf?",
+     "name": "Who pays whom in a Nassau?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The Rules of Golf and the Rules of Handicapping cover match play and handicap allowances, but the Nassau, its stakes and its presses are a side game played to whatever your group agrees. This calculator follows the common conventions and shows every bet so you can check it."
+      "text": "Each bet won pays its stake from the loser. The calculator adds every front, back, overall and press result into one balance per player, then settles in the fewest payments. In the worked example Alex is +$10.00 and Blake −$10.00, so Blake pays Alex $10.00. In 2 v 2 each side's result is split between partners."
      }
     }
    ]
@@ -630,7 +630,7 @@ html{scroll-padding-top:60px}
 
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
-  <p>A Nassau is three bets at the same stake: the front nine, the back nine and the overall 18. Each is a match (holes won, halves allowed) or, if you choose aggregate, the lower total score for those holes. In 2 v 2 better ball, each side's score on a hole is the better of the two partners' scores, gross or net.</p>
+  <p>A Nassau is three bets at the same stake: the front nine, the back nine and the overall 18. Each is a match (holes won, halves allowed) or, if you choose aggregate, the lower total score for those holes. In 2 v 2, each side scores the better of its partners' scores on a hole, gross or net.</p>
   <ul class="gc-learn-list">
     <li>Automatic press (on by default): when a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and a press can itself be pressed.</li>
     <li>No press starts when the trigger is on the last hole of a nine. The overall 18 is not auto-pressed unless you switch it on under More options.</li>
@@ -639,25 +639,27 @@ html{scroll-padding-top:60px}
   </ul>
   <p>Every bet won is worth the stake to the winning side. In 2 v 2 the side's result is split equally between partners, then the payments are settled in the fewest transfers, the same way as our Skins calculator.</p>
   <h3>Worked example</h3>
-  <p>A $5 Nassau, 1 v 1, gross, with automatic presses. Alex wins holes 1 to 4, Blake 5 to 7, Alex 8 and 9. Alex is 2 up after hole 2, so a press starts on hole 3; Alex is 2 up on that press after hole 4, so a second press starts on hole 5; Blake goes 2 up on that one after hole 6, so a third starts on hole 7.</p>
+  <p>A $5 Nassau, 1 v 1, gross, with automatic presses. Alex wins holes 1 to 4, Blake 5 to 7, Alex 8 and 9. Alex is 2 up after hole 2, so a press starts on hole 3; 2 up on that press after hole 4, a second starts on hole 5; Blake goes 2 up on that one after hole 6, so a third starts on hole 7.</p>
   <ul class="gc-learn-list">
     <li>Front: Alex 3 up, +$5. Press 3–9: Alex 1 up, +$5. Press 5–9: Blake 1 up, −$5. Press 7–9: Alex 1 up, +$5.</li>
     <li>Back: Blake wins 10 and 11, the rest are halved. Blake 2 up, −$5 for Alex; the press from 12 is halved.</li>
     <li>Overall: Alex 1 up, +$5.</li>
   </ul>
   <p class="gc-learn-result">Alex <span data-ex="e2-a">+$10.00</span>, Blake <span data-ex="e2-b">−$10.00</span>: <span data-ex="e2-pay">Blake pays Alex $10.00</span>.</p>
-  <p>Tap <strong>Load example</strong> at the top for a simple $5 Nassau with no presses: Alex wins the front and the overall, Blake the back, so Blake pays Alex $5.</p>
+  <p>Net, 1 v 1, Course Handicaps 5 and 15: Blake gets 10 strokes, on stroke index 1 to 10. With Alex on 4 and Blake on 6 every hole, Alex is Front 9 up, Back 9 up and Overall 18 up, so Blake pays Alex $15.00.</p>
+  <p>Tap <strong>Load example</strong> at the top for a $5 Nassau with no presses: Blake pays Alex $5.</p>
   <p class="gc-learn-src" id="rules-source">A Nassau and its presses are house conventions, not part of the Rules of Golf; the 2-down automatic press is the usual convention (as at 28 Nov 2026). Net allowances, checked 28 Nov 2026: USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C</cite></a> (four-ball match play 90%, individual 100%).</p>
+  <p>Playing net? <a href="/daily-handicap">Work out a Daily Handicap</a> or <a href="/handicap-calculator">estimate a GA Handicap</a> first. More games are on the <a href="/">Golf Calculators home page</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>What is a Nassau in golf?</h3><p>A Nassau is three bets in one round at the same stake: the front nine, the back nine and the overall 18. A $5 Nassau puts up to $15 at stake before any presses. It is a betting game with house rules, not part of the Rules of Golf.</p></div>
-  <div class="gc-faq-item"><h3>How does a 2-down automatic press work?</h3><p>When a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and none starts if the trigger is on the 9th or 18th. This is the usual convention (28 Nov 2026), so agree it on the first tee.</p></div>
+  <div class="gc-faq-item"><h3>How does a 2-down automatic press work?</h3><p>When a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and none starts on the 9th or 18th. This is the usual convention (28 Nov 2026), so agree it on the first tee.</p></div>
   <div class="gc-faq-item"><h3>Can you press a press?</h3><p>Yes. A press is a bet in its own right, so if a side goes 2 down on a press, that press starts its own press on the next hole. Presses can chain like this to the end of the nine.</p></div>
   <div class="gc-faq-item"><h3>Is the overall 18 pressed too?</h3><p>Not by default: automatic presses run on the front and back nines only. Switch on “Auto-press the overall 18” under More options if your group presses the overall as well; those presses run to the 18th.</p></div>
   <div class="gc-faq-item"><h3>What is the difference between 1 v 1 and 2 v 2 better ball?</h3><p>In 1 v 1 each player plays their own ball against the other. In 2 v 2 better ball, each side counts the better score of its two partners on every hole. Winnings and losses are split equally between partners and then settled in the fewest payments.</p></div>
   <div class="gc-faq-item"><h3>Match play or aggregate?</h3><p>Match play counts holes won, so a blow-up hole only loses that hole. Aggregate counts total strokes for the nine or the 18, so every shot matters. With aggregate, “2 down” for an automatic press means 2 strokes behind.</p></div>
-  <div class="gc-faq-item"><h3>How are handicaps used in a net Nassau?</h3><p>Strokes come off the low player. For 2 v 2 better ball the calculator uses the four-ball match play allowance, 90% of the difference in Course Handicap from the lowest player; for 1 v 1, 100% of the difference (Rules of Handicapping, Appendix C, checked 28 Nov 2026). In Australia, enter each player's Daily Handicap. You can change the allowance under More options.</p></div>
-  <div class="gc-faq-item"><h3>Is a Nassau in the Rules of Golf?</h3><p>No. The Rules of Golf and the Rules of Handicapping cover match play and handicap allowances, but the Nassau, its stakes and its presses are a side game played to whatever your group agrees. This calculator follows the common conventions and shows every bet so you can check it.</p></div>
+  <div class="gc-faq-item"><h3>How are handicaps used in a net Nassau?</h3><p>Strokes come off the low player: 90% of the difference for 2 v 2 better ball, the four-ball match play allowance, and 100% for 1 v 1 (Appendix C, checked 28 Nov 2026). In Australia, enter each player's Daily Handicap. You can change the allowance under More options.</p></div>
+  <div class="gc-faq-item"><h3>Who pays whom in a Nassau?</h3><p>Each bet won pays its stake from the loser. The calculator adds every front, back, overall and press result into one balance per player, then settles in the fewest payments. In the worked example Alex is +$10.00 and Blake −$10.00, so Blake pays Alex $10.00. In 2 v 2 each side's result is split between partners.</p></div>
 <!-- seo:content:end --></section>
 </main>
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>

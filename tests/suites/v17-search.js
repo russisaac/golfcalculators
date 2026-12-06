@@ -110,7 +110,7 @@ for(const [p,F] of [['skins',SK],['stableford',SF]]){
  ok('titles are unique and metas are unique',new Set(T).size===T.length&&new Set(M).size===M.length,T.filter((x,i)=>T.indexOf(x)!==i).join('|'));
  const dh=rd('daily-handicap.html'),hi=rd('handicap-calculator.html');
  const dt=(dh.match(/<title>([^<]*)<\/title>/)[1]).replace(/&amp;/g,'&'),dm=dh.match(/<meta name="description" content="([^"]*)"/)[1];
- ok('DH title leads with "Daily Handicap Calculator & Chart" and carries the 0.93 formula; meta says Daily Handicap calculator, chart, 0.93',dt.startsWith('Daily Handicap Calculator & Chart')&&/0\.93/.test(dt)&&/^Daily Handicap calculator and printable lookup chart/.test(dm)&&/× 0\.93/.test(dm),dt);
+ ok('DH title leads with "Daily Handicap Calculator & Chart" and carries the 0.93 formula; meta says Daily Handicap calculator, chart, 0.93',dt.startsWith('Daily Handicap Calculator & Chart')&&/0\.93/.test(dt)&&/^Daily Handicap calculator and printable chart/.test(dm)&&/× 0\.93/.test(dm),dt);
  ok('HI title leads with "GA Handicap Calculator"; meta leads "GA Handicap calculator"',(hi.match(/<title>([^<]*)<\/title>/)[1]).startsWith('GA Handicap Calculator')&&/<meta name="description" content="GA Handicap calculator/.test(hi));
  ok('og:title/twitter:title/description match the page title/meta (build.js owns them)',['og:title','twitter:title'].every(k=>new RegExp(`<meta (property|name)="${k}" content="${dh.match(/<title>([^<]*)<\/title>/)[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"`).test(dh)));}
 

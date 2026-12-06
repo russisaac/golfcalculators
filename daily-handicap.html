@@ -13,12 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
 <title>Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)</title>
-<meta name="description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
+<meta name="description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
 <link rel="canonical" href="https://golfcalculators.com/daily-handicap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
 <meta property="og:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
-<meta property="og:description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
+<meta property="og:description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
 <meta property="og:url" content="https://golfcalculators.com/daily-handicap">
 <meta property="og:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
-<meta name="twitter:description" content="Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.">
+<meta name="twitter:description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta name="twitter:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css (v11: Daily Handicap moved onto it). tests/run fails if it drifts. -->
@@ -289,7 +289,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/daily-handicap#app",
    "name": "Daily Handicap Calculator",
    "url": "https://golfcalculators.com/daily-handicap",
-   "description": "Daily Handicap calculator and printable lookup chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch − Par) × 0.93.",
+   "description": "Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "offers": {
@@ -318,7 +318,7 @@ html{scroll-padding-top:60px}
      "name": "How is a Daily Handicap calculated in 2026?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, §3H). The 0.93 is called the Multiplier."
+      "text": "((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, section 3(H)). The 0.93 is called the Multiplier."
      }
     },
     {
@@ -326,7 +326,7 @@ html{scroll-padding-top:60px}
      "name": "What is the Consistency Factor?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (§3H)."
+      "text": "It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (section 3(H))."
      }
     },
     {
@@ -334,7 +334,7 @@ html{scroll-padding-top:60px}
      "name": "What is the 0.93 Multiplier (the 93% allowance)?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H)."
+      "text": "A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, section 3(H))."
      }
     },
     {
@@ -342,7 +342,7 @@ html{scroll-padding-top:60px}
      "name": "How do I work out a 9-hole Daily Handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (§3H). Choose 9 holes in the calculator."
+      "text": "Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (section 3(H)). Choose 9 holes in the calculator."
      }
     },
     {
@@ -358,7 +358,7 @@ html{scroll-padding-top:60px}
      "name": "How does rounding work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H)."
+      "text": "The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, section 3(H))."
      }
     },
     {
@@ -382,7 +382,7 @@ html{scroll-padding-top:60px}
      "name": "Does PCC change my Daily Handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, §3(B) and §3H)."
+      "text": "No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H))."
      }
     },
     {
@@ -554,7 +554,7 @@ html{scroll-padding-top:60px}
   <button type="button" class="gc-btn gc-btn-secondary gc-btn-block dh-ex" id="dh-example">Load example</button>
   <p class="dh-note" id="chart-link">Daily Handicap is called Course Handicap in the US. Need the whole table for a course? <a class="dh-link" href="#chart">Make a printable Daily Handicap chart</a></p>
   <p class="dh-note" id="hi-link">No GA Handicap yet? <a class="dh-link" href="/handicap-calculator">Estimate it from your rounds</a></p>
-  <p class="dh-note">Formula: ((GA Handicap × Slope ÷ 113) + (Scratch − Par)) × 0.93 × Consistency Factor. <a href="https://www.golf.org.au/your-handicap-has-changed/" target="_blank" rel="noopener">Golf Australia guide</a></p>
+  <p class="dh-note">Formula: ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor. <a href="https://www.golf.org.au/your-handicap-has-changed/" target="_blank" rel="noopener">Golf Australia guide</a></p>
 </div>
 
 <div class="gc-r-grid">
@@ -564,7 +564,7 @@ html{scroll-padding-top:60px}
   <p class="how" id="howOut"></p>
 </div>
 <div id="dh-after" class="gc-r-side" hidden>
-  <p class="gc-muted dh-src">Formula: Golf Australia WHS reference guide, Edition January 2026, §3H. <a class="dh-link" href="#how-h">How it's calculated</a></p>
+  <p class="gc-muted dh-src">Formula: Golf Australia WHS reference guide, Edition January 2026, section 3(H). <a class="dh-link" href="#how-h">How it's calculated</a></p>
   <a class="next-card" id="sfBack" href="/stableford" hidden><strong id="sfBackT">Use this in Stableford →</strong><span>Back to your Stableford round to pick the player.</span></a>
   <p class="gc-muted" id="fb-after">How did the calculator go? <a class="dh-link" href="/feedback?from=daily-handicap">Send feedback</a></p>
 </div>
@@ -592,7 +592,7 @@ html{scroll-padding-top:60px}
       <button type="button" class="gc-btn gc-btn-secondary" id="chart-copy">Copy link</button>
       <button type="button" class="gc-btn gc-btn-secondary dh-print-btn" id="chart-print">Print chart</button>
     </div>
-    <p class="dh-print-only">Daily Handicap = ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor (Golf Australia WHS reference guide, Edition January 2026, §3H). Made at golfcalculators.com/daily-handicap for social scoring, not for submitting an official handicap score.</p>
+    <p class="dh-print-only">Daily Handicap = ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor (Golf Australia WHS reference guide, Edition January 2026, section 3(H)). Made at golfcalculators.com/daily-handicap for social scoring, not for submitting an official handicap score.</p>
   </div>
 </section>
 <div class="gc-toast" id="dh-toast" role="status" aria-live="polite"></div>
@@ -617,20 +617,20 @@ html{scroll-padding-top:60px}
   <h3 id="dh-chart-how">Daily Handicap lookup chart</h3>
   <p>A Daily Handicap chart (the US calls the same figure a Course Handicap) lists every GA Handicap against the strokes it gets from one set of tees. It is the table many clubs put up near the first tee. Enter the Slope Rating, Scratch Rating and Par for the tees and the chart above runs every GA Handicap from +5.0 to 54.0 through the same formula, then groups the results into bands that share a Daily Handicap. You can print it or send the link.</p>
   <p>Worked example (illustrative numbers): slope 135, Scratch Rating 73.4, Par 72, men's tees. A GA Handicap of 14.2 gives 14.2 × 135 ÷ 113 = 16.965, plus 73.4 − 72 = 1.4 makes 18.365, × 0.93 = 17.079, × 0.9986 = 17.055, which rounds to 17. On the chart that is the row for GA Handicaps 13.7 to 14.6, a Daily Handicap of 17.</p>
-  <p class="gc-learn-src" id="rules-source">Source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, §3H (Daily Handicap formulas and rounding).</p>
-  <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate your GA Handicap from your rounds</a>.</p>
+  <p class="gc-learn-src" id="rules-source">Source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 3(H) (Daily Handicap formulas and rounding).</p>
+  <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate your GA Handicap from your rounds</a>. Playing a team game? <a href="/scramble-handicap-calculator">Work out a scramble or Ambrose team handicap</a>, <a href="/match-play-handicap-calculator">see match play strokes</a> or <a href="/nassau-calculator">score a Nassau</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>What is a Daily Handicap?</h3><p>It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees.</p></div>
-  <div class="gc-faq-item"><h3>How is a Daily Handicap calculated in 2026?</h3><p>((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, §3H). The 0.93 is called the Multiplier.</p></div>
-  <div class="gc-faq-item"><h3>What is the Consistency Factor?</h3><p>It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (§3H).</p></div>
-  <div class="gc-faq-item"><h3>What is the 0.93 Multiplier (the 93% allowance)?</h3><p>A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, §3H).</p></div>
-  <div class="gc-faq-item"><h3>How do I work out a 9-hole Daily Handicap?</h3><p>Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (§3H). Choose 9 holes in the calculator.</p></div>
+  <div class="gc-faq-item"><h3>How is a Daily Handicap calculated in 2026?</h3><p>((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, section 3(H)). The 0.93 is called the Multiplier.</p></div>
+  <div class="gc-faq-item"><h3>What is the Consistency Factor?</h3><p>It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (section 3(H)).</p></div>
+  <div class="gc-faq-item"><h3>What is the 0.93 Multiplier (the 93% allowance)?</h3><p>A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, section 3(H)).</p></div>
+  <div class="gc-faq-item"><h3>How do I work out a 9-hole Daily Handicap?</h3><p>Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (section 3(H)). Choose 9 holes in the calculator.</p></div>
   <div class="gc-faq-item"><h3>Where do I find the Slope Rating and Scratch Rating?</h3><p>They are set for each set of tees, usually printed on the scorecard or on the club's Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop.</p></div>
-  <div class="gc-faq-item"><h3>How does rounding work?</h3><p>The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, §3H).</p></div>
+  <div class="gc-faq-item"><h3>How does rounding work?</h3><p>The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, section 3(H)).</p></div>
   <div class="gc-faq-item"><h3>What is a Daily Handicap chart?</h3><p>A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and <a href="#chart">the chart on this page</a> builds it with the Golf Australia formula. You can print it or share the link.</p></div>
   <div class="gc-faq-item"><h3>Is a Daily Handicap the same as a Course Handicap?</h3><p>Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula.</p></div>
-  <div class="gc-faq-item"><h3>Does PCC change my Daily Handicap?</h3><p>No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, §3(B) and §3H).</p></div>
+  <div class="gc-faq-item"><h3>Does PCC change my Daily Handicap?</h3><p>No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H)).</p></div>
   <div class="gc-faq-item"><h3>What do women and mixed groups use?</h3><p>Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events.</p></div>
 <!-- seo:content:end --></section>
 </main>

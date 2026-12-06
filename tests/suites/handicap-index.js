@@ -1,8 +1,8 @@
 // v10 P1: Handicap Index (GA Handicap) calculator at /handicap-calculator.
 // Rule sources, checked 19 Nov 2026:
 //  [GA]  Golf Australia, WHS Official reference guide for Australian administrators, Edition January 2026:
-//        §3(B) Gross Differential = (AGS − (Scratch Rating + PCC)) × 113 ÷ Slope, rounded to the nearest tenth (0.35 → 0.4, +0.35 → +0.3);
-//        §3(C) best 8 of the most recent 20; §3(D) table for fewer than 20 scores; §3(E) rounding, upper limit 54.0.
+//        section 3(B) Gross Differential = (AGS − (Scratch Rating + PCC)) × 113 ÷ Slope, rounded to the nearest tenth (0.35 → 0.4, +0.35 → +0.3);
+//        section 3(C) best 8 of the most recent 20; section 3(D) table for fewer than 20 scores; section 3(E) rounding, upper limit 54.0.
 //        https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf
 //  [ROH] R&A / USGA Rules of Handicapping (2024), Rule 5.2a table + Clarifications 5.2a/1 and 5.2a/2 (worked examples), 5.2b, 5.3.
 //        https://www.randa.org/roh/the-rules-of-handicapping/rule-5 , https://www.usga.org/handicapping/roh/Content/rules/5%202a%20For%20Fewer%20Than%2020%20Scores.htm
@@ -13,18 +13,18 @@ const F=path.join(SITE,'handicap-calculator.html');
 if(!fs.existsSync(F)){console.log('SKIP  no /handicap-calculator on this branch');process.exit(0);}
 const URLP='https://golfcalculators.com/handicap-calculator';
 const h0=boot(F,{url:URLP});const G=h0.w.GCHandicap;const D=a=>a.map(d=>({d}));
-// 1. the table for fewer than 20 scores, exactly as [GA] §3(D) and [ROH] 5.2a
+// 1. the table for fewer than 20 scores, exactly as [GA] section 3(D) and [ROH] 5.2a
 const WANT={3:[1,-2],4:[1,-1],5:[1,0],6:[2,-1],7:[2,0],8:[2,0],9:[3,0],10:[3,0],11:[3,0],12:[4,0],13:[4,0],14:[4,0],15:[5,0],16:[5,0],17:[6,0],18:[6,0],19:[7,0],20:[8,0]};
-ok('WHS table (GA §3(D), ROH 5.2a): count and adjustment for 3–20 scores',JSON.stringify(G.TABLE)===JSON.stringify(WANT),JSON.stringify(G.TABLE));
+ok('WHS table (GA section 3(D), ROH 5.2a): count and adjustment for 3–20 scores',JSON.stringify(G.TABLE)===JSON.stringify(WANT),JSON.stringify(G.TABLE));
 // independent check: differentials n..1, so the lowest k are 1..k and the average is (k+1)/2 (hand)
 const byN={3:-1.0,4:0.0,5:1.0,6:0.5,7:1.5,8:1.5,9:2.0,10:2.0,11:2.0,12:2.5,13:2.5,14:2.5,15:3.0,16:3.0,17:3.5,18:3.5,19:4.0,20:4.5};
 for(const n in byN){const r=G.calc(D([...Array(+n)].map((_,i)=>+n-i)));ok(`table: ${n} scores → ${byN[n].toFixed(1)} (hand)`,r.index===byN[n],String(r.index));}
 ok('fewer than 3 scores: no index yet, says how many more',G.calc(D([12,14])).index===null&&G.calc(D([12,14])).need===1&&G.calc([]).need===3);
-// 2. rounding, [GA] §3(B) and §3(E) examples (a plus value is negative here)
+// 2. rounding, [GA] section 3(B) and section 3(E) examples (a plus value is negative here)
 for(const [x,w] of [[0.35,0.4],[0.3501,0.4],[0.3499,0.3],[0.55,0.6],[0.5501,0.6],[5.35,5.4],[5.3501,5.4],[5.55,5.6],[-0.35,-0.3],[-0.3501,-0.4],[-0.55,-0.5],[-0.5501,-0.6],[-5.35,-5.3],[-5.3501,-5.4],[-5.55,-5.5],[-5.5501,-5.6],[1.15,1.2],[16.85,16.9]])
-  ok(`rounding (GA §3(B)/(E)): ${x<0?'+'+(-x):x} → ${w<0?'+'+(-w):w}`,G.r1(x)===w,String(G.r1(x)));
+  ok(`rounding (GA section 3(B)/(E)): ${x<0?'+'+(-x):x} → ${w<0?'+'+(-w):w}`,G.r1(x)===w,String(G.r1(x)));
 ok('plus values shown with a plus sign (GA): −2.5 → "+2.5", 0 → "0.0"',G.fmt(-2.5)==='+2.5'&&G.fmt(0)==='0.0'&&G.fmt(16.9)==='16.9');
-// 3. Gross Differentials ([GA] §3(B), [ROH] 5.1)
+// 3. Gross Differentials ([GA] section 3(B), [ROH] 5.1)
 ok('differential (hand): 85 off 71.3 / 125 → 13.7 × 113 ÷ 125 = 12.38 → 12.4',G.diffOf({s:85,cr:71.3,sl:125,pcc:0})===12.4);
 ok('differential with PCC +1 (hand): 85 off 71.3 / 125 → (85 − 72.3) × 113 ÷ 125 = 11.48 → 11.5',G.diffOf({s:85,cr:71.3,sl:125,pcc:1})===11.5);
 ok('differential = GA Stableford form (hand): 34 pts, DH 18, par 72, SR 71, slope 130 → ((36−34)+18+72−71) × 113 ÷ 130 = 18.25 → 18.3, same as AGS 92',G.r1(((36-34)+18+72-(71+0))*113/130)===18.3&&G.diffOf({s:92,cr:71,sl:130,pcc:0})===18.3);
@@ -39,9 +39,9 @@ const EX=[
  ['8 scores (hand, the page example): lowest 2 = 16.4, 17.3 → 16.85 → 16.9',[18.1,20.8,16.4,18.1,21.6,17.3,21.8,23.6],16.9],
  ['20 scores (hand): best 8 = 8.9 9.5 9.8 10.1 10.5 11.0 11.2 11.9 → 82.9 ÷ 8 = 10.3625 → 10.4',[12.1,15.4,9.8,11.2,14.7,10.5,13.3,16.0,8.9,12.6,17.2,11.9,10.1,14.0,13.8,9.5,15.1,12.4,18.3,11.0],10.4],
  ['20 scores (hand), oldest 8.0 counts: 79.0 ÷ 8 = 9.875 → 9.9',[8.0,15.4,9.8,11.2,14.7,10.5,13.3,16.0,8.9,12.6,17.2,11.9,10.1,14.0,13.8,9.5,15.1,12.4,18.3,11.0],9.9],
- ['21 scores (hand, GA §3(C) most recent 20): a 21st (30.0) drops the oldest 8.0 → back to 10.4',[8.0,15.4,9.8,11.2,14.7,10.5,13.3,16.0,8.9,12.6,17.2,11.9,10.1,14.0,13.8,9.5,15.1,12.4,18.3,11.0,30.0],10.4],
+ ['21 scores (hand, GA section 3(C) most recent 20): a 21st (30.0) drops the oldest 8.0 → back to 10.4',[8.0,15.4,9.8,11.2,14.7,10.5,13.3,16.0,8.9,12.6,17.2,11.9,10.1,14.0,13.8,9.5,15.1,12.4,18.3,11.0,30.0],10.4],
  ['plus handicap, 3 scores (hand): +0.5, 1.2, 2.0 → −0.5 − 2.0 = +2.5',[-0.5,1.2,2.0],-2.5],
- ['54.0 limit (GA §3(E), ROH 5.2a(i)/5.3), 3 scores: 58.0, 59.0, 60.0 → 56.0 → 54.0',[58,59,60],54]];
+ ['54.0 limit (GA section 3(E), ROH 5.2a(i)/5.3), 3 scores: 58.0, 59.0, 60.0 → 56.0 → 54.0',[58,59,60],54]];
 for(const [name,d,w] of EX){const r=G.calc(D(d));ok('example: '+name,r.index===w,String(r.index));}
 {const r=G.calc(D(EX[6][1]));ok('20 scores: the 8 counting rounds are the lowest 8',r.counting.length===8&&r.counting.map(i=>r.diffs[i]).sort((a,b)=>a-b).join()==='8.9,9.5,9.8,10.1,10.5,11,11.2,11.9');}
 // 5. next round to beat: the highest 1-dp differential that lowers the index
@@ -105,7 +105,7 @@ for(const [q,w] of [['ga=14.4','14.4'],['ga=%2B2.5','+2.5'],['ga=+2.5','+2.5'],[
  const vis=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]),ld=(by('FAQPage').mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer.text)]);
  ok('FAQ: 5–7 questions, JSON-LD = visible text, each answer ≤ 60 words',vis.length>=5&&vis.length<=7&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([,a])=>a.split(' ').length<=60),String(vis.length));
  ok('GA wording: "estimate" and "Golf Australia calculates your official GA Handicap" near the result',/estimate/i.test(d.getElementById('result').textContent)&&/Golf Australia calculates your official GA Handicap/.test(d.getElementById('result').textContent));
- const src2=d.getElementById('rules-source');ok('rules source cites the GA WHS guide (Edition January 2026, §3(B)–(E)) and the Rules of Handicapping, with links',/Edition January 2026/.test(src2.textContent)&&/§3\(B\)/.test(src2.textContent)&&!!src2.querySelector('a[href*="static.golf.com.au"]')&&!!src2.querySelector('a[href*="randa.org/roh"]'));
+ const src2=d.getElementById('rules-source');ok('rules source cites the GA WHS guide (Edition January 2026, section 3(B)–(E)) and the Rules of Handicapping, with links',/Edition January 2026/.test(src2.textContent)&&/section 3\(B\)/.test(src2.textContent)&&!!src2.querySelector('a[href*="static.golf.com.au"]')&&!!src2.querySelector('a[href*="randa.org/roh"]'));
  ok('next-step links: Daily Handicap and Stableford',!!d.querySelector('.gc-next a[href="/daily-handicap"]')&&!!d.querySelector('.gc-next a[href="/stableford"]'));
  ok('in the sitemap',/<loc>https:\/\/golfcalculators\.com\/handicap-calculator<\/loc>/.test(fs.readFileSync(path.join(SITE,'sitemap.xml'),'utf8')));
  ok('linked from home and from Daily Handicap',!!new JSDOM(fs.readFileSync(path.join(SITE,'index.html'),'utf8')).window.document.querySelector('main a[href="/handicap-calculator"]')&&!!new JSDOM(fs.readFileSync(path.join(SITE,'daily-handicap.html'),'utf8')).window.document.querySelector('main a[href="/handicap-calculator"]'));

@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Scramble Handicap Calculator – Texas Scramble &amp; Ambrose</title>
-<meta name="description" content="Team handicap for a 2, 3 or 4-person scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%), Ambrose ÷ 8 or your own %, with the working shown.">
+<title>Scramble Handicap Calculator | Texas Scramble &amp; Ambrose</title>
+<meta name="description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
 <link rel="canonical" href="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Scramble Handicap Calculator – Texas Scramble &amp; Ambrose">
-<meta property="og:description" content="Team handicap for a 2, 3 or 4-person scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%), Ambrose ÷ 8 or your own %, with the working shown.">
+<meta property="og:title" content="Scramble Handicap Calculator | Texas Scramble &amp; Ambrose">
+<meta property="og:description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
 <meta property="og:url" content="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scramble Handicap Calculator – Texas Scramble &amp; Ambrose">
-<meta name="twitter:description" content="Team handicap for a 2, 3 or 4-person scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%), Ambrose ÷ 8 or your own %, with the working shown.">
+<meta name="twitter:title" content="Scramble Handicap Calculator | Texas Scramble &amp; Ambrose">
+<meta name="twitter:description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta name="twitter:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -266,7 +266,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/scramble-handicap-calculator#app",
    "name": "Scramble Handicap Calculator",
    "url": "https://golfcalculators.com/scramble-handicap-calculator",
-   "description": "Team handicap for a 2, 3 or 4-person scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%), Ambrose ÷ 8 or your own %, with the working shown.",
+   "description": "Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "offers": {
@@ -284,10 +284,10 @@ html{scroll-padding-top:60px}
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What are the USGA scramble handicap allowances?",
+     "name": "How do you calculate a Texas scramble handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The Rules of Handicapping, Appendix C, recommends 35% of the lower Course Handicap plus 15% of the higher for 2 players; 30%, 20% and 10% for 3; and 25%, 20%, 15% and 10% for 4, from the lowest Course Handicap to the highest. Add the shares, then round the total once (USGA, checked 28 Nov 2026)."
+      "text": "Work out each player's Course Handicap, sort them lowest to highest, take the USGA share of each (2 players 35% and 15%; 3 players 30%, 20%, 10%; 4 players 25%, 20%, 15%, 10%), add the shares and round the total once (USGA, checked 28 Nov 2026)."
      }
     },
     {
@@ -296,6 +296,22 @@ html{scroll-padding-top:60px}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Sort the four Course Handicaps from lowest to highest. Take 25% of the lowest, 20% of the next, 15% of the third and 10% of the highest, add them and round to the nearest whole number. The USGA's example team of 10.34, 15.35, 28.26 and 37.57 gets 13.65, so 14."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a 2-man or 4-man Texas scramble handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the team's single handicap for the event. A 2-man team takes 35% of the lower Course Handicap plus 15% of the higher; a 4-man team takes 25%, 20%, 15% and 10%, lowest to highest. Choose 2 or 4 players, enter each Course Handicap and the calculator adds the shares."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is an Ambrose handicap calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose in the calculator."
      }
     },
     {
@@ -311,7 +327,7 @@ html{scroll-padding-top:60px}
      "name": "Does Golf Australia use ÷ 8 for Ambrose?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Golf Australia's WHS guide (January 2026, §10(A)) lists the R&A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names."
+      "text": "Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names."
      }
     },
     {
@@ -320,14 +336,6 @@ html{scroll-padding-top:60px}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Course Handicap. In Australia, enter each player's Daily Handicap for the tees played (see our Daily Handicap calculator). It includes Golf Australia's 0.93 multiplier and the Consistency Factor, so it can differ by a stroke or so from a USGA Course Handicap. For the USGA method, choose Handicap Index and enter the Slope, Course Rating and Par."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do you round each player or the team total?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The team total, once. The USGA applies the percentages to unrounded Course Handicaps, adds them and rounds the total to the nearest whole number, with .5 rounding up (Rule 6.2a). Rounding each player first can put you a stroke out. A plus team handicap rounds toward zero."
      }
     },
     {
@@ -542,18 +550,20 @@ html{scroll-padding-top:60px}
     <li>15% × 28.26 = <span data-ex="share-2">4.24</span></li>
     <li>10% × 37.57 = <span data-ex="share-3">3.76</span></li>
   </ul>
+  <p>25% × 10.34 + 20% × 15.35 + 15% × 28.26 + 10% × 37.57 = 13.65.</p>
   <p class="gc-learn-result">Team handicap: <span data-ex="raw">13.65</span> → <span data-ex="team">14</span></p>
   <p>Played as Ambrose off whole-number handicaps of 10, 15, 28 and 38, the same team gets (10 + 15 + 28 + 38) ÷ 8 = <span data-ex="amb-raw">11.38</span>, so <span data-ex="amb-team">11</span>. Tap <strong>Load example</strong> at the top to see the USGA version worked.</p>
-  <p class="gc-learn-src" id="rules-source">Rules sources, checked 28 Nov 2026: USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h5.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Scramble</cite></a> (effective 1 January 2024), with Rule 6.1 (Course Handicap) and Rule 6.2a (rounding); Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, §10(A) handicap allowances. Ambrose ÷ 8 is the traditional Australian club method, as in <a href="https://www.leuragolfclub.com.au/competition-rules-and-etiquette/" rel="noopener">Leura Golf Club's competition rules</a>.</p>
-  <p>Need the handicaps first? <a href="/daily-handicap">Work out each player's Daily Handicap</a>, or <a href="/handicap-calculator">estimate a GA Handicap from recent rounds</a>.</p>
+  <p class="gc-learn-src" id="rules-source">Rules sources, checked 28 Nov 2026: USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h5.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Scramble</cite></a> (effective 1 January 2024), with Rule 6.1 (Course Handicap) and Rule 6.2a (rounding); Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A) handicap allowances. Ambrose ÷ 8 is the traditional Australian club method, as in <a href="https://www.leuragolfclub.com.au/competition-rules-and-etiquette/" rel="noopener">Leura Golf Club's competition rules</a>.</p>
+  <p>Need the handicaps first? <a href="/daily-handicap">Work out each player's Daily Handicap</a>, or <a href="/handicap-calculator">estimate a GA Handicap from recent rounds</a>. More games are on the <a href="/">Golf Calculators home page</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
-  <div class="gc-faq-item"><h3>What are the USGA scramble handicap allowances?</h3><p>The Rules of Handicapping, Appendix C, recommends 35% of the lower Course Handicap plus 15% of the higher for 2 players; 30%, 20% and 10% for 3; and 25%, 20%, 15% and 10% for 4, from the lowest Course Handicap to the highest. Add the shares, then round the total once (USGA, checked 28 Nov 2026).</p></div>
+  <div class="gc-faq-item"><h3>How do you calculate a Texas scramble handicap?</h3><p>Work out each player's Course Handicap, sort them lowest to highest, take the USGA share of each (2 players 35% and 15%; 3 players 30%, 20%, 10%; 4 players 25%, 20%, 15%, 10%), add the shares and round the total once (USGA, checked 28 Nov 2026).</p></div>
   <div class="gc-faq-item"><h3>How do you work out a 4-person scramble handicap?</h3><p>Sort the four Course Handicaps from lowest to highest. Take 25% of the lowest, 20% of the next, 15% of the third and 10% of the highest, add them and round to the nearest whole number. The USGA's example team of 10.34, 15.35, 28.26 and 37.57 gets 13.65, so 14.</p></div>
+  <div class="gc-faq-item"><h3>What is a 2-man or 4-man Texas scramble handicap?</h3><p>It is the team's single handicap for the event. A 2-man team takes 35% of the lower Course Handicap plus 15% of the higher; a 4-man team takes 25%, 20%, 15% and 10%, lowest to highest. Choose 2 or 4 players, enter each Course Handicap and the calculator adds the shares.</p></div>
+  <div class="gc-faq-item"><h3>How is an Ambrose handicap calculated?</h3><p>The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose in the calculator.</p></div>
   <div class="gc-faq-item"><h3>What is the difference between Ambrose and a Texas scramble?</h3><p>They work the same way: everyone hits, the team picks the best shot and all play from there. Ambrose is the Australian name, often with a minimum number of drives from each player. Its traditional handicap is the combined Daily Handicaps ÷ 4 for pairs, ÷ 6 for threes and ÷ 8 for fours.</p></div>
-  <div class="gc-faq-item"><h3>Does Golf Australia use ÷ 8 for Ambrose?</h3><p>Golf Australia's WHS guide (January 2026, §10(A)) lists the R&amp;A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names.</p></div>
+  <div class="gc-faq-item"><h3>Does Golf Australia use ÷ 8 for Ambrose?</h3><p>Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&amp;A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names.</p></div>
   <div class="gc-faq-item"><h3>Should I use Course Handicap or Handicap Index?</h3><p>Course Handicap. In Australia, enter each player's Daily Handicap for the tees played (see our <a href="/daily-handicap">Daily Handicap calculator</a>). It includes Golf Australia's 0.93 multiplier and the Consistency Factor, so it can differ by a stroke or so from a USGA Course Handicap. For the USGA method, choose Handicap Index and enter the Slope, Course Rating and Par.</p></div>
-  <div class="gc-faq-item"><h3>Do you round each player or the team total?</h3><p>The team total, once. The USGA applies the percentages to unrounded Course Handicaps, adds them and rounds the total to the nearest whole number, with .5 rounding up (Rule 6.2a). Rounding each player first can put you a stroke out. A plus team handicap rounds toward zero.</p></div>
   <div class="gc-faq-item"><h3>Can our event use different percentages?</h3><p>Yes. The Appendix C allowances are recommendations for a normal field, and a committee can set its own in the terms of the competition. Choose Custom % and enter them, lowest handicap first.</p></div>
 <!-- seo:content:end --></section>
 </main>
@@ -793,7 +803,7 @@ function render() {
     var formula = s.mode === 'ambrose'
       ? '(' + r.sorted.map(function (x) { return chs(x.ch); }).join(' + ') + ') \u00f7 ' + r.div + ' = ' + fmtRaw(r.raw, dp)
       : r.sorted.map(function (x) { return x.pct + '% \u00d7 ' + chs(x.ch); }).join(' + ') + ' = ' + fmtRaw(r.raw, dp);
-    var rule = dp ? 'Rounded once, to one decimal place (the usual way for Ambrose and scramble team handicaps in Golf Australia\u2019s guide, \u00a710(A)).'
+    var rule = dp ? 'Rounded once, to one decimal place (the usual way for Ambrose and scramble team handicaps in Golf Australia\u2019s guide, section 10(A)).'
       : 'Rounded once, to the nearest whole number: .5 rounds up, and a plus handicap rounds toward zero (Rules of Handicapping, Rule 6.2a).';
     var conv = hi ? '<p id="sc-conv">Course Handicaps (CH) = Index \u00d7 ' + s.course.sl + ' \u00f7 113 + (' + s.course.cr.toFixed(1) + ' \u2212 ' + s.course.par + '), unrounded (Rule 6.2a/1).</p>' : '';
     hero.innerHTML = '<p class="gc-kicker">' + (VIEW ? 'Shared \u00b7 ' : '') + esc(kick) + '</p><p class="gc-big" id="sc-result">Team handicap: <span id="sc-raw">' + fmtRaw(r.raw, dp) + '</span> \u2192 <span id="sc-out">' + fmtTeam(r.team, dp) + '</span></p>' +

@@ -1,4 +1,4 @@
-// v9 P3 Mixed tees (Golf Australia WHS guide, Jan 2026, §3(I)): players on different tees each use their own tee's
+// v9 P3 Mixed tees (Golf Australia WHS guide, Jan 2026, section 3(I)): players on different tees each use their own tee's
 // par and stroke index; skins compare net scores relative to each player's own par; Stableford points come from
 // each player's own card; no par-difference strokes are added. Off = byte-for-byte the old rules and link format.
 const {SITE,boot,ok,report,path,fs}=require('../lib/harness');
@@ -14,9 +14,9 @@ later(async()=>{
  st.mixed=true;st.course={name:'Lakes',tee:'Blue'};st.tee2={name:'Red',par:PAR2.slice(),si:SI2.slice()};
  st.scores={1:[5,6]};
  let r=E.compute(st),e=r.ledger[0];
- ok('§3(I) skins: a 6 on her par 5 ties his 5 on his par 4 (both 1 over own par): no skin, carries',r.mixed&&e.played&&e.tied&&e.tied.length===2&&e.rel.join()==='1,1');
+ ok('section 3(I) skins: a 6 on her par 5 ties his 5 on his par 4 (both 1 over own par): no skin, carries',r.mixed&&e.played&&e.tied&&e.tied.length===2&&e.rel.join()==='1,1');
  st.scores={1:[5,5]};r=E.compute(st);
- ok('§3(I) skins: her 5 on a par 5 beats his 5 on a par 4 (level v 1 over)',r.ledger[0].winner===1);
+ ok('section 3(I) skins: her 5 on a par 5 beats his 5 on a par 4 (level v 1 over)',r.ledger[0].winner===1);
  st.mixed=false;r=E.compute(st);
  ok('off: same scores compare raw (tie on 5) - the old rule',!!r.ledger[0].tied&&!r.mixed);
  // own stroke index: 1 shot, hole 1 is SI 3 for Red but SI 5 for Blue; hole 2 is SI 3 for Blue
@@ -41,7 +41,7 @@ later(async()=>{
  h.w.GCSkinsUI.set(ev);ok('tee names from a link are escaped on screen (no element injected)',!h.d.querySelector('#scr-result img, #scr-setup img'));}
 // ---------- Skins UI ----------
 {const h=boot(sk,{url:'https://golfcalculators.com/skins'});
- ok('skins: setup has "Players on different tees" (off by default) citing §3(I)',!h.$('mixed').checked&&/§3\(I\)/.test(txt(h.$('mixed-help')))&&h.$('tee2-box').hidden);
+ ok('skins: setup has "Players on different tees" (off by default) citing section 3(I)',!h.$('mixed').checked&&/section 3\(I\)/.test(txt(h.$('mixed-help')))&&h.$('tee2-box').hidden);
  h.set('mixed',true);
  ok('skins: turning it on shows the second tee card and a tee choice under each player',!h.$('tee2-box').hidden&&h.d.querySelectorAll('input[name^="pt"]').length===8);
  ok('skins: second tee name is a text field with inputmode-free text (not type=number)',h.$('t2name').type==='text');
@@ -58,7 +58,7 @@ later(async()=>{
  const st=G.defaultState();st.players=[{name:'Man',hcp:0,hcp9:null},{name:'Woman',hcp:0,hcp9:null,tee:1}];st.course.tee='Blue';
  st.course.par=PAR.slice();st.course.si=SI.slice();st.mixed=true;st.course2={tee:'Red',holes:18,par:PAR2.slice(),si:SI2.slice()};st.scores={1:[6,6]};
  let r=G.compute(st);
- ok('§3(I) stableford: points from each player\'s own par (6 on par 4 = 0, 6 on par 5 = 1)',r.rows[0].byHole[1].pts===0&&r.rows[1].byHole[1].pts===1&&r.rows[1].byHole[1].par===5);
+ ok('section 3(I) stableford: points from each player\'s own par (6 on par 4 = 0, 6 on par 5 = 1)',r.rows[0].byHole[1].pts===0&&r.rows[1].byHole[1].pts===1&&r.rows[1].byHole[1].par===5);
  st.players.forEach(p=>p.hcp=1);st.course2.si[0]=1;st.course.si[0]=5;r=G.compute(st);
  ok('stableford: shots by own SI (SI 1 on hole 1 for Red only)',r.rows[1].byHole[1].strokes===1&&r.rows[0].byHole[1].strokes===0);
  st.mixed=false;r=G.compute(st);ok('off: everyone on the first card (old rule)',r.rows[1].byHole[1].par===4);
@@ -78,7 +78,7 @@ later(async()=>{
  ok('anchor: mixed on, nobody on the second tee: still 31/41/37/26',G.compute(s4).rows.map(x=>x.total).join()==='31,41,37,26');}
 // ---------- Stableford UI ----------
 {const h=boot(sf,{url:'https://golfcalculators.com/stableford'});const U=h.w.GCStablefordUI;
- ok('stableford: setup has "Players on different tees" (off) citing §3(I)',!h.$('mixed').checked&&/§3\(I\)/.test(txt(h.$('mixed-help')))&&h.$('tee2-box').hidden);
+ ok('stableford: setup has "Players on different tees" (off) citing section 3(I)',!h.$('mixed').checked&&/section 3\(I\)/.test(txt(h.$('mixed-help')))&&h.$('tee2-box').hidden);
  h.set('mixed',true);
  ok('stableford: on = second tee summary + a tee choice per player',!h.$('tee2-box').hidden&&!!h.d.querySelector('input[name="pt0"][value="1"]'));
  h.$('btn-course2').click();
@@ -89,7 +89,7 @@ later(async()=>{
  ok('stableford: tab 1 shows the first card again',h.$('ctee').value===''&&h.$('cp1').value==='4');
  U.state().course2.si[1]=U.state().course2.si[0];U.show('hole');
  ok('stableford: hole screen shows the second tee row and a per-tee SI warning naming the tee',!h.$('tee2-row').hidden&&/Red/.test(txt(h.$('tee2-row')))&&!h.$('si-warn').hidden&&/^Red: /.test(txt(h.$('si-warn'))));}
-// ---------- FAQ cites §3(I) ----------
+// ---------- FAQ cites section 3(I) ----------
 for(const f of [sk,sf]){const d=fs.readFileSync(f,'utf8');const m=d.match(/<script type="application\/ld\+json">([\s\S]*?"FAQPage"[\s\S]*?)<\/script>/);
- ok(`${path.basename(f)}: FAQ answers the different-tees question citing Golf Australia §3(I)`,!!m&&/different tees/i.test(m[1])&&/3\(I\)/.test(m[1]));}
+ ok(`${path.basename(f)}: FAQ answers the different-tees question citing Golf Australia section 3(I)`,!!m&&/different tees/i.test(m[1])&&/3\(I\)/.test(m[1]));}
 });
