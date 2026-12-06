@@ -302,5 +302,71 @@ module.exports = {
       ['How are handicaps used in a net Wolf?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference, on the holes with the lowest stroke index, the same as singles match play. The calculator uses the net score of each player to find the best ball of each side. Our Match play strokes calculator shows the same strokes for a pair of players.', {text:'Match play strokes calculator', href:'/match-play-handicap-calculator'}],
       ['Can you play Wolf with 3 or 5 players?', 'Yes. With three players the sides are 2 v 1 (or 1 v 2) and everyone is Wolf equally often over 18 holes. With five players a Partner hole is 2 v 3 and a Lone or Blind hole is 1 v 4, and the Wolf still takes the same units from every loser.']
     ]
+  },
+  'las-vegas-golf-calculator': {
+    name: 'Las Vegas Golf Calculator',
+    how: `
+  <h2 id="how-h">How it's calculated</h2>
+  <p>Las Vegas is a betting game for two teams of two. There is no official rulebook (it is not in the Rules of Golf or the Rules of Handicapping), so groups play it differently. This calculator uses one common default, shown below.</p>
+  <ul class="gc-learn-list">
+    <li>On each hole each team makes a two-digit number from its two scores, lower score first: 4 and 5 make 45. A score of 10 or more makes three or four digits: 4 and 10 make 410, 10 and 12 make 1012.</li>
+    <li>The lower number wins the difference in points: 45 against 46 is 1 point.</li>
+    <li><strong>Birdie flip</strong> (on by default): when exactly one team has a birdie or better, the other team's number is reversed, so 45 becomes 54. An eagle flips once, the same as a birdie. If both teams birdie, nothing flips.</li>
+    <li><strong>Cap at 9</strong> (off by default): any score above 9 counts as 9 before the number is made, so 4 and 10 make 49.</li>
+    <li><strong>Partners</strong> rotate every six holes by default: holes 1 to 6 are players 1 and 2 against 3 and 4, holes 7 to 12 are 1 and 3 against 2 and 4, and holes 13 to 18 are 1 and 4 against 2 and 3. Or choose Fixed teams.</li>
+    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, section 10(B)).</li>
+  </ul>
+  <p>Each point is worth the stake ($5 by default) to the winning team, split between the partners, settled in the fewest payments. Points add up fast: a one-sided flip is often 15 to 20 points ($75 to $100 a team, $37.50 to $50 a player, at $5), so many groups play for less.</p>
+  <h3>Worked example</h3>
+  <p>$5 a point, gross, fixed teams Alex and Blake against Casey and Drew, par 4 holes, flip on. Hole 1: 4 and 5 make 45 against 4 and 6 for 46, so Alex and Blake win 1 point. Hole 2: Alex birdies with a 3, so Casey and Drew's 45 flips to 54 against 35: Alex and Blake win 19. Hole 3: 55 against 45, so Casey and Drew win 10. Hole 4: 45 against 45 is halved.</p>
+  <ul class="gc-learn-list">
+    <li>Points: Alex and Blake +10, Casey and Drew −10.</li>
+    <li>At $5 a point, split two ways: Alex +$25, Blake +$25, Casey −$25, Drew −$25.</li>
+  </ul>
+  <p class="gc-learn-result">Casey pays Alex $25.00 and Drew pays Blake $25.00.</p>
+  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>
+  <p class="gc-learn-src" id="rules-source">Las Vegas has no official rules; this is the default variant (lower score first, birdie flip on, no cap, partners rotating every six holes). Sources checked 6 Dec 2026: Live Links Golf, Picnic Golf, 18Birdies and Golf Digest (the same team number and flip). Some put a 10 first (104, not 410), double for an eagle or keep fixed teams; those are house options.</p>`,
+    faq: [
+      ['What is Las Vegas in golf?', 'Las Vegas is a betting game for four players in two teams of two. On each hole each team puts its two scores together as a number, lower score first, so 4 and 5 make 45. The lower number wins the difference in points. It is a house game, not part of the Rules of Golf.'],
+      ['How does the birdie flip work?', 'When exactly one team makes a birdie or better, the other team\'s number is reversed: 45 becomes 54, which usually swings the hole by 9 points or more. An eagle flips once, the same as a birdie. If both teams birdie, nothing flips. You can turn the flip off under More options.'],
+      ['What happens when someone scores 10 or more?', 'The number grows: 4 and 10 make 410, so one blow-up hole can cost hundreds of points. Many groups cap scores at 9 to stop that; switch on Cap at 9 under More options and 4 and 10 make 49 instead.'],
+      ['How much money can change hands?', 'A lot. A one-sided birdie flip is often 15 to 20 points: $75 to $100 a team, or $37.50 to $50 a player, at $5 a point. Many groups play for 50c or $1 a point, or cap scores at 9.'],
+      ['Do partners change during the round?', 'By default, yes: partners rotate every six holes, so each player partners each other player once over 18 holes. Holes 1 to 6 are 1 and 2 against 3 and 4, 7 to 12 are 1 and 3 against 2 and 4, and 13 to 18 are 1 and 4 against 2 and 3. Or choose Fixed teams.'],
+      ['Is there an official rulebook for Las Vegas?', 'No. Las Vegas is a social game and the rules vary by group. This calculator uses one common default (checked 6 Dec 2026) and lists every hole. Other versions double the flip for an eagle, give the halved points to nobody or play the cap from the start, so agree your rules on the first tee.'],
+      ['How are handicaps used in a net game?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index, the same as singles match play. In Australia, enter each player\'s Daily Handicap and choose Course Handicap (Golf Australia\'s WHS guide, section 10(B)). Net scores make the numbers and decide any flip.', {text:'Daily Handicap', href:'/daily-handicap'}]
+    ]
+  },
+  'nines-calculator': {
+    name: 'Nines and Split Sixes Calculator',
+    how: `
+  <h2 id="how-h">How it's calculated</h2>
+  <p>Nines and Split Sixes are points games for a small group, with house rules. There is no official rulebook (neither is in the Rules of Golf or the Rules of Handicapping), so groups play them differently. This calculator uses one common default for each, shown below, and lists every hole so you can check it.</p>
+  <ul class="gc-learn-list">
+    <li><strong>Nines</strong> (the default) is for three players. Each hole is worth 9 points: 5 for the best score, 3 for the next and 1 for the worst. Two tied for best score 4 each and the other 1; two tied for worst score 2 each and the best 5; all three tied score 3 each.</li>
+    <li><strong>Split Sixes</strong> is worth 6 points a hole: 4, 2 and 0 for three players. Two tied for best score 3 each and the third 0; a winner and two tied score 4, 1 and 1; all three tied score 2 each.</li>
+    <li>Split Sixes with four players scores 4, 2, 0 and 0: third and fourth both score 0 even if their scores differ. Two tied for best score 3 each, a winner and two tied second score 4, 1 and 1, three tied for best score 2 each, a winner and three tied score 3, 1, 1 and 1, and all four tied score 1.5 each.</li>
+    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, January 2026, section 10(B)).</li>
+  </ul>
+  <p>Every pair of players settles the difference in their points at the stake ($5 a point by default), then the payments are settled in the fewest transfers, as in our Skins calculator.</p>
+  <h3>Worked example</h3>
+  <p>Nines, three players, $5 a point, gross. Hole 1: Alex 4, Blake 5, Casey 6 score 5, 3 and 1. Hole 2: Alex and Blake tie on 4 and Casey has 5, so 4, 4 and 1. Hole 3: Alex 4, Blake and Casey tie on 5, so 5, 2 and 2. Hole 4: all three make 4, so 3 each, a halve.</p>
+  <ul class="gc-learn-list">
+    <li>Points: Alex 17, Blake 12, Casey 7.</li>
+    <li>Pairwise: Alex is 5 ahead of Blake and 10 ahead of Casey (+15), Blake is 5 ahead of Casey (0 overall) and Casey is −15.</li>
+    <li>At $5 a point: Alex +$75, Blake $0, Casey −$75.</li>
+  </ul>
+  <p class="gc-learn-result">Casey pays Alex $75.00.</p>
+  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>
+  <p class="gc-learn-src" id="rules-source">Nines and Split Sixes have no official rules; these are the default variants (Nines 5-3-1 for three players, Split Sixes 4-2-0, or 4-2-0-0 with four, ties as listed). Sources checked 6 Dec 2026: 531 Golf, Settle Up Golf, Green Math Golf and Duck Hook Golf (the same points and tie splits for three players). The four-player Split Sixes split is this calculator's default; there is no common written rule for it.</p>`,
+    faq: [
+      ['What is Nines in golf?', 'Nines is a points game for three players. Each hole is worth 9 points: 5 for the best score, 3 for the next and 1 for the worst, with ties split 4-4-1, 5-2-2 or 3-3-3. At the end every pair settles the difference in their points at the stake.'],
+      ['What is Split Sixes?', 'Split Sixes is a points game worth 6 points a hole: 4, 2 and 0 for three players, or 4, 2, 0 and 0 for four. Ties split as 3-3-0, 4-1-1 or 2-2-2 with three players. Choose Split Sixes in the calculator to score it.'],
+      ['How are ties scored?', 'In Nines two tied for best score 4 each, two tied for worst score 2 each, and three tied score 3 each. In Split Sixes they score 3-3-0, 4-1-1 or 2-2-2 with three players; with four, 3-3-0-0, 4-1-1-0, 2-2-2-0, 3-1-1-1, or 1.5 each when all four tie.'],
+      ['Can four players play Nines?', 'Nines is a three-player game here. For four players choose Split Sixes, which scores 4, 2, 0 and 0 a hole: third and fourth both score 0 even if their scores differ.'],
+      ['How is the money worked out?', 'Every pair of players settles the difference in their points at the stake. Your balance is the sum of those pairs, then the calculator settles everything in the fewest payments. At $5 a point, a clear win in Nines (5 against 3 and 1) is worth $30 to the winner.'],
+      ['Do Nines and Split Sixes pay the same?', 'With three players and a clear order on a hole, yes: 5-3-1 and 4-2-0 both put the winner 6 points ahead pairwise, so the money is the same. Tied holes can differ by variant, so pick the game you played.'],
+      ['Is there an official rulebook for Nines?', 'No. Nines and Split Sixes are social games and the rules vary by group. This calculator uses one common default for each (checked 6 Dec 2026) and lists every hole, so agree your rules on the first tee.'],
+      ['How are handicaps used in a net game?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index. In Australia, enter each player\'s Daily Handicap and choose Course Handicap (Golf Australia\'s WHS guide, section 10(B)).', {text:'Daily Handicap', href:'/daily-handicap'}]
+    ]
   }
 };
