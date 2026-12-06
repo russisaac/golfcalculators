@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Eight calculators: Skins, Match play, Nassau, Wolf and more, built for your phone.",
+    "value": "Ten calculators: Skins, Match play, Nassau, Wolf, Las Vegas and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Eight free golf calculators for Australian golfers: skins, Stableford, match play strokes, Nassau, Wolf, scramble, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: eight golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com",
+    "ogDescription": "Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.",
+    "alt": "Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -142,5 +142,29 @@
     "ogDescription": "Your feedback reached golfcalculators.com. Thanks for helping make the golf calculators better.",
     "alt": "Thanks: Your feedback is on its way. golfcalculators.com",
     "tagline": ""
+  },
+  {
+    "page": "las-vegas-golf-calculator",
+    "file": "las-vegas-golf-calculator.html",
+    "url": "https://golfcalculators.com/las-vegas-golf-calculator",
+    "kicker": "Free golf calculator",
+    "title": "Las Vegas",
+    "value": "Four players, two teams, the birdie flip. Who pays whom.",
+    "ogTitle": "Las Vegas Golf Calculator | 2v2 Pairing & Settle-Up",
+    "ogDescription": "Score Las Vegas hole by hole: low-high team numbers, optional birdie or eagle flip, cap and net, then who pays whom.",
+    "alt": "Las Vegas: four players, two teams, the birdie flip. Who pays whom. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "nines-calculator",
+    "file": "nines-calculator.html",
+    "url": "https://golfcalculators.com/nines-calculator",
+    "kicker": "Free golf calculator",
+    "title": "Nines & Split Sixes",
+    "value": "5-3-1 or 4-2-0 a hole, ties included. Who pays whom.",
+    "ogTitle": "Nines & Split Sixes Calculator | 5-3-1 and 4-2-0",
+    "ogDescription": "Score Nines (5-3-1) or Split Sixes (4-2-0) hole by hole, including ties, then who pays whom in the fewest payments.",
+    "alt": "Nines and Split Sixes: 5-3-1 or 4-2-0 a hole, ties included. Who pays whom. golfcalculators.com",
+    "tagline": "Free · No sign-up"
   }
 ]

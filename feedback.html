@@ -237,13 +237,17 @@ html{scroll-padding-top:60px}
      parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
      v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
      opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
+     v19: the tool may also be "vegas" or "nines". vegas_settle (a Las Vegas round was settled; never the Load example)
+     carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
+     example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
+     Never names, handicaps, scores or money.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -278,6 +282,11 @@ html{scroll-padding-top:60px}
       var P = PLAYERS[name];
       if (!ON || tool !== P[0] || typeof item !== 'string' || P[1].indexOf(item) < 0) return false;
       gtag('event', name, { players: item });
+      return true;
+    }
+    if (name === 'nines_settle') { // v19: {mode, players} only; Nines is 3 players, Split Sixes 3 or 4
+      if (!ON || tool !== 'nines' || !((item === 'nines' && store === '3') || (item === 'split6' && (store === '3' || store === '4')))) return false;
+      gtag('event', name, { mode: item, players: store });
       return true;
     }
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
@@ -315,6 +324,8 @@ html{scroll-padding-top:60px}
       <option value="match-play-handicap-calculator">Match play handicap calculator</option>
       <option value="nassau-calculator">Nassau calculator</option>
       <option value="wolf-golf-calculator">Wolf calculator</option>
+      <option value="las-vegas-golf-calculator">Las Vegas calculator</option>
+      <option value="nines-calculator">Nines and Split Sixes calculator</option>
       <option value="home">Home page</option>
       <option value="privacy">Privacy page</option>
       <option value="other" selected>Something else</option>
@@ -339,7 +350,7 @@ html{scroll-padding-top:60px}
 </footer>
 <script>
 (function () { // the page is filled in from ?from= (known pages only); at least one box must have something in it
-  var PAGES = ['skins', 'stableford', 'daily-handicap', 'handicap-calculator', 'scramble-handicap-calculator', 'match-play-handicap-calculator', 'nassau-calculator', 'wolf-golf-calculator', 'home', 'privacy'];
+  var PAGES = ['skins', 'stableford', 'daily-handicap', 'handicap-calculator', 'scramble-handicap-calculator', 'match-play-handicap-calculator', 'nassau-calculator', 'wolf-golf-calculator', 'las-vegas-golf-calculator', 'nines-calculator', 'home', 'privacy'];
   var q = new URLSearchParams(location.search).get('from'), sel = document.getElementById('fb-page');
   if (q && PAGES.indexOf(q) >= 0) sel.value = q;
   var form = document.getElementById('fb-form'), err = document.getElementById('fb-err');
