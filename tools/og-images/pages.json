@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Ten calculators: Skins, Match play, Nassau, Wolf, Las Vegas and more, built for your phone.",
+    "value": "Eleven calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com",
+    "ogDescription": "Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.",
+    "alt": "Golf Calculators: eleven golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -41,10 +41,10 @@
     "url": "https://golfcalculators.com/daily-handicap",
     "kicker": "Free golf calculator",
     "title": "Daily Handicap Chart",
-    "value": "Slope, scratch and par in. A printable lookup chart out.",
+    "value": "Slope, Scratch Rating and par in. A printable lookup chart out.",
     "ogTitle": "Daily Handicap Calculator & Chart | 0.93 Formula (GA)",
     "ogDescription": "Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.",
-    "alt": "Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com",
+    "alt": "Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -165,6 +165,18 @@
     "ogTitle": "Nines & Split Sixes Calculator | 5-3-1 and 4-2-0",
     "ogDescription": "Score Nines (5-3-1) or Split Sixes (4-2-0) hole by hole, including ties, then who pays whom in the fewest payments.",
     "alt": "Nines and Split Sixes: 5-3-1 or 4-2-0 a hole, ties included. Who pays whom. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "4bbb-handicap-calculator",
+    "file": "4bbb-handicap-calculator.html",
+    "url": "https://golfcalculators.com/4bbb-handicap-calculator",
+    "kicker": "Free golf calculator",
+    "title": "4BBB Handicap Calculator",
+    "value": "85% for Stableford and stroke play, 90% off the lowest in match play.",
+    "ogTitle": "4BBB Handicap Calculator | Stableford & Match Play",
+    "ogDescription": "4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.",
+    "alt": "4BBB Handicap Calculator: 85% for Stableford and stroke play, 90% off the lowest in match play. golfcalculators.com",
     "tagline": "Free · No sign-up"
   }
 ]
