@@ -240,13 +240,16 @@ html{scroll-padding-top:60px}
      carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
      example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
      Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -309,11 +312,11 @@ html{scroll-padding-top:60px}
 </div></header>
 <main class="gc-main pv">
 <h1>Privacy</h1>
-<p class="updated">Last updated 6 December 2026</p>
+<p class="updated">Last updated 7 December 2026</p>
 
 <h2>Analytics</h2>
 <p>golfcalculators.com uses Google Analytics to show us how the site is used. Google Analytics sets cookies in your browser.</p>
-<p id="usage-events">We also count a few anonymous events: when a round is settled, when a result is shared, when a shared result is opened, when someone starts their own round from one, when a Handicap Index is worked out, when a Daily Handicap is worked out, when a Daily Handicap lookup chart is made, when a scramble team handicap is worked out (with only the method: USGA, Ambrose or custom), when match play strokes are worked out (with only the format, such as “four-ball”), when a Nassau is settled (with only “1v1” or “2v2”), when a Wolf round is settled (with only the number of players: 3, 4 or 5), when a Las Vegas round is settled (with only the number of players: 4), when a Nines or Split Sixes round is settled (with only the game, Nines or Split Sixes, and the number of players: 3 or 4), when someone signs up for or dismisses the email updates, and when a gear link is clicked. Each event records only which calculator or page it was (for a gear link, also which item, such as “rangefinder”, and which Amazon store), never names, scores or amounts, never a handicap, and never an email address. Shared links carry a short tag saying they came from a share.</p>
+<p id="usage-events">We also count a few anonymous events: when a round is settled, when a result is shared, when a shared result is opened, when someone starts their own round from one, when a Handicap Index is worked out, when a Daily Handicap is worked out, when a Daily Handicap lookup chart is made, when a scramble team handicap is worked out (with only the method: USGA, Ambrose or custom), when match play strokes are worked out (with only the format, such as “four-ball”), when a Nassau is settled (with only “1v1” or “2v2”), when a Wolf round is settled (with only the number of players: 3, 4 or 5), when a Las Vegas round is settled (with only the number of players: 4), when a Nines or Split Sixes round is settled (with only the game, Nines or Split Sixes, and the number of players: 3 or 4), when 4BBB handicaps are worked out (with only the number of players: 4), when someone signs up for or dismisses the email updates, and when a gear link is clicked. Each event records only which calculator or page it was (for a gear link, also which item, such as “rangefinder”, and which Amazon store), never names, scores or amounts, never a handicap, and never an email address. Shared links carry a short tag saying they came from a share.</p>
 
 <h2>What is collected</h2>
 <p>Google Analytics collects the pages you view, the type of device you use (for example phone or computer, and its browser) and your approximate location (such as your city or region). It does not collect your name or email address. The names and scores you type into a calculator are not sent to Google or to us.</p>
