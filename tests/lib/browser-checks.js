@@ -769,7 +769,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
   }
   // v20 (4BBB + CLS polish, PO spec 7 Dec 2026): the 4BBB page in every state at 375x812 and 320x568 (axe, targets, no sideways
   // scroll), 24-char names with a plus handicap, inputs >= 16px; a cold-load layout-shift list that must be empty at 360x640 and
-  // 375x812 on Las Vegas, Nines and 4BBB; help-text variants that must not move the row below; returning visitors reported (not gated).
+  // 375x812 on Las Vegas, Nines and 4BBB; help-text variants that must not move the row below; 4BBB returning-visitor layout-shift list must be empty (Nines and Las Vegas stay report-only).
   if(pages.some(p=>p[0]==='4bbb-handicap-calculator')){
     const v20=(name,sz,bad,info,soft)=>{if(bad&&!soft)fail=1;rows.push({name:'v20 '+name+' '+sz,v20:info});console.log(`${bad?(soft?'WARN':'FAIL'):'PASS'}  v20 ${name} @${sz}: ${info}`);};
     const U='/4bbb-handicap-calculator',set=(id,v)=>p=>p.evaluate(([id,v])=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('focusout',{bubbles:true}));},[id,v]);
@@ -803,13 +803,13 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       await p.goto(base+'/las-vegas-golf-calculator',{waitUntil:'load'});await p.waitForTimeout(100);const lyy=[await y('ro-help')];
       for(const v of ['0','1']){await rad('ro',v)(p);await p.waitForTimeout(60);lyy.push(await y('ro-help'));}
       v20('Las Vegas Rotate/Fixed help does not move the row below',w,new Set(lyy).size!==1,`row below #ro-help at ${lyy.join('/')}px`);await p.context().close();}
-    // returning visitors (report only): saved Split Sixes, 4 players, net on (Nines) and saved net + fixed teams (Las Vegas)
+    // returning visitors: 4BBB is gated (saved Load example in match play must not shift .mp-lede); Nines and Las Vegas stay report-only
     for(const [u,key,build] of [['/nines-calculator','gc_nines_v1',async p=>{await rad('md','split6')(p);await rad('np','4')(p);await rad('net','1')(p).catch(()=>{});}],['/las-vegas-golf-calculator','gc_vegas_v1',async p=>{await rad('ro','0')(p);await rad('net','1')(p).catch(()=>{});}],[U,'gc_4bbb_v1',async p=>{await p.click('#btn-example');await rad('fm','match')(p);}]]){
       const p0=await page(375,812);await p0.goto(base+u,{waitUntil:'load'});await build(p0);await p0.waitForTimeout(150);const saved=await p0.evaluate(k=>{const o={};for(let i=0;i<localStorage.length;i++){const kk=localStorage.key(i);o[kk]=localStorage.getItem(kk);}return o;},key);await p0.context().close();
       const ctx=await b.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());
       await ctx.addInitScript(([o])=>{for(const k in o)localStorage.setItem(k,o[k]);window.__ls=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({v:+e.value.toFixed(4),src:(e.sources||[]).map(s=>s.node?(s.node.id||s.node.className||s.node.nodeName):'?').join(',')});}).observe({type:'layout-shift',buffered:true});},[saved]);
       const p=await ctx.newPage();await p.goto(base+u,{waitUntil:'load'});await p.waitForTimeout(1500);const ls=await p.evaluate(()=>window.__ls);
-      v20(`returning visitor with saved state (report only), ${u}`,'375x812',ls.length>0,ls.length?`shifts ${JSON.stringify(ls)} (sum ${ls.reduce((a,x)=>a+x.v,0).toFixed(4)})`:'0 entries',true);await ctx.close();}
+      v20(`returning visitor with saved state${u===U?'':' (report only)'}, ${u}`,'375x812',ls.length>0,ls.length?`shifts ${JSON.stringify(ls)} (sum ${ls.reduce((a,x)=>a+x.v,0).toFixed(4)})`:'0 entries',u!==U);await ctx.close();}
   }
   // v11 P2 monetisation: the email card after a real result and the gear block on each calculator, the footer signup,
   // its error and success states (fetch stubbed: nothing is posted from a test), at 375x812 and 320x568, with axe and fit.

@@ -209,6 +209,7 @@ html{scroll-padding-top:60px}
 <style>
   .mp-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
   .mp-lede{color:var(--ink-2);margin:0 0 var(--s3)}
+  .mp-has-state #btn-example{display:none}
   .mp-row+.mp-row{margin-top:var(--s4)}
   .mp-row>.gc-label{display:block;margin-bottom:var(--s2)}
   .mp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s3)}
@@ -512,7 +513,11 @@ html{scroll-padding-top:60px}
   };
 })();
 </script>
-<script>if (/^#r=/.test(location.hash)) document.documentElement.classList.add('mp-view'); // a shared result: read-only, no flash of your own data</script>
+<script>(function(){ // hide Load example before first paint when a result is already in storage, so the title does not collapse and shift .mp-lede
+  if(/^#r=/.test(location.hash)){document.documentElement.classList.add('mp-view');return;}
+  try{var o=JSON.parse(localStorage.getItem('gc_4bbb_v1')||'null'),p=o&&o.p;if(!Array.isArray(p))return;
+    for(var i=0;i<p.length;i++){var e=p[i];if(Array.isArray(e)&&((typeof e[0]==='string'&&e[0])||e[1]!=null)){document.documentElement.classList.add('mp-has-state');return;}}
+  }catch(e){}})();</script>
 </head>
 <body data-gc="fourbbb-v1">
 <header class="gc-header"><div class="gc-header-in">
@@ -951,6 +956,7 @@ function render() {
   }
   $('actions').hidden = !r; $('mp-method').hidden = !r;
   var exH = !!VIEW || S.players.some(function (p) { return p.v != null || p.n; }); if ($('btn-example').hidden !== exH) $('btn-example').hidden = exH;
+  document.documentElement.classList.toggle('mp-has-state', exH && !document.documentElement.classList.contains('mp-view'));
   LINK = null;
   if (r && window.GCShare) { var mine = s; GCShare.encode(pack(s, false)).then(function (code) { if (st() === mine) LINK = linkBase() + '?utm_source=share&utm_medium=link&utm_campaign=4bbb#r=' + code; }); }
   document.documentElement.classList.add('mp-ready');
