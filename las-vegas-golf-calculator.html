@@ -218,6 +218,10 @@ html{scroll-padding-top:60px}
   .lv-player .gc-input{flex:1;min-width:0}
   .lv-player .gc-stepper input{width:56px}
   .lv-help{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--muted)}
+  /* v20 (CLS 0): #ro-help is served with the default (rotate) text and reserves the height of its longest variant */
+  #ro-help{min-height:3em}
+  @media (max-width:359px){#ro-help{min-height:4.5em}}
+  @media (min-width:900px){#ro-help{min-height:1.5em}}
   .lv-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
   .lv-err:empty{display:none}
   details.lv-more{margin-top:var(--s4)}
@@ -439,13 +443,16 @@ html{scroll-padding-top:60px}
      carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
      example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
      Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -533,7 +540,7 @@ html{scroll-padding-top:60px}
       <label><input type="radio" name="ro" value="1" checked><span>Rotate every 6</span></label>
       <label><input type="radio" name="ro" value="0"><span>Fixed teams</span></label>
     </div>
-    <p class="lv-help" id="ro-help"></p></div>
+    <p class="lv-help" id="ro-help">Holes 1–6: players 1 + 2 v 3 + 4. Holes 7–12: 1 + 3 v 2 + 4. Holes 13–18: 1 + 4 v 2 + 3.</p></div>
   <div class="lv-row lv-two">
     <div><label class="gc-label" for="stake">Stake per point</label><span class="lv-money">$<input class="gc-input" id="stake" type="text" inputmode="decimal" autocomplete="off" aria-describedby="stake-err stake-help"></span></div>
     <div><span class="gc-label" id="net-l">Scores</span>
@@ -557,7 +564,7 @@ html{scroll-padding-top:60px}
         <label><input type="radio" name="cp" value="1"><span>On</span></label>
       </div>
       <p class="lv-help">Off: a 10 or more makes a three-digit number (4 and 10 is 410). On: every score counts as 9 at most (4 and 10 is 49).</p></div>
-    <div class="lv-row" id="si-row"><span class="gc-label" id="si-l">Stroke index by hole (net)</span>
+    <div class="lv-row" id="si-row" hidden><span class="gc-label" id="si-l">Stroke index by hole (net)</span>
       <div class="lv-si" id="si-grid" role="group" aria-labelledby="si-l"></div>
       <button type="button" class="gc-btn gc-btn-ghost" id="btn-si-reset">Reset stroke index</button></div>
   </details>
@@ -1099,7 +1106,8 @@ window.GCVegasUI = { state: function () { return S; }, view: function () { retur
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "nines": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
