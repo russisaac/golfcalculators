@@ -966,10 +966,13 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
     const bad=CI?ciBad:strictBad;if(bad)fail=1;if(CI&&strictBad&&!bad)warn.push('lighthouse '+n);
     console.log(`${bad?'FAIL':(CI&&strictBad?'WARN':'PASS')}  Lighthouse mobile ${n}${s.runs>1?' (median of 3)':''}: perf ${s.perf} · a11y ${s.a11y} · best-practices ${s.bp} · SEO ${s.seo} · LCP ${(s.lcpMs/1000).toFixed(2)} s · CLS ${s.cls} · TBT ${s.TBT} · ${s.bytes}${s.fails.length?' · below-1 audits: '+s.fails.join(', '):''}`);}}
   // v20 B1: five consecutive Lighthouse mobile runs each on home, 4BBB, Las Vegas and Nines; CLS must be exactly 0 on every run.
+  // Deploy Previews send X-Robots-Tag: noindex (netlify.toml context.deploy-preview), so is-crawlable scores 0 and SEO lands at 69.
+  // That miss is intentional (v14) and is not a --ci gate, same as the single-run Lighthouse checks above. Any other SEO audit still fails.
   if(!noLh&&pages.some(p=>p[0]==='4bbb-handicap-calculator')){for(const [n,u] of [['home','/'],['4bbb-handicap-calculator','/4bbb-handicap-calculator'],['las-vegas-golf-calculator','/las-vegas-golf-calculator'],['nines-calculator','/nines-calculator']]){
     const rs=[];for(let i=0;i<5;i++){const out=path.join(OUT,`lh-cls5-${n}-${i+1}.json`);const r=JSON.parse(execFileSync(process.execPath,[path.join(__dirname,'lh.js'),base+u,out],{encoding:'utf8'}).trim().split('\n').pop());rs.push(r);}
-    const bad=rs.some(r=>r.cls!==0||r.perf<95||r.a11y<95||r.bp<95||r.seo<95);if(bad)fail=1;lh.push({page:n+' x5',cls5:rs.map(r=>r.cls),perf5:rs.map(r=>r.perf),a11y:rs.map(r=>r.a11y),bp:rs.map(r=>r.bp),seo:rs.map(r=>r.seo)});
-    console.log(`${gate(bad)}  v20 Lighthouse mobile x5 ${n}: CLS ${rs.map(r=>r.cls).join(' / ')} · perf ${rs.map(r=>r.perf).join('/')} · a11y ${rs.map(r=>r.a11y).join('/')} · BP ${rs.map(r=>r.bp).join('/')} · SEO ${rs.map(r=>r.seo).join('/')}`);}}
+    const previewNoindex=r=>CI&&Array.isArray(r.fails)&&r.fails.length>0&&r.fails.every(f=>f==='seo:is-crawlable(0)');
+    const bad=rs.some(r=>r.cls!==0||r.perf<95||r.a11y<95||r.bp<95||(r.seo<95&&!previewNoindex(r)));if(bad)fail=1;lh.push({page:n+' x5',cls5:rs.map(r=>r.cls),perf5:rs.map(r=>r.perf),a11y:rs.map(r=>r.a11y),bp:rs.map(r=>r.bp),seo:rs.map(r=>r.seo)});
+    console.log(`${gate(bad)}  v20 Lighthouse mobile x5 ${n}: CLS ${rs.map(r=>r.cls).join(' / ')} · perf ${rs.map(r=>r.perf).join('/')} · a11y ${rs.map(r=>r.a11y).join('/')} · BP ${rs.map(r=>r.bp).join('/')} · SEO ${rs.map(r=>r.seo).join('/')}${rs.some(previewNoindex)?' (Deploy Preview noindex)':''}`);}}
   fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify({base,site:SITE,mode:CI?'ci':'strict',when:new Date().toString(),rows,lighthouse:lh,warnings:warn},null,1));
   if(warn.length)console.log(`WARN  non-gating findings (strict mode would fail): ${warn.join(', ')}`);
   console.log(`${fail?'BROWSER CHECKS FAILED':'BROWSER CHECKS PASSED'} · saved to ${OUT}`);if(srv)srv.kill();process.exit(fail);
