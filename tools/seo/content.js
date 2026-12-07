@@ -368,5 +368,31 @@ module.exports = {
       ['Is there an official rulebook for Nines?', 'No. Nines and Split Sixes are social games and the rules vary by group. This calculator uses one common default for each (checked 6 Dec 2026) and lists every hole, so agree your rules on the first tee.'],
       ['How are handicaps used in a net game?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index. In Australia, enter each player\'s Daily Handicap and choose Course Handicap (Golf Australia\'s WHS guide, section 10(B)).', {text:'Daily Handicap', href:'/daily-handicap'}]
     ]
+  },
+  '4bbb-handicap-calculator': {
+    name: '4BBB Handicap Calculator',
+    how: `
+  <h2 id="how-h">How it's calculated</h2>
+  <p>4BBB (four-ball better-ball) is played in pairs, but every player plays their own ball off their own handicap. This calculator turns each player's Daily Handicap into the handicap they play off, using the allowance for the format. The result is rounded once, to the nearest whole number: .5 rounds up, and a plus handicap moves toward zero.</p>
+  <ul class="gc-learn-list">
+    <li>Stableford or stroke play, 85%: each player gets 85% of their own Daily Handicap. Nobody plays off the lowest, because the pair is scored against par or the field, not against the other pair.</li>
+    <li>Par or bogey, 90%: the same, at 90%.</li>
+    <li>Match play, 90% off the lowest: the lowest Daily Handicap plays off 0. Everyone else receives 90% of the difference between their Daily Handicap and the lowest, rounded once. Since 2024 the 90% is applied to the difference, not to each handicap first.</li>
+  </ul>
+  <p>Strokes fall on the lowest stroke indexes: a player receiving 8 gets a stroke on stroke index 1 to 8, and a player receiving 19 gets a stroke on every hole plus a second on stroke index 1. A plus player gives strokes back, starting at stroke index 18.</p>
+  <p>No Daily Handicap to hand? Choose GA Handicap and tees. Each Daily Handicap is then worked out as on our Daily Handicap calculator: ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, with 0.9986 for men and 1.0483 for women, rounded to a whole number. The allowance is applied to that Daily Handicap.</p>
+  <p>These are recommended allowances, not a rule. Golf Australia's January 2026 guide sets 90% for four-ball match play but lists no four-ball stroke or Stableford figure; 85% is the R&amp;A and USGA recommendation. The committee sets the allowance in the Terms of the Competition, so if your event says otherwise, change the allowance box.</p>
+  <h3>Worked example</h3>
+  <p>Daily Handicaps are Alex 10, Blake 14, Casey 19 and Drew 27. In 4BBB Stableford at 85% they become 8.5, 11.9, 16.15 and 22.95, so <span data-ex="sb-0">9</span>, <span data-ex="sb-1">12</span>, <span data-ex="sb-2">16</span> and <span data-ex="sb-3">23</span> (8.5 rounds up). In four-ball match play Alex plays off 0 and the others receive 90% of the difference: Blake 90% × 4 = 3.6, so <span data-ex="mt-1">4</span>; Casey 90% × 9 = 8.1, so <span data-ex="mt-2">8</span>; Drew 90% × 17 = 15.3, so <span data-ex="mt-3">15</span>. As a check on the tees mode, a GA Handicap of 14.2 on Slope 128, Scratch Rating 71 and Par 72 is a Daily Handicap of <span data-ex="ga-m">14</span> for a man and <span data-ex="ga-w">15</span> for a woman.</p>
+  <p class="gc-learn-src" id="rules-source">Rules sources, checked 7 Dec 2026: ${GA_CITE}, section 10(A) to (C); R&amp;A and USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024).</p>`,
+    faq: [
+      ['What is 4BBB in golf?', '4BBB is four-ball better-ball. Two partners each play their own ball and the pair counts the better score on each hole. It can be Stableford, stroke play, par or match play, and the handicap allowance depends on which.'],
+      ['What handicap allowance is used for 4BBB Stableford?', 'The R&A and USGA recommend 85% of each player\'s handicap for four-ball Stableford and stroke play, and 90% for par or bogey (Appendix C, checked 7 Dec 2026). Golf Australia\'s January 2026 guide lists no four-ball stroke figure, so your committee sets it.'],
+      ['How many strokes do you get in 4BBB match play?', 'The lowest handicap plays off 0. Everyone else receives 90% of the difference from the lowest, rounded once. Daily Handicaps of 10, 14, 19 and 27 give 0, 4, 8 and 15 strokes (Golf Australia guide section 10(B); Appendix C, C/2, checked 7 Dec 2026).'],
+      ['Do I enter a Daily Handicap or a GA Handicap?', 'Enter each player\'s Daily Handicap for the tees being played, as Golf Australia\'s section 10(B) works from it. If you only have a GA Handicap, choose GA Handicap and tees. A Daily Handicap already includes the 0.93 multiplier, so the allowance comes on top of it.'],
+      ['What happens to a plus handicap in 4BBB?', 'In match play the lowest player, plus or not, plays off 0 and the others receive the extra strokes. In Stableford or stroke play a plus player gives strokes back from stroke index 18, and the allowance moves a plus handicap toward zero: +4 at 85% is +3 (Appendix C, C/3).'],
+      ['Why did four-ball match play strokes change in 2024?', 'Before 2024 the 90% was applied to each handicap first. Now it is applied to the difference from the lowest. With 11 and 16 the difference is 5, 90% is 4.5, so 5 strokes; the old order gave 4. If your conditions name the older order, follow them.'],
+      ['Does a 4BBB round count toward my handicap?', 'Sometimes. Under Golf Australia\'s section 5(E), a four-ball score can be used only if the pair is at least 6 better than par net (42 Stableford points), the player\'s own score is on the card at least 9 times, and the adjusted score is 36 points or better.']
+    ]
   }
 };
