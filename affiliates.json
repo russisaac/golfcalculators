@@ -19,6 +19,7 @@
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "nines": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
