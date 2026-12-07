@@ -199,7 +199,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('.gitignore ignores .netlify/',/^\.netlify\/?$/m.test(rd('.gitignore')));}
 // ---- 11. home tile + cross-links ----
 {const hd=new JSDOM(rd('index.html')).window.document,a=hd.querySelector('.lp-cards a[href="/wolf-golf-calculator"]');
- ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===9 /* v19: + Las Vegas, Nines */,a?txt(a.querySelector('.lp-eg')):'none');
+ ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===(fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?10:9) /* v19: + Las Vegas, Nines; v20: + 4BBB */,a?txt(a.querySelector('.lp-eg')):'none');
  ok('home: the sample outcome is the Load example (Drew pays Blake $25)',!!a&&txt(a.querySelector('.lp-eg'))==='Drew pays Blake $25');
  ok('home: "How we calculate" links Wolf',!!hd.querySelector('#how-we-calculate a[href="/wolf-golf-calculator#how-h"]'));
  for(const n of ['skins.html','nassau-calculator.html'])ok(`${n}: links to /wolf-golf-calculator`,!!new JSDOM(rd(n)).window.document.querySelector('a[href="/wolf-golf-calculator"]'));}
