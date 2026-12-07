@@ -13,22 +13,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
 <title>Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)</title>
-<meta name="description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
+<meta name="description" content="Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <link rel="canonical" href="https://golfcalculators.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
 <meta property="og:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta property="og:description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
+<meta property="og:description" content="Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <meta property="og:url" content="https://golfcalculators.com/">
 <meta property="og:image" content="https://golfcalculators.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
+<meta property="og:image:alt" content="Golf Calculators: eleven golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta name="twitter:description" content="Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
+<meta name="twitter:description" content="Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/home.png">
-<meta name="twitter:image:alt" content="Golf Calculators: ten golf calculators including Skins, Match play, Nassau, Wolf and Stableford, built for your phone. golfcalculators.com">
+<meta name="twitter:image:alt" content="Golf Calculators: eleven golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
 <meta name="google-site-verification" content="NdvPQyGmfWnsZmDl3yXK1pseexI_t8DYFPOClJAqC3I" />
 <script type="application/ld+json">
 {
@@ -240,7 +240,7 @@ html{scroll-padding-top:60px}
   .lp-cards a span{display:block;font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s1)}
   .lp-cards a .lp-eg{display:block;font-size:var(--fs-md);font-weight:700;color:var(--ink);margin-top:var(--s2);overflow-wrap:anywhere}
   .lp-trust li{white-space:nowrap}
-  @media (max-width:360px){.lp-trust{font-size:var(--fs-sm);gap:var(--s1) var(--s2)}.lp-sample .lp-pay{font-size:var(--fs-md)}.lp-sample .gc-kicker{font-size:12px;letter-spacing:.02em}}
+  @media (max-width:360px){.lp-trust{font-size:var(--fs-sm);gap:var(--s1) var(--s2)}.lp-sample .lp-pay{font-size:var(--fs-md)}.lp-sample .gc-kicker{font-size:12px;letter-spacing:.02em}.lp-cards a[href="/4bbb-handicap-calculator"] .lp-eg{letter-spacing:-.04em;white-space:nowrap}}
   @media (min-width:560px){.lp-cards{grid-template-columns:1fr 1fr}}
   /* v11 design uplift: stronger home type, a dated sources line, How we calculate, and a wider two-column home from 900px */
   .lp-hero h1{font-size:var(--fs-xl);line-height:1.15}
@@ -266,6 +266,7 @@ html{scroll-padding-top:60px}
     .lp-sub{font-size:var(--fs-md)}
     .lp-more{margin-top:var(--s8)}
     .lp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .lp-cards a:last-child:nth-child(3n+1){grid-column:1/-1}
     .lp-how{max-width:48rem}
   }
 </style>
@@ -295,13 +296,16 @@ html{scroll-padding-top:60px}
      carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
      example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
      Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -389,6 +393,7 @@ html{scroll-padding-top:60px}
     <a href="/handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg><strong>Handicap Index →</strong><span>Estimate your GA Handicap from your last 20 rounds (WHS best 8 of 20).</span><b class="lp-eg">Handicap Index 10.5</b></a>
     <a href="/scramble-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M7 5h3l5 7-5 7H7M15 12h6"/></svg><strong>Scramble &amp; Ambrose →</strong><span>Team handicap for 2, 3 or 4 players: USGA allowances, Ambrose ÷ 8 or your own %.</span><b class="lp-eg">Team handicap 14</b></a>
     <a href="/match-play-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg><strong>Match Play Strokes →</strong><span>Who gets how many strokes on which holes: singles, four-ball, foursomes.</span><b class="lp-eg">Strokes: Blake 7</b></a>
+    <a href="/4bbb-handicap-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg><strong>4BBB Handicaps →</strong><span>Four-ball Stableford, stroke and match play allowances, with strokes by hole.</span><b class="lp-eg">Stableford: 9, 12, 16, 23</b></a>
     <a href="/nassau-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.5 4.5 3 4.5 1.3 4.5 3.5-2 3.5-4.5 3.5-4.5-1.5-4.5-3.5"/></svg><strong>Nassau →</strong><span>Front, back and overall with 2-down presses, 1v1 or 2v2. Who pays whom.</span><b class="lp-eg">Blake pays Alex $5</b></a>
     <a href="/wolf-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3l4.5 3.5h7L20 3v9.5c0 4.5-3.5 7.5-8 8.5-4.5-1-8-4-8-8.5z"/><path d="M9 12.5h.01M15 12.5h.01M10.5 17h3"/></svg><strong>Wolf →</strong><span>3 to 5 players: Partner, Lone or Blind Wolf. Who pays whom.</span><b class="lp-eg">Drew pays Blake $25</b></a>
     <a href="/las-vegas-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg><strong>Las Vegas →</strong><span>Four players, two teams, team numbers and the birdie flip. Who pays whom.</span><b class="lp-eg">Casey pays Alex $25</b></a>

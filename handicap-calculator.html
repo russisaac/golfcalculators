@@ -210,7 +210,7 @@ html{scroll-padding-top:60px}
   .hi-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
   .hi-lede{color:var(--ink-2);margin:0 0 var(--s3)}
   .hi-tabs{margin-bottom:var(--s3)}
-  .hi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+  .hi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:end} /* v20: "Scratch Rating" wraps at 320/375; the inputs stay in one line */
   .hi-grid .gc-input{padding:0 var(--s2)}
   .hi-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
   .hi-err:empty{display:none}
@@ -389,13 +389,16 @@ html{scroll-padding-top:60px}
      carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
      example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
      Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -472,7 +475,7 @@ html{scroll-padding-top:60px}
   <div id="mode-round">
     <div class="hi-grid">
       <div><label class="gc-label" for="score">Score</label><input class="gc-input" id="score" type="text" inputmode="numeric" autocomplete="off" placeholder="88" aria-describedby="score-help"></div>
-      <div><label class="gc-label" for="cr">Scratch</label><input class="gc-input" id="cr" type="text" inputmode="decimal" autocomplete="off" placeholder="71.0" aria-describedby="score-help"></div>
+      <div><label class="gc-label" for="cr">Scratch Rating</label><input class="gc-input" id="cr" type="text" inputmode="decimal" autocomplete="off" placeholder="71.0" aria-describedby="score-help"></div>
       <div><label class="gc-label" for="sl">Slope</label><input class="gc-input" id="sl" type="text" inputmode="numeric" autocomplete="off" placeholder="128" aria-describedby="score-help"></div>
     </div>
     <details class="hi-more"><summary>PCC (optional)</summary>
@@ -751,7 +754,8 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "nines": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>

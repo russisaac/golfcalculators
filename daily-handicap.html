@@ -23,12 +23,12 @@
 <meta property="og:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
+<meta property="og:image:alt" content="Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
 <meta name="twitter:description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/daily-handicap.png">
-<meta name="twitter:image:alt" content="Daily Handicap Chart: Slope, scratch and par in. A printable lookup chart out. golfcalculators.com">
+<meta name="twitter:image:alt" content="Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css (v11: Daily Handicap moved onto it). tests/run fails if it drifts. -->
 <style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
    One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
@@ -443,13 +443,16 @@ html{scroll-padding-top:60px}
      carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
      example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
      Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
-    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']] };
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   function pageLocation() {
@@ -609,7 +612,8 @@ html{scroll-padding-top:60px}
 <div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 <div class="gc-gear " id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
 <a class="next-card" id="sfNext" href="/stableford"><strong>Next step: Stableford calculator →</strong><span>Turn today's Daily Handicap into Stableford points.</span></a>
-<a class="next-card" href="/match-play-handicap-calculator"><strong>Playing a match? Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes, from Course Handicaps (not Daily Handicaps).</span></a>
+<a class="next-card" href="/match-play-handicap-calculator"><strong>Playing a match? Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes. In Australia, start from the Daily Handicap.</span></a>
+<a class="next-card" href="/4bbb-handicap-calculator"><strong>Playing 4BBB? Four-ball handicaps →</strong><span>Turn Daily Handicaps into 85% or 90% four-ball allowances.</span></a>
 <section class="gc-learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
   <p>Golf Australia's formula for an 18-hole Daily Handicap is ((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number. The Consistency Factor is 0.9986 for men and boys and 1.0483 for women and girls.</p>
@@ -820,7 +824,7 @@ function syncSeg() { ['gender', 'holes'].forEach(function (id) { var v = documen
   sel.addEventListener('change', syncSeg);
   document.getElementById(id + '-seg').addEventListener('change', function (e) { if (e.target.name !== id + '-r') return; sel.value = e.target.value; sel.dispatchEvent(new Event('change')); });
 });
-// v11: one-tap example = the worked example below (GA 14.2, Slope 128, Scratch 71, Par 72: men 14, women 15)
+// v11: one-tap example = the worked example below (GA 14.2, Slope 128, Scratch Rating 71, Par 72: men 14, women 15)
 document.getElementById('dh-example').addEventListener('click', function () {
   document.getElementById('holes').value = '18'; updateLabels();
   document.getElementById('ga').value = '14.2'; document.getElementById('plusToggle').setAttribute('aria-pressed', 'false');
@@ -1015,7 +1019,8 @@ chartInit();
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "nines": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>

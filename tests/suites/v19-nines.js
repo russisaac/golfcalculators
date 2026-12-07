@@ -108,6 +108,6 @@ for(const [label,obj] of [['nines with 4',{v:1,md:'nines',n:4,nm:['a','b','c','d
  ok('home: How we calculate links Nines',!!hd.querySelector('#how-we-calculate a[href="/nines-calculator#how-h"]'));
  for(const n of ['wolf-golf-calculator.html','skins.html'])ok(`${n}: links to /nines-calculator`,!!new JSDOM(rd(n)).window.document.querySelector('a[href="/nines-calculator"]'));
  const desc=(hd.querySelector('meta[name=description]')||{}).content;
- ok('home meta is exactly the PO text (134) and says Ten',desc==='Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.'&&desc.length===134,desc);}
+ ok('home meta is exactly the PO text (134) and says Ten (v20: Eleven, 143, with 4BBB)',fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?desc==='Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.'&&desc.length===143:desc==='Ten free golf calculators: skins, Stableford, match play, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.'&&desc.length===134,desc);}
 process.exit(report('v19-nines')?1:0);
 })();

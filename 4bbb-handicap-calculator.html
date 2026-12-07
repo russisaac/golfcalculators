@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Golf Calcs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#166534">
+<title>4BBB Handicap Calculator | Stableford &amp; Match Play</title>
+<meta name="description" content="4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.">
+<link rel="canonical" href="https://golfcalculators.com/4bbb-handicap-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="golfcalculators.com">
+<meta property="og:title" content="4BBB Handicap Calculator | Stableford &amp; Match Play">
+<meta property="og:description" content="4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.">
+<meta property="og:url" content="https://golfcalculators.com/4bbb-handicap-calculator">
+<meta property="og:image" content="https://golfcalculators.com/og/4bbb-handicap-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="4BBB Handicap Calculator: 85% for Stableford and stroke play, 90% off the lowest in match play. golfcalculators.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="4BBB Handicap Calculator | Stableford &amp; Match Play">
+<meta name="twitter:description" content="4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.">
+<meta name="twitter:image" content="https://golfcalculators.com/og/4bbb-handicap-calculator.png">
+<meta name="twitter:image:alt" content="4BBB Handicap Calculator: 85% for Stableford and stroke play, 90% off the lowest in match play. golfcalculators.com">
+<!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
+<style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
+   shared header nav, card, button, stepper, segmented, hero, toast, footer. */
+:root{
+  --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
+  --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
+  --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
+  --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
+  --tap:48px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg)}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:var(--fs-lg)}
+h2{font-size:var(--fs-md)}
+p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
+a{color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+
+/* Header + nav */
+.gc-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.gc-header-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3)}
+.gc-brand{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:var(--tap);color:var(--ink);text-decoration:none}
+.gc-brand img{display:block;width:28px;height:28px;border-radius:7px}
+/* v11 wordmark: "Golf Calculators" beside the flag (system font), visually hidden under 375px (the link keeps its
+   "Golf Calculators home" name). v14: four nav links (Skins, Stableford, Daily Hcp, Scramble). Under 560px the wordmark
+   is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
+   in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
+   hidden under 360px, compact under 480px. */
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word span{display:block}
+.gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
+@media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (min-width:560px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
+
+/* Layout */
+.gc-main{max-width:640px;margin:0 auto;padding:var(--s4) var(--s4) var(--s8)}
+.gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
+.gc-stack>*+*{margin-top:var(--s3)}
+.gc-muted{color:var(--muted);font-size:var(--fs-sm)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
+
+/* Buttons */
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
+.gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
+.gc-btn-ghost{background:transparent;color:var(--accent)}
+.gc-btn-block{width:100%}
+.gc-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Inputs */
+.gc-input{width:100%;min-height:var(--tap);padding:0 var(--s3);font:inherit;font-size:var(--fs-md);color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+
+/* Stepper */
+.gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button:active{background:var(--accent-soft)}
+.gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
+.gc-stepper.is-default input{color:var(--muted)}
+
+/* Segmented control (radio group) */
+.gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
+.gc-seg label{flex:1;position:relative}
+.gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
+.gc-seg label+label span{border-left:1px solid #cbd5e1}
+.gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
+.gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
+
+/* Hero result */
+.gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
+
+/* Next-step cards */
+.gc-next{display:grid;gap:var(--s3)}
+.gc-next a{display:block;padding:var(--s4);min-height:var(--tap);background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.gc-next a strong{display:block;color:var(--accent)}
+.gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
+
+/* Toast */
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast.show{opacity:1}
+
+/* Footer */
+.gc-footer{text-align:center;padding:var(--s4) var(--s4) var(--s8);color:var(--muted);font-size:var(--fs-sm)}
+.gc-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);color:var(--muted)}
+
+/* Your courses (gc-courses.js) */
+.gc-courses{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.gc-courses li{display:flex;gap:var(--s2);align-items:stretch}
+.gc-courses-use{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:var(--s2) var(--s3);gap:0}
+.gc-courses-use b{display:block;max-width:100%;overflow-wrap:anywhere}
+.gc-courses-use span{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
+.gc-courses-del{flex:none;width:var(--tap);padding:0;color:var(--muted)}
+.gc-courses-ask{flex-wrap:wrap;align-items:center;background:var(--warn-soft);border-radius:var(--r-sm);padding:var(--s2) var(--s3)}
+.gc-courses-ask>span:first-child{flex:1 1 100%;overflow-wrap:anywhere}
+.gc-courses-yn{display:flex;gap:var(--s2)}
+.gc-ask{border-left:4px solid var(--accent)}
+.gc-ask h2{margin-bottom:var(--s1)}
+.gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+/* v9 P4 feedback: "Send feedback" line after a result */
+.gc-fb{margin-top:var(--s3)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
+/* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
+.gc-a2hs-t,.gc-a2hs-p{margin:0}
+.gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
+.gc-a2hs-ico{vertical-align:-3px;color:var(--accent)}
+.gc-a2hs-b{display:flex;flex-wrap:wrap;gap:var(--s2)}
+/* in-page jumps (How it's calculated, scrollIntoView) land below the sticky header, not under it */
+html{scroll-padding-top:60px}
+/* v11 email signup (gc-grow.js): footer form on every page, compact card after a result */
+.gc-nl-foot{max-width:28rem;margin:0 auto var(--s4);padding-top:var(--s5);border-top:1px solid var(--line);text-align:left}
+.gc-nl-t{font-size:var(--fs-md);color:var(--ink);margin-bottom:var(--s2)}
+.gc-nl-foot .gc-nl-t{font-size:var(--fs-sm);font-weight:400;color:var(--ink-2)}
+.gc-nl-p{font-size:var(--fs-sm);color:var(--muted);margin:calc(-1 * var(--s1)) 0 var(--s2)}
+.gc-nl-row{display:flex;gap:var(--s2)}
+.gc-nl-row .gc-input{flex:1;min-width:0}
+.gc-nl-row .gc-btn{flex:none;padding:0 var(--s4)}
+.gc-nl-consent{position:relative;display:flex;align-items:center;min-height:44px;margin-top:var(--s1);font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
+.gc-nl-consent input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gc-nl-consent span{display:flex;align-items:center;gap:var(--s2)}
+.gc-nl-consent span::before{content:"";flex:none;width:24px;height:24px;border:2px solid #64748b;border-radius:6px;background:var(--card) center/16px 16px no-repeat}
+.gc-nl-consent input:checked+span::before{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
+.gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
+.gc-nl-err:empty{display:none}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok:focus{outline:none}
+.gc-input[aria-invalid="true"]{border-color:var(--danger)}
+.gc-nl-card{position:relative;margin-top:var(--s3)}
+.gc-nl-card .gc-nl-t{padding-right:44px}
+.gc-nl-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;font-size:var(--fs-lg);line-height:1;color:var(--muted);cursor:pointer;border-radius:var(--r-sm)}
+.gc-nl-card[hidden],.gc-gear[hidden],.gc-nl-form[hidden]{display:none}
+.gc-footer-links{margin:0}
+.gc-footer-aff{font-size:12px;margin-top:var(--s1)}
+/* v11 Gear for this game (affiliates.json): plain text cards, no prices */
+.gc-gear{margin-top:var(--s4)}
+.gc-gear h2{margin-bottom:var(--s2)}
+.gc-gear-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.gc-gear-list a{display:block;min-height:var(--tap);padding:var(--s3) var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.gc-gear-list strong{display:block;color:var(--accent)}
+.gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
+.gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
+</style>
+<style>
+  .mp-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+  .mp-lede{color:var(--ink-2);margin:0 0 var(--s3)}
+  .mp-has-state #btn-example{display:none}
+  .mp-row+.mp-row{margin-top:var(--s4)}
+  .mp-row>.gc-label{display:block;margin-bottom:var(--s2)}
+  .mp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s3)}
+  .mp-two .gc-label{margin-bottom:var(--s2)}
+  .mp-fmt{flex-wrap:wrap}
+  .mp-fmt label{flex:1 1 50%}
+  .mp-fmt label:nth-child(3) span{border-left:0}
+  .mp-fmt label:nth-child(n+3) span{border-top:1px solid #cbd5e1}
+  .mp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+  .mp-grid .gc-input{padding:0 var(--s2)}
+  .mp-team{margin:var(--s2) 0 var(--s1);font-size:var(--fs-sm);font-weight:700;color:var(--accent)}
+  .mp-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+  .mp-players+.mp-team{margin-top:var(--s3)}
+  .mp-players+.mp-players{margin-top:var(--s2)}
+  .mp-player{display:flex;gap:var(--s2);align-items:center}
+  .mp-player .gc-input{flex:1;min-width:0}
+  .mp-player .gc-stepper input{width:64px}
+  .mp-help{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--muted)}
+  .mp-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
+  .mp-err:empty{display:none}
+  details.mp-more{margin-top:var(--s4)}
+  details.mp-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent);cursor:pointer}
+  .mp-pctrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+  .mp-si{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
+  .mp-si label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted);min-width:0}
+  .mp-si input{width:100%;min-height:44px;text-align:center;font:inherit;font-size:var(--fs-md);font-weight:700;border:1px solid #94a3b8;border-radius:var(--r-sm);padding:0}
+  .mp-break{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.3)}
+  .mp-break li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s2);align-items:baseline;padding:var(--s2) 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:var(--fs-sm)}
+  .mp-break .mp-n{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:var(--fs-md)}
+  .mp-break .mp-x{opacity:.95;white-space:nowrap}
+  .mp-break b{font-size:var(--fs-md);font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+  .mp-method{margin-top:var(--s3)}
+  .mp-method p+p{margin-top:var(--s2)}
+  .mp-playcta{margin-top:var(--s3)}
+  .mp-sub{margin-top:var(--s2);font-size:var(--fs-sm);opacity:.95;overflow-wrap:anywhere}
+  main [hidden]{display:none!important}
+  .mp-tablecard{margin-top:var(--s3);padding:var(--s3)}
+  .mp-h2{font-size:var(--fs-md);margin:0 0 var(--s2)}
+  .mp-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+  .mp-tbl th,.mp-tbl td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mp-tbl thead th{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;vertical-align:bottom;line-height:1.2}
+  .mp-tbl thead th{font-weight:700;color:var(--ink-2)}
+  .mp-tbl th[scope=row]{font-weight:700}
+  .mp-tbl .z{color:var(--muted)}
+  .mp-tbl .s2{font-weight:700;color:var(--accent)}
+  .mp-tbl .neg{color:var(--danger);font-weight:700}
+  .mp-tbl tfoot td,.mp-tbl tfoot th{font-weight:700;border-bottom:0}
+  .mp-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
+  .mp-wide{grid-column:1/-1}
+  .gc-next[hidden]{display:none}
+  .mp-play{padding:var(--s3)}
+  .mp-strip{position:sticky;top:49px;z-index:4;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:var(--s3) var(--s4);overflow-wrap:anywhere}
+  .mp-strip strong{display:block;font-size:var(--fs-lg);line-height:1.25}
+  .mp-strip span{display:block;font-size:var(--fs-sm);color:var(--ink-2);margin-top:var(--s1)}
+  .mp-holehead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+  .mp-holeno{font-size:var(--fs-xl);font-weight:700;line-height:1.1;margin:0}
+  .mp-progress{display:flex;gap:2px;margin-top:var(--s2)}
+  .mp-progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .mp-progress i.done{background:var(--accent-line)}
+  .mp-progress i.cur{background:var(--accent)}
+  .mp-score{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0}
+  .mp-score+.mp-score{border-top:1px solid var(--line)}
+  .mp-who{flex:1;min-width:0}
+  .mp-who b{display:block;overflow-wrap:anywhere;line-height:1.25}
+  .mp-who small{font-size:var(--fs-sm);color:var(--muted)}
+  .mp-score.is-win .mp-who b{color:var(--accent)}
+  .mp-side{margin:var(--s3) 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--accent);overflow-wrap:anywhere}
+  .mp-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
+  .mp-final{margin-top:var(--s3)}
+  .mp-final .gc-hero .gc-big{font-size:var(--fs-xl)}
+  .mp-shared{display:none;border-color:var(--accent-line);background:var(--accent-soft);margin-bottom:var(--s3)}
+  .mp-view .mp-shared{display:block}
+  .mp-view .mp-own{display:none!important}
+  .mp-view:not(.mp-ready) main{visibility:hidden;animation:mp-reveal 0s 3s forwards}
+  @keyframes mp-reveal{to{visibility:visible}}
+  .gc-toast{width:max-content;max-width:calc(100vw - 2 * var(--s4));text-align:center;border-radius:16px}
+  .mp-err-v .mp-shared{display:block;background:var(--warn-soft);border-color:#fcd34d}
+  .mp-err-v #mp-own{display:none}
+  .gc-learn{margin-top:var(--s8);border-top:1px solid var(--line);padding-top:var(--s6);color:var(--ink-2)}
+  .gc-learn h2{font-size:var(--fs-lg);color:var(--ink);margin:var(--s6) 0 var(--s3)}
+  .gc-learn h2:first-child{margin-top:0}
+  .gc-learn h3{font-size:var(--fs-md);color:var(--ink);margin:var(--s5) 0 var(--s2)}
+  .gc-learn p,.gc-learn li{margin:0 0 var(--s3)}
+  .gc-learn-list{padding-left:var(--s5);margin:0 0 var(--s3)}
+  .gc-learn-result{font-weight:700;color:var(--ink)}
+  .gc-learn-src{font-size:var(--fs-sm);color:var(--muted)}
+  .gc-learn p a{padding:12px 0}
+  .gc-faq-item{border-top:1px solid var(--line);padding-top:var(--s3)}
+  @media (max-width:359px){.mp-player .gc-stepper input{width:48px}.mp-player .gc-stepper button{width:44px}.mp-two{grid-template-columns:1fr}.mp-si{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .gc-def{color:var(--muted)}
+  /* v20 4BBB page */
+  .fb-fmt{flex-direction:column}
+  .fb-fmt label+label span{border-left:0;border-top:1px solid #cbd5e1}
+  .fb-players .fb-player{display:grid;gap:var(--s1)}
+  .fb-g{margin-left:0}
+  .fb-g[hidden]{display:none}
+  .fb-h2b{margin-top:var(--s4)}
+  .fb-each th,.fb-each td{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top;padding:6px 2px}
+  .fb-each th[scope=row]{text-align:left;font-weight:400}
+  .fb-each .fb-nm{display:block;font-weight:700}
+  .fb-each small{display:block;color:var(--muted);font-size:var(--fs-sm);line-height:1.3}
+  .fb-each thead th:first-child{text-align:left}
+  .fb-each .fb-w{font-size:var(--fs-sm);overflow-wrap:anywhere}
+  .fb-each .fb-ph{font-size:var(--fs-md);font-weight:700}
+  #tees-box .mp-grid{align-items:end}
+  .fb-each .c-p{width:37%}
+  .fb-each .c-d{width:15%}
+  .fb-each .c-w{width:28%}
+  .fb-each .c-r{width:20%}
+  .fb-each .fb-nm{overflow-wrap:break-word;word-break:normal}
+  .fb-each thead th{overflow-wrap:normal}
+</style>
+<!-- seo:jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://golfcalculators.com/4bbb-handicap-calculator#app",
+   "name": "4BBB Handicap Calculator",
+   "url": "https://golfcalculators.com/4bbb-handicap-calculator",
+   "description": "4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "AUD"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://golfcalculators.com/4bbb-handicap-calculator#faq",
+   "url": "https://golfcalculators.com/4bbb-handicap-calculator",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is 4BBB in golf?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "4BBB is four-ball better-ball. Two partners each play their own ball and the pair counts the better score on each hole. It can be Stableford, stroke play, par or match play, and the handicap allowance depends on which."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What handicap allowance is used for 4BBB Stableford?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The R&A and USGA recommend 85% of each player's handicap for four-ball Stableford and stroke play, and 90% for par or bogey (Appendix C, checked 7 Dec 2026). Golf Australia's January 2026 guide lists no four-ball stroke figure, so your committee sets it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many strokes do you get in 4BBB match play?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The lowest handicap plays off 0. Everyone else receives 90% of the difference from the lowest, rounded once. Daily Handicaps of 10, 14, 19 and 27 give 0, 4, 8 and 15 strokes (Golf Australia guide section 10(B); Appendix C, C/2, checked 7 Dec 2026)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I enter a Daily Handicap or a GA Handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enter each player's Daily Handicap for the tees being played, as Golf Australia's section 10(B) works from it. If you only have a GA Handicap, choose GA Handicap and tees. A Daily Handicap already includes the 0.93 multiplier, so the allowance comes on top of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to a plus handicap in 4BBB?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In match play the lowest player, plus or not, plays off 0 and the others receive the extra strokes. In Stableford or stroke play a plus player gives strokes back from stroke index 18, and the allowance moves a plus handicap toward zero: +4 at 85% is +3 (Appendix C, C/3)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why did four-ball match play strokes change in 2024?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Before 2024 the 90% was applied to each handicap first. Now it is applied to the difference from the lowest. With 11 and 16 the difference is 5, 90% is 4.5, so 5 strokes; the old order gave 4. If your conditions name the older order, follow them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a 4BBB round count toward my handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sometimes. Under Golf Australia's section 5(E), a four-ball score can be used only if the pair is at least 6 better than par net (42 Stableford points), the player's own score is on the card at least 9 times, and the adjusted score is 36 points or better."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://golfcalculators.com/4bbb-handicap-calculator#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://golfcalculators.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "4BBB Handicap Calculator",
+     "item": "https://golfcalculators.com/4bbb-handicap-calculator"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:jsonld:end -->
+<!-- Analytics (v9 P6): verbatim copy of /gc-ga.js. Production hostnames only; see /privacy. tests/run fails if it drifts. -->
+<script data-src="/gc-ga.js">/* gc-ga.js: golfcalculators.com Google Analytics 4 (G-DH32H3GWKE), v9 P6, Nov 2026. Inlined verbatim into every page
+   as <script data-src="/gc-ga.js">; tests/run fails if a copy drifts from this file.
+   - Loads only on the production hostnames (golfcalculators.com, www.): previews, drafts and localhost send nothing.
+   - page_location is always origin + path + the utm_* parameters only: never the #fragment (shared result links
+     carry names and scores in #r=) and never other query values (such as a handicap passed back with ?dh=).
+   - Anonymous events, each with one parameter, the tool ("skins", "stableford", "handicap", "daily-handicap", or "site"
+     for a page that is not a calculator): round_settled, result_shared, shared_link_opened, start_own_from_viewer,
+     hi_calculate (v10: a Handicap Index was worked out; never the scores, differentials or the index itself),
+     dh_calculate (v11: a Daily Handicap was worked out; never the handicap, ratings or result), email_signup and
+     email_dismiss (v11: never the email address). affiliate_click (v11) adds one more parameter, item: the gear id
+     from affiliates.json (lowercase letters, digits and hyphens only), and (v12) store: "au" or "us", the Amazon store
+     the link went to. The tool may also be "scramble" (v12).
+     scramble_calculate (v12: a scramble or Ambrose team handicap was worked out) carries one parameter only, mode:
+     "usga", "ambrose" or "custom"; never the tool, names, handicaps or the team handicap.
+     v13: the tool may also be "matchplay" or "nassau". matchplay_calculate (match play strokes were worked out) carries
+     one parameter only, format: "singles", "fourball-match", "foursomes" or "fourball-stroke"; nassau_settle (a Nassau
+     was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
+     v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
+     parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
+     v19: the tool may also be "vegas" or "nines". vegas_settle (a Las Vegas round was settled; never the Load example)
+     carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
+     example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
+     Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
+     Anything else is dropped. */
+(function () {
+  var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  function pageLocation() {
+    var keep = (location.search || '').replace(/^\?/, '').split('&').filter(function (kv) { return /^utm_(source|medium|campaign|term|content)=[A-Za-z0-9_.-]*$/.test(kv); });
+    return location.origin + location.pathname + (keep.length ? '?' + keep.join('&') : '');
+  }
+  if (ON) {
+    window.gtag = gtag;
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(tag);
+    gtag('js', new Date());
+    gtag('config', ID, { page_location: pageLocation() });
+    var reset = function () { gtag('set', { page_location: pageLocation() }); };
+    addEventListener('popstate', reset);
+    addEventListener('hashchange', reset);
+  }
+  window.gcTrack = function (name, tool, item, store) {
+    if (name === 'scramble_calculate') { // v12: {mode} only
+      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
+      var F = FORMATS[name];
+      if (!ON || tool !== F[0] || typeof item !== 'string' || F[1].indexOf(item) < 0) return false;
+      gtag('event', name, { format: item });
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(PLAYERS, name)) { // v16: {players} only
+      var P = PLAYERS[name];
+      if (!ON || tool !== P[0] || typeof item !== 'string' || P[1].indexOf(item) < 0) return false;
+      gtag('event', name, { players: item });
+      return true;
+    }
+    if (name === 'nines_settle') { // v19: {mode, players} only; Nines is 3 players, Split Sixes 3 or 4
+      if (!ON || tool !== 'nines' || !((item === 'nines' && store === '3') || (item === 'split6' && (store === '3' || store === '4')))) return false;
+      gtag('event', name, { mode: item, players: store });
+      return true;
+    }
+    if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
+    var p = { tool: tool };
+    if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
+    gtag('event', name, p);
+    return true;
+  };
+})();
+</script>
+<script>(function(){ // hide Load example before first paint when a result is already in storage, so the title does not collapse and shift .mp-lede
+  if(/^#r=/.test(location.hash)){document.documentElement.classList.add('mp-view');return;}
+  try{var o=JSON.parse(localStorage.getItem('gc_4bbb_v1')||'null'),p=o&&o.p;if(!Array.isArray(p))return;
+    for(var i=0;i<p.length;i++){var e=p[i];if(Array.isArray(e)&&((typeof e[0]==='string'&&e[0])||e[1]!=null)){document.documentElement.classList.add('mp-has-state');return;}}
+  }catch(e){}})();</script>
+</head>
+<body data-gc="fourbbb-v1">
+<header class="gc-header"><div class="gc-header-in">
+  <a class="gc-brand" href="/" aria-label="Golf Calculators home"><img src="/favicon.svg" alt="" width="28" height="28"><span class="gc-word">Golf <span>Calculators</span></span></a>
+  <nav class="gc-nav" aria-label="Calculators">
+    <a href="/skins">Skins</a>
+    <a href="/stableford">Stableford</a>
+    <a href="/daily-handicap">Daily Hcp</a>
+    <a href="/scramble-handicap-calculator">Scramble</a>
+  </nav>
+</div></header>
+<main class="gc-main gc-wide">
+<div class="gc-card mp-shared" id="mp-shared" role="status"><h2 id="mp-shared-t" style="margin:0">Shared 4BBB handicaps</h2><p class="gc-muted" id="mp-shared-p" style="margin-top:var(--s1)">Read-only, as entered by the sender.</p>
+  <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="mp-own" style="margin-top:var(--s3)">Work out your own</button></div>
+<div class="mp-title"><h1 id="mp-h">4BBB handicap calculator</h1><button type="button" class="gc-btn gc-btn-ghost mp-own" id="btn-example">Load example</button></div>
+<p class="mp-lede mp-own mp-setup">The handicap each player plays off in a four-ball better-ball: Stableford or stroke play at 85%, par or bogey at 90%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.</p>
+
+<section class="gc-card mp-own mp-setup" id="entry" aria-labelledby="entry-h">
+  <h2 id="entry-h" class="sr-only">Your four-ball</h2>
+  <div class="mp-row"><span class="gc-label" id="fm-l">Format</span>
+    <div class="gc-seg fb-fmt" role="radiogroup" aria-labelledby="fm-l">
+      <label><input type="radio" name="fm" value="stroke" checked><span>Stableford or stroke play, 85%</span></label>
+      <label><input type="radio" name="fm" value="par"><span>Par or bogey, 90%</span></label>
+      <label><input type="radio" name="fm" value="match"><span>Match play, 90% off the lowest</span></label>
+    </div></div>
+  <div class="mp-row"><span class="gc-label" id="src-l">Handicaps from</span>
+    <div class="gc-seg" role="radiogroup" aria-labelledby="src-l">
+      <label><input type="radio" name="src" value="dh" checked><span>Daily Handicap</span></label>
+      <label><input type="radio" name="src" value="ga"><span>GA Handicap and tees</span></label>
+    </div></div>
+  <div class="mp-row" id="tees-box" hidden>
+    <div class="mp-grid">
+      <div><label class="gc-label" for="sl">Slope</label><input class="gc-input" id="sl" type="text" inputmode="numeric" autocomplete="off" placeholder="113" aria-describedby="tees-help"></div>
+      <div><label class="gc-label" for="cr">Scratch Rating</label><input class="gc-input" id="cr" type="text" inputmode="decimal" autocomplete="off" placeholder="72.0" aria-describedby="tees-help"></div>
+      <div><label class="gc-label" for="par">Par</label><input class="gc-input" id="par" type="text" inputmode="numeric" autocomplete="off" placeholder="72" aria-describedby="tees-help"></div>
+    </div>
+    <p class="mp-err" id="tees-err" role="alert"></p>
+    <p class="mp-help" id="tees-help">18-hole ratings for the tees all four play, from the scorecard. 9 holes? Use our <a href="/daily-handicap">Daily Handicap calculator</a>.</p></div>
+  <div class="mp-row"><span class="gc-label" id="players-l">Players</span>
+    <ol class="mp-players fb-players" aria-labelledby="players-l">
+    <li class="fb-player" id="row0"><div class="mp-player"><label class="sr-only" for="pn0">Player 1 name</label><input class="gc-input mp-name" id="pn0" type="text" autocomplete="off" maxlength="24" placeholder="Player 1"><div class="gc-stepper"><button type="button" data-step="-1" data-i="0" aria-label="Player 1: lower handicap">−</button><label class="sr-only" for="ph0" id="phl0">Player 1 Daily Handicap</label><input id="ph0" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="players-help"><button type="button" data-step="1" data-i="0" aria-label="Player 1: raise handicap">+</button></div></div>
+      <div class="gc-seg fb-g" id="gw0" role="radiogroup" aria-label="Player 1: men or women (Consistency Factor)" hidden><label><input type="radio" name="g0" value="men" checked><span>Men</span></label><label><input type="radio" name="g0" value="women"><span>Women</span></label></div></li>
+    <li class="fb-player" id="row1"><div class="mp-player"><label class="sr-only" for="pn1">Player 2 name</label><input class="gc-input mp-name" id="pn1" type="text" autocomplete="off" maxlength="24" placeholder="Player 2"><div class="gc-stepper"><button type="button" data-step="-1" data-i="1" aria-label="Player 2: lower handicap">−</button><label class="sr-only" for="ph1" id="phl1">Player 2 Daily Handicap</label><input id="ph1" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="players-help"><button type="button" data-step="1" data-i="1" aria-label="Player 2: raise handicap">+</button></div></div>
+      <div class="gc-seg fb-g" id="gw1" role="radiogroup" aria-label="Player 2: men or women (Consistency Factor)" hidden><label><input type="radio" name="g1" value="men" checked><span>Men</span></label><label><input type="radio" name="g1" value="women"><span>Women</span></label></div></li>
+    <li class="fb-player" id="row2"><div class="mp-player"><label class="sr-only" for="pn2">Player 3 name</label><input class="gc-input mp-name" id="pn2" type="text" autocomplete="off" maxlength="24" placeholder="Player 3"><div class="gc-stepper"><button type="button" data-step="-1" data-i="2" aria-label="Player 3: lower handicap">−</button><label class="sr-only" for="ph2" id="phl2">Player 3 Daily Handicap</label><input id="ph2" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="players-help"><button type="button" data-step="1" data-i="2" aria-label="Player 3: raise handicap">+</button></div></div>
+      <div class="gc-seg fb-g" id="gw2" role="radiogroup" aria-label="Player 3: men or women (Consistency Factor)" hidden><label><input type="radio" name="g2" value="men" checked><span>Men</span></label><label><input type="radio" name="g2" value="women"><span>Women</span></label></div></li>
+    <li class="fb-player" id="row3"><div class="mp-player"><label class="sr-only" for="pn3">Player 4 name</label><input class="gc-input mp-name" id="pn3" type="text" autocomplete="off" maxlength="24" placeholder="Player 4"><div class="gc-stepper"><button type="button" data-step="-1" data-i="3" aria-label="Player 4: lower handicap">−</button><label class="sr-only" for="ph3" id="phl3">Player 4 Daily Handicap</label><input id="ph3" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="players-help"><button type="button" data-step="1" data-i="3" aria-label="Player 4: raise handicap">+</button></div></div>
+      <div class="gc-seg fb-g" id="gw3" role="radiogroup" aria-label="Player 4: men or women (Consistency Factor)" hidden><label><input type="radio" name="g3" value="men" checked><span>Men</span></label><label><input type="radio" name="g3" value="women"><span>Women</span></label></div></li>
+    </ol>
+    <p class="mp-help" id="players-help">Each player’s Daily Handicap for the tees you play (club chart or our Daily Handicap calculator). Plus handicap: +2.</p></div>
+  <div class="mp-row"><div class="mp-pctrow"><span class="gc-label" id="pct-l" style="margin:0">Allowance</span>
+      <div class="gc-stepper"><button type="button" data-pct="-5" aria-label="Lower the allowance">−</button><label class="sr-only" for="pct">Handicap allowance, %</label><input id="pct" type="text" inputmode="numeric" autocomplete="off" value="85%" aria-describedby="pct-help"><button type="button" data-pct="5" aria-label="Raise the allowance">+</button></div></div>
+    <p class="mp-help" id="pct-help">Recommended: 85% Stableford or stroke play, 90% par or bogey, 90% match play. Your Terms of the Competition decide.</p></div>
+  <details class="mp-more" id="more"><summary>Stroke index</summary>
+    <div class="mp-row"><span class="gc-label" id="si-l">Stroke index by hole</span>
+      <div class="mp-si" id="si-grid" role="group" aria-labelledby="si-l"></div>
+      <p class="mp-help" id="si-help">From the scorecard. Default: stroke index = hole number.</p>
+      <button type="button" class="gc-btn gc-btn-ghost" id="btn-si-reset">Reset stroke index</button></div>
+  </details>
+  <p class="mp-err" id="err" role="alert"></p>
+</section>
+
+<section id="result" class="mp-setup gc-r-grid" aria-labelledby="result-h" style="margin-top:var(--s3)">
+  <h2 id="result-h" class="sr-only">Playing handicaps</h2>
+  <div class="gc-hero mp-hero" id="hero"><p class="gc-kicker">4BBB Stableford or stroke play · 85%</p><p class="gc-big">Enter 4 handicaps</p><p class="mp-sub">Each player’s Daily Handicap for the tees you play.</p></div>
+  <div class="mp-actions gc-share-row" id="actions" hidden>
+    <button type="button" class="gc-btn gc-btn-primary" id="btn-share">Share result</button>
+    <button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button>
+  </div>
+  <div class="gc-muted mp-method" id="mp-method" hidden></div>
+  <div class="gc-card mp-tablecard gc-r-side" id="table-card" hidden><h2 class="mp-h2" id="each-h">Each player</h2><div id="fb-each"></div><h2 class="mp-h2 fb-h2b" id="table-h">Strokes by hole</h2><div id="mp-table"></div></div>
+  <p class="gc-muted mp-own" id="dh-link" style="margin-top:var(--s3)">Need a Daily Handicap first? <a href="/daily-handicap">Work out a Daily Handicap</a></p>
+  <div class="gc-card gc-nl-card mp-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="fourbbb"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
+  <p class="gc-muted" style="margin-top:var(--s3)">Allowances are recommendations: the terms of your competition decide. <a href="#how-h">How it's calculated</a></p>
+  <div class="gc-gear mp-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
+  <p class="gc-muted gc-fb mp-own" id="fb-after">How did the calculator go? <a href="/feedback?from=4bbb-handicap-calculator">Send feedback</a></p>
+</section>
+
+<h2 style="margin:var(--s6) 0 var(--s3)">Related calculators</h2>
+<div class="gc-next">
+  <a href="/daily-handicap"><strong>Daily Handicap →</strong><span>Each player's Daily Handicap for today's tees, Golf Australia formula.</span></a>
+  <a href="/stableford"><strong>Stableford →</strong><span>Points by handicap, a live leaderboard and the countback.</span></a>
+  <a href="/match-play-handicap-calculator"><strong>Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes.</span></a>
+  <a href="/handicap-calculator"><strong>Handicap Index →</strong><span>Estimate a GA Handicap from the last 20 rounds.</span></a>
+</div>
+
+<section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
+  <h2 id="how-h">How it's calculated</h2>
+  <p>4BBB (four-ball better-ball) is played in pairs, but every player plays their own ball off their own handicap. This calculator turns each player's Daily Handicap into the handicap they play off, using the allowance for the format. The result is rounded once, to the nearest whole number: .5 rounds up, and a plus handicap moves toward zero.</p>
+  <ul class="gc-learn-list">
+    <li>Stableford or stroke play, 85%: each player gets 85% of their own Daily Handicap. Nobody plays off the lowest, because the pair is scored against par or the field, not against the other pair.</li>
+    <li>Par or bogey, 90%: the same, at 90%.</li>
+    <li>Match play, 90% off the lowest: the lowest Daily Handicap plays off 0. Everyone else receives 90% of the difference between their Daily Handicap and the lowest, rounded once. Since 2024 the 90% is applied to the difference, not to each handicap first.</li>
+  </ul>
+  <p>Strokes fall on the lowest stroke indexes: a player receiving 8 gets a stroke on stroke index 1 to 8, and a player receiving 19 gets a stroke on every hole plus a second on stroke index 1. A plus player gives strokes back, starting at stroke index 18.</p>
+  <p>No Daily Handicap to hand? Choose GA Handicap and tees. Each Daily Handicap is then worked out as on our Daily Handicap calculator: ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, with 0.9986 for men and 1.0483 for women, rounded to a whole number. The allowance is applied to that Daily Handicap.</p>
+  <p>These are recommended allowances, not a rule. Golf Australia's January 2026 guide sets 90% for four-ball match play but lists no four-ball stroke or Stableford figure; 85% is the R&amp;A and USGA recommendation. The committee sets the allowance in the Terms of the Competition, so if your event says otherwise, change the allowance box.</p>
+  <h3>Worked example</h3>
+  <p>Daily Handicaps are Alex 10, Blake 14, Casey 19 and Drew 27. In 4BBB Stableford at 85% they become 8.5, 11.9, 16.15 and 22.95, so <span data-ex="sb-0">9</span>, <span data-ex="sb-1">12</span>, <span data-ex="sb-2">16</span> and <span data-ex="sb-3">23</span> (8.5 rounds up). In four-ball match play Alex plays off 0 and the others receive 90% of the difference: Blake 90% × 4 = 3.6, so <span data-ex="mt-1">4</span>; Casey 90% × 9 = 8.1, so <span data-ex="mt-2">8</span>; Drew 90% × 17 = 15.3, so <span data-ex="mt-3">15</span>. As a check on the tees mode, a GA Handicap of 14.2 on Slope 128, Scratch Rating 71 and Par 72 is a Daily Handicap of <span data-ex="ga-m">14</span> for a man and <span data-ex="ga-w">15</span> for a woman.</p>
+  <p class="gc-learn-src" id="rules-source">Rules sources, checked 7 Dec 2026: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A) to (C); R&amp;A and USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024).</p>
+
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="gc-faq-item"><h3>What is 4BBB in golf?</h3><p>4BBB is four-ball better-ball. Two partners each play their own ball and the pair counts the better score on each hole. It can be Stableford, stroke play, par or match play, and the handicap allowance depends on which.</p></div>
+  <div class="gc-faq-item"><h3>What handicap allowance is used for 4BBB Stableford?</h3><p>The R&amp;A and USGA recommend 85% of each player's handicap for four-ball Stableford and stroke play, and 90% for par or bogey (Appendix C, checked 7 Dec 2026). Golf Australia's January 2026 guide lists no four-ball stroke figure, so your committee sets it.</p></div>
+  <div class="gc-faq-item"><h3>How many strokes do you get in 4BBB match play?</h3><p>The lowest handicap plays off 0. Everyone else receives 90% of the difference from the lowest, rounded once. Daily Handicaps of 10, 14, 19 and 27 give 0, 4, 8 and 15 strokes (Golf Australia guide section 10(B); Appendix C, C/2, checked 7 Dec 2026).</p></div>
+  <div class="gc-faq-item"><h3>Do I enter a Daily Handicap or a GA Handicap?</h3><p>Enter each player's Daily Handicap for the tees being played, as Golf Australia's section 10(B) works from it. If you only have a GA Handicap, choose GA Handicap and tees. A Daily Handicap already includes the 0.93 multiplier, so the allowance comes on top of it.</p></div>
+  <div class="gc-faq-item"><h3>What happens to a plus handicap in 4BBB?</h3><p>In match play the lowest player, plus or not, plays off 0 and the others receive the extra strokes. In Stableford or stroke play a plus player gives strokes back from stroke index 18, and the allowance moves a plus handicap toward zero: +4 at 85% is +3 (Appendix C, C/3).</p></div>
+  <div class="gc-faq-item"><h3>Why did four-ball match play strokes change in 2024?</h3><p>Before 2024 the 90% was applied to each handicap first. Now it is applied to the difference from the lowest. With 11 and 16 the difference is 5, 90% is 4.5, so 5 strokes; the old order gave 4. If your conditions name the older order, follow them.</p></div>
+  <div class="gc-faq-item"><h3>Does a 4BBB round count toward my handicap?</h3><p>Sometimes. Under Golf Australia's section 5(E), a four-ball score can be used only if the pair is at least 6 better than par net (42 Stableford points), the player's own score is on the card at least 9 times, and the adjusted score is 36 points or better.</p></div>
+<!-- seo:content:end --></section>
+</main>
+<div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="gc-footer">
+<div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="fourbbb"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links"><a href="/feedback?from=4bbb-handicap-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
+<p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
+<p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
+</footer>
+<script data-src="/gc-share.js">/* gc-share.js: golfcalculators.com shared result links (v1, Nov 2026). Inlined verbatim into each calculator
+   page as <script data-src="/gc-share.js"> (like gc.css); tests/run fails if a copy drifts from this file.
+   A result link is https://golfcalculators.com/<tool>#r=<tag>.<payload>. The data sits in the #fragment, which
+   browsers never send to the server, so names and scores never reach Netlify, a CDN, a Referer or a preview
+   crawler. Tags: "1z." = v1, deflate-raw then base64url; "1." = v1, plain base64url (no CompressionStream).
+   Everything decoded is treated as hostile: size caps, strict base64url, fatal UTF-8, JSON.parse only; each
+   page then rebuilds its state field by field from a whitelist (never Object.assign). */
+(function () {
+  var MAX = 4096, CAP = 16384;
+  function err(code) { var e = new Error(code); e.code = code; return e; }
+  function b64u(bytes) {
+    var s = '', i;
+    for (i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, Array.prototype.slice.call(bytes, i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64u(str) {
+    if (!/^[A-Za-z0-9_-]+$/.test(str) || str.length % 4 === 1) return null;
+    var b = str.replace(/-/g, '+').replace(/_/g, '/'), s, u, i;
+    while (b.length % 4) b += '=';
+    try { s = atob(b); } catch (e) { return null; }
+    u = new Uint8Array(s.length);
+    for (i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  function pump(bytes, stream, cap) { // write all bytes through a (De)CompressionStream; stop past cap bytes out
+    var w = stream.writable.getWriter(), r = stream.readable.getReader(), parts = [], n = 0;
+    w.write(bytes).catch(function () {}); w.close().catch(function () {});
+    return new Promise(function (res, rej) {
+      (function next() {
+        r.read().then(function (x) {
+          if (x.done) { var out = new Uint8Array(n), o = 0; parts.forEach(function (p) { out.set(p, o); o += p.length; }); return res(out); }
+          n += x.value.length;
+          if (n > cap) { r.cancel().catch(function () {}); return rej(err('bad')); }
+          parts.push(x.value); next();
+        }, function () { rej(err('bad')); });
+      })();
+    });
+  }
+  function canZip() { return typeof CompressionStream === 'function'; }
+  function encode(obj, plain) { // -> Promise of "1z.<payload>" (or "1.<payload>")
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (!plain && canZip()) return pump(bytes, new CompressionStream('deflate-raw'), Infinity).then(function (z) { return '1z.' + b64u(z); });
+    return Promise.resolve('1.' + b64u(bytes));
+  }
+  function decode(raw) { // -> Promise of the parsed JSON object; rejects with code 'bad' or 'browser'
+    return new Promise(function (res, rej) {
+      if (typeof raw !== 'string' || raw.length > MAX) return rej(err('bad'));
+      var m = /^(1z?)\.([A-Za-z0-9_-]+)$/.exec(raw);
+      if (!m) return rej(err('bad'));
+      var bytes = unb64u(m[2]);
+      if (!bytes) return rej(err('bad'));
+      var zipped = m[1] === '1z';
+      if (zipped && typeof DecompressionStream !== 'function') return rej(err('browser'));
+      if (!zipped && bytes.length > CAP) return rej(err('bad'));
+      (zipped ? pump(bytes, new DecompressionStream('deflate-raw'), CAP) : Promise.resolve(bytes)).then(function (b) {
+        var o;
+        try { o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b)); } catch (e) { return rej(err('bad')); }
+        if (!o || typeof o !== 'object' || Array.isArray(o)) return rej(err('bad'));
+        res(o);
+      }, rej);
+    });
+  }
+  function fromHash(hash) { var m = /^#r=([^&#]*)$/.exec(hash || ''); return m ? m[1] : null; } // r= is the only key
+  function get(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; } // own keys only
+  function cleanText(s, max) { // NFC, no C0/C1 or bidi controls, trimmed, at most max code points
+    if (typeof s !== 'string') return '';
+    if (s.normalize) s = s.normalize('NFC');
+    s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+    return Array.from(s).slice(0, max).join('').trim();
+  }
+  function gsm(text) { // share text in plain ASCII where we wrote it, so SMS stays GSM-7 (PO, 12 Nov)
+    return String(text).replace(/\s*\u00B7\s*/g, ' - ').replace(/[\u2013\u2014\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
+      .replace(/\u2192/g, '->').replace(/\u2026/g, '...').replace(/\u00D7/g, 'x').replace(/\u00A0/g, ' ');
+  }
+  var TEXT = { title: 'Shared result', line: 'Read-only, as entered by the scorer.',
+    bad: ['This result link can\u2019t be opened', 'It is incomplete or from a newer version of the calculator.'],
+    browser: ['This link needs a newer browser', 'Update your browser to see this result, or start your own round.'] };
+  function banner(mode) { // mode: 'ok' | 'bad' | 'browser'; the banner is pre-rendered in the page (no layout shift)
+    var t = document.getElementById('gc-shared-t'), p = document.getElementById('gc-shared-p'), x = mode === 'ok' ? [TEXT.title, TEXT.line] : TEXT[mode] || TEXT.bad;
+    if (t) t.textContent = x[0];
+    if (p) p.textContent = x[1];
+    // "Start your own round" (primary) sits directly under the result (#hero), so it is on the first screen; on the
+    // error card, directly under the banner. Share result and Copy link are secondary links under it (PO, 12 Nov).
+    var a = document.getElementById('view-actions'), at = document.getElementById(mode === 'ok' ? 'hero' : 'gc-shared');
+    if (a && at && at.nextElementSibling !== a) at.parentNode.insertBefore(a, at.nextSibling);
+    var h = document.documentElement.classList;
+    h.add('gc-view'); h.remove('gc-wait'); h.toggle('gc-view-err', mode !== 'ok');
+  }
+  function leave() { var h = document.documentElement.classList; h.remove('gc-view', 'gc-wait', 'gc-view-err'); }
+  // Start your own round, step 1 of 1 for the URL: drop the #r= fragment BEFORE anything else runs. This is the only
+  // history call in viewer mode (pages never push or replace state while #r= is in the URL), so GA's history
+  // listener never sees a URL holding names (PO, 12 Nov).
+  function clearHash() { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]utm_[a-z]+=[^&]*/g, '').replace(/^&/, '?')); } // v9 P6: the share link's utm_* tags go too
+  window.GCShare = { encode: encode, decode: decode, fromHash: fromHash, get: get, cleanText: cleanText, gsm: gsm, banner: banner, leave: leave, clearHash: clearHash,
+    TEXT: TEXT, MAX: MAX, CAP: CAP, b64u: b64u, unb64u: unb64u };
+})();
+</script>
+<script>
+(function () {
+/* 4BBB (four-ball better-ball) handicap allowances (v20, 7 Dec 2026). An allowance calculator, not a scorer.
+   Sources, checked 7 Dec 2026:
+   [USGA] Rules of Handicapping (USGA/R&A, effective 1 Jan 2024), Appendix C Handicap Allowances:
+          https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm
+          Four-ball stroke play 85% of each player's own handicap; four-ball match play 90% of the difference from the
+          lowest (2024 order: difference first, then the allowance, rounded once). C/2: 10, 18, 27, 39 -> 0/7/15/26.
+          C/3: +4, 16, 7, 26 -> stroke +3/14/6/22; match 0/18/10/27.
+   [GA]   Golf Australia, WHS Official reference guide for Australian administrators, January 2026, s10: allowances apply
+          to the Daily Handicap (GA Handicap x Slope / 113 + (Scratch Rating - Par)) x 0.93 x Consistency Factor.
+          Par and bogey four-ball: 90% (GA competitions advice).
+   Engine: fix ... strokesText copied verbatim from match-play-handicap-calculator.html (v13); dhCalc copied verbatim
+   from daily-handicap.html. Stableford/stroke = allocate('fourball-stroke', dhs, pct); par/bogey = the same at 90%;
+   match = allocate('fourball-match', dhs, pct). */
+var PCT = { singles: 100, 'fourball-match': 90, foursomes: 50, 'fourball-stroke': 85 };
+function fix(x) { return +(+x).toFixed(9); }
+function roundTo(x, dp) { var f = dp ? 10 : 1, v = Math.round(fix(x * f)) / f; return v === 0 ? 0 : v; } // .5 up; a plus (negative) .5 moves toward zero
+function courseHcp(hi, sl, cr, par) { return fix(hi * sl / 113 + (cr - par)); } // unrounded (Rule 6.1, 6.2a/1)
+function nPlayers(f) { return f === 'singles' ? 2 : 4; }
+function allocate(f, chs, pct) { // chs: unrounded Course Handicaps; -> playing strokes per player (or per side for foursomes)
+  var p = pct == null ? PCT[f] : pct;
+  if (f === 'fourball-stroke') { var raw = chs.map(function (c) { return fix(c * p / 100); }); return { f: f, pct: p, raw: raw, ph: raw.map(function (x) { return roundTo(x); }) }; }
+  if (f === 'foursomes') {
+    var t = [fix(chs[0] + chs[1]), fix(chs[2] + chs[3])], low = t[1] < t[0] ? 1 : 0, diff = fix(Math.abs(t[0] - t[1])), r = fix(diff * p / 100), s = roundTo(r);
+    return { f: f, pct: p, teams: t, low: low, diff: diff, raw: r, side: low === 0 ? [0, s] : [s, 0] };
+  }
+  var lo = Math.min.apply(null, chs), li = chs.indexOf(lo), d = chs.map(function (c) { return fix(c - lo); }), rw = d.map(function (x) { return fix(x * p / 100); });
+  return { f: f, pct: p, low: li, lowCh: lo, diff: d, raw: rw, ph: rw.map(function (x) { return roundTo(x); }) };
+}
+function ranks(si) { var ord = si.map(function (v, i) { return i; }).sort(function (a, b) { return si[a] - si[b] || a - b; }), r = []; ord.forEach(function (h, k) { r[h] = k + 1; }); return r; }
+function perHole(n, si) { // strokes on each hole for a playing handicap n over these holes; plus (n < 0) gives back from the highest stroke index
+  var N = si.length, rk = ranks(si), a = Math.abs(n), base = Math.floor(a / N), ex = a % N;
+  return rk.map(function (r) { var v = n >= 0 ? base + (r <= ex ? 1 : 0) : -(base + (r > N - ex ? 1 : 0)); return v === 0 ? 0 : v; });
+}
+function isPerm(si) { var s = si.slice().sort(function (a, b) { return a - b; }); return s.every(function (v, i) { return v === i + 1; }); }
+var WORD = ['', 'one', 'two', 'three', 'four'], NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth'];
+function range(a, b) { return a === b ? String(a) : a + '\u2013' + b; }
+function strokesText(n, si) { // "on stroke index 1-8" / "one on every hole and a second on stroke index 1"
+  var N = si.length, a = Math.abs(n), base = Math.floor(a / N), ex = a % N, perm = isPerm(si);
+  if (n === 0) return 'no strokes';
+  var holes = function (lowFirst, k) { // the k holes with the lowest (or highest) stroke index
+    if (perm) return 'stroke index ' + (lowFirst ? range(1, k) : range(N, N - k + 1));
+    var rk = ranks(si), hs = []; rk.forEach(function (r, h) { if (lowFirst ? r <= k : r > N - k) hs.push(h + 1); });
+    return (hs.length === 1 ? 'hole ' : 'holes ') + hs.join(', ');
+  };
+  if (n < 0) return base ? WORD[base] + ' back on every hole' + (ex ? ' and ' + (base === 1 ? 'a second' : 'a ' + NTH[base + 1]) + ' on ' + holes(false, ex) : '') : 'back on ' + holes(false, ex);
+  if (!base) return 'on ' + holes(true, ex);
+  return WORD[base] + ' on every hole' + (ex ? ' and a ' + NTH[base + 1] + ' on ' + holes(true, ex) : '');
+}
+const CF = { men: 0.9986, women: 1.0483 };
+function dhCalc(ga, slope, scratch, par, gender, is9) {
+  const gaUse = is9 ? ga / 2 : ga;
+  const cf = CF[gender];
+  const raw = ((gaUse * slope / 113) + (scratch - par)) * 0.93 * cf;
+  let daily = Math.round(raw);
+  if (raw > -0.5 && raw < 0) daily = 0;
+  return { gaUse, cf, raw, daily };
+}
+var FMTS = ['stroke', 'par', 'match'];
+var FPCT = { stroke: 85, par: 90, match: 90 };
+var ENG = { stroke: 'fourball-stroke', par: 'fourball-stroke', match: 'fourball-match' };
+var HEAD = { stroke: '4BBB Stableford or stroke play', par: '4BBB par or bogey', match: '4BBB match play' };
+function pctOf(s) { return s.pct == null ? FPCT[s.fmt] : s.pct; }
+function allowance(fmt, dhs, pct) { return allocate(ENG[fmt], dhs, pct == null ? FPCT[fmt] : pct); }
+window.GC4BBB = { FMTS: FMTS, PCT: FPCT, allowance: allowance, allocate: allocate, perHole: perHole, strokesText: strokesText, roundTo: roundTo, dhCalc: dhCalc };
+
+/* ---------- UI ---------- */
+var KEY = 'gc_4bbb_v1', URL = 'https://golfcalculators.com/4bbb-handicap-calculator';
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function cleanName(s) { return window.GCShare ? GCShare.cleanText(s, 24) : Array.from(String(s || '')).slice(0, 24).join(''); }
+var LIM = { dh: [-15, 72], ga: [-10, 54] };
+function okH(v, k) { return typeof v === 'number' && isFinite(v) && v >= LIM[k][0] && v <= LIM[k][1] && (k === 'ga' ? Math.round(v * 10) === fix(v * 10) : v === Math.round(v)); }
+function okTees(c) { return !!c && c.sl === Math.round(c.sl) && c.sl >= 55 && c.sl <= 155 && typeof c.cr === 'number' && c.cr >= 25 && c.cr <= 85 && c.par === Math.round(c.par) && c.par >= 54 && c.par <= 80 && Math.abs(c.cr - c.par) <= 10; }
+function plus(s, x) { return x < 0 ? '+' + s.replace('-', '') : s; }
+function trim(s) { return s.indexOf('.') < 0 ? s : s.replace(/0+$/, '').replace(/\.$/, ''); }
+function fmtNum(x, d) { return plus(trim((+x).toFixed(d)), x); }
+function fmtRaw(x) { var s = (+x).toFixed(2); if (roundTo(+s) !== roundTo(x)) s = (+x).toFixed(3); return plus(trim(s), x); }
+function parseH(t, k) {
+  var m = (k === 'ga' ? /^([+\-\u2212]?)\s*(\d{1,2}(?:[.,]\d)?)$/ : /^([+\-\u2212]?)\s*(\d{1,2})$/).exec(String(t).trim());
+  if (!m) return null; var v = +m[2].replace(',', '.'); if (m[1]) v = -v; v = v === 0 ? 0 : v;
+  return okH(v, k) ? v : null;
+}
+function fmtH(v, k) { if (v == null) return ''; return k === 'ga' ? plus(Math.abs(v).toFixed(1), v) : fmtNum(v, 0); }
+function defSI() { var a = []; for (var i = 1; i <= 18; i++) a.push(i); return a; }
+function blank() { return { fmt: 'stroke', src: 'dh', tees: { sl: null, cr: null, par: null }, players: [0, 1, 2, 3].map(function () { return { n: '', v: null, g: 'men' }; }), si: defSI(), pct: null }; }
+function okSI(si) { if (!Array.isArray(si) || si.length !== 18) return false; var seen = {}; for (var i = 0; i < 18; i++) { var v = si[i]; if (v !== Math.round(v) || v < 1 || v > 18 || seen[v]) return false; seen[v] = 1; } return true; }
+function clean(o) { // whitelist, field by field (storage and #r= links); null if unusable
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+  var g = function (k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; };
+  var s = blank(), f = g('f'), k = g('k'), p = g('p'), c = g('c'), si = g('si'), x = g('x');
+  if (FMTS.indexOf(f) < 0 || ['dh', 'ga'].indexOf(k) < 0 || !Array.isArray(p) || p.length > 4) return null;
+  s.fmt = f; s.src = k;
+  for (var i = 0; i < p.length; i++) { var e = p[i]; if (!Array.isArray(e) || e.length !== 3 || typeof e[0] !== 'string' || ['men', 'women'].indexOf(e[2]) < 0) return null;
+    if (e[1] !== null && !okH(e[1], k)) return null;
+    s.players[i] = { n: cleanName(e[0]), v: e[1] === null ? null : +e[1], g: e[2] }; }
+  if (c !== undefined) { if (!Array.isArray(c) || c.length !== 3) return null;
+    if (c.every(function (v) { return v === null; })) s.tees = { sl: null, cr: null, par: null };
+    else { var cc = { sl: c[0], cr: c[1], par: c[2] }; if (!okTees(cc)) return null; s.tees = cc; } }
+  if (si !== undefined) { if (!Array.isArray(si) || si.length !== 18 || !si.every(function (v) { return typeof v === 'number' && v === Math.round(v) && v >= 1 && v <= 18; })) return null; s.si = si.slice(); }
+  if (x !== undefined && x !== null) { if (typeof x !== 'number' || x !== Math.round(x) || x < 0 || x > 100) return null; s.pct = x; }
+  return s;
+}
+function isDefSI(si) { return si.every(function (v, i) { return v === i + 1; }); }
+function pack(st, all) {
+  var o = { v: 1, f: st.fmt, k: st.src, p: st.players.map(function (p) { return [p.n, p.v, p.g]; }) };
+  if (all || st.src === 'ga') o.c = [st.tees.sl, st.tees.cr, st.tees.par];
+  if (all || !isDefSI(st.si)) o.si = st.si.slice();
+  if (st.pct != null) o.x = st.pct;
+  return o;
+}
+function load() { try { return clean(JSON.parse(localStorage.getItem(KEY) || 'null')) || blank(); } catch (e) { return blank(); } }
+var S = load(), VIEW = null, EXAMPLE_ON = false, SENT = false, EDITED = false, LINK = null, BAD = {};
+function st() { return VIEW || S; }
+function save() { if (VIEW) return; try { localStorage.setItem(KEY, JSON.stringify(pack(S, true))); } catch (e) {} }
+function track(name, item) { if (window.gcTrack) gcTrack(name, 'fourbbb', item); } // fourbbb_calculate: {players: "4"} only
+var EXAMPLE = { fmt: 'stroke', src: 'dh', players: [['Alex', 10], ['Blake', 14], ['Casey', 19], ['Drew', 27]] };
+window.GC4BBB.EXAMPLE = EXAMPLE;
+
+function calc(s) { // -> {need} or {res: {al, dhs, dhRaw, names}}
+  var list = s.players, ga = s.src === 'ga';
+  var missing = list.filter(function (p) { return p.v == null; }).length;
+  if (missing) return { need: missing === 4 ? 'Enter 4 handicaps' : 'Enter ' + missing + ' more handicap' + (missing === 1 ? '' : 's') };
+  if (ga && !okTees(s.tees)) return { need: 'Enter the Slope, Scratch Rating and Par' };
+  if (!okSI(s.si)) return { need: 'Check the stroke index' };
+  var d = list.map(function (p) { return ga ? dhCalc(p.v, s.tees.sl, s.tees.cr, s.tees.par, p.g, false) : null; });
+  var dhs = list.map(function (p, i) { return ga ? (d[i].daily === 0 ? 0 : d[i].daily) : p.v; });
+  var names = list.map(function (p, i) { return p.n || 'Player ' + (i + 1); });
+  return { res: { al: allowance(s.fmt, dhs, s.pct), dhs: dhs, dh: d, names: names } };
+}
+window.GC4BBB.calc = calc;
+function sentence(s, r) {
+  var al = r.al;
+  if (s.fmt !== 'match') return 'Playing handicaps: ' + r.names.map(function (nm, i) { return nm + ' ' + fmtNum(al.ph[i], 0); }).join(', ') + '.';
+  var zero = [], rest = [];
+  al.ph.forEach(function (v, i) { if (v) rest.push(r.names[i] + ' ' + v); else zero.push(r.names[i]); });
+  if (!rest.length) return 'Level: nobody receives a stroke.';
+  return zero.join(' and ') + (zero.length > 1 ? ' play' : ' plays') + ' off 0. Strokes received: ' + rest.join(', ') + '.';
+}
+function headLine(s) { return HEAD[s.fmt] + ' (' + pctOf(s) + '%' + (s.fmt === 'match' ? ' off the lowest' : '') + ')'; }
+function kicker(s) { return HEAD[s.fmt] + ' \u00b7 ' + pctOf(s) + '%' + (s.fmt === 'match' ? ' off the lowest' : ''); }
+function rule(s) {
+  var p = pctOf(s) + '%';
+  if (s.fmt === 'match') return 'Match play: the lowest Daily Handicap plays off 0 and the others receive ' + p + ' of the difference, rounded once (.5 up). This is the 2024 method (90% of the difference, not 90% of each handicap).';
+  return (s.fmt === 'par' ? 'Par or bogey' : 'Stableford or stroke play') + ': each player gets ' + p + ' of their own Daily Handicap, rounded once (.5 up; a plus handicap moves toward zero). Not off the lowest. A plus handicap gives strokes back from the highest stroke index.';
+}
+function working(s, r, i) {
+  var al = r.al, p = al.pct + '%', dh = r.dhs[i];
+  if (s.fmt === 'match') {
+    if (i === al.low) return 'lowest';
+    var lo = al.lowCh, how = dh >= 0 && lo >= 0 ? '(' + dh + ' \u2212 ' + lo + ')' : fmtNum(al.diff[i], 0);
+    return p + ' \u00d7 ' + how + ' = ' + fmtRaw(al.raw[i]) + ' \u2192 ' + fmtNum(al.ph[i], 0);
+  }
+  return p + ' \u00d7 ' + fmtNum(dh, 0) + ' = ' + fmtRaw(al.raw[i]) + ' \u2192 ' + fmtNum(al.ph[i], 0);
+}
+function eachHtml(s, r) {
+  var al = r.al, si = s.si, m = s.fmt === 'match';
+  var head = '<thead><tr><th scope="col" class="c-p">Player</th><th scope="col" class="c-d">Daily Hcp</th><th scope="col" class="c-w">Working</th><th scope="col" class="c-r">' + (m ? 'Strokes' : 'Plays off') + '</th></tr></thead>';
+  var body = r.names.map(function (nm, i) {
+    var n = al.ph[i];
+    return '<tr><th scope="row"><span class="fb-nm">' + esc(nm) + '</span><small>' + strokesText(n, si) + '</small></th><td>' + fmtNum(r.dhs[i], 0) + '</td><td class="fb-w">' + working(s, r, i) + '</td><td class="fb-ph">' + fmtNum(n, 0) + '</td></tr>';
+  }).join('');
+  return '<table class="mp-tbl fb-each" id="fb-tbl"><caption class="sr-only">Each player\u2019s allowance</caption>' + head + '<tbody>' + body + '</tbody></table>';
+}
+function tableHtml(s, r) {
+  var si = s.si, per = r.al.ph.map(function (n) { return perHole(n, si); }), nm = r.names, neg = r.al.ph.some(function (n) { return n < 0; });
+  var cell = function (v) { return v === 0 ? '<td class="z">0</td>' : v < 0 ? '<td class="neg">\u2212' + -v + '</td>' : '<td' + (v > 1 ? ' class="s2"' : '') + '>' + v + '</td>'; };
+  var head = '<thead><tr><th scope="col">Hole</th><th scope="col">SI</th>' + nm.map(function (x) { return '<th scope="col" title="' + esc(x) + '">' + esc(x) + '</th>'; }).join('') + '</tr></thead>';
+  var body = si.map(function (v, h) { return '<tr><th scope="row">' + (h + 1) + '</th><td>' + v + '</td>' + per.map(function (p) { return cell(p[h]); }).join('') + '</tr>'; }).join('');
+  var foot = '<tfoot><tr><th scope="row" colspan="2">Total</th>' + r.al.ph.map(function (n) { return '<td>' + fmtNum(n, 0) + '</td>'; }).join('') + '</tr></tfoot>';
+  return '<table class="mp-tbl" id="mp-tbl"><caption class="sr-only">Strokes on each hole' + (neg ? ' (a minus is a stroke given back)' : '') + '</caption>' + head + '<tbody>' + body + '</tbody>' + foot + '</table>' + (neg ? '<p class="mp-help">A minus is a stroke given back.</p>' : '');
+}
+function teesErr(c) { // the DH page's checks, in its words
+  if (c.sl != null && (c.sl !== Math.round(c.sl) || c.sl < 55 || c.sl > 155)) return 'Slope must be 55\u2013155';
+  if (c.par != null && (c.par < 54 || c.par > 80)) return 'Par must be 54\u201380 for 18 holes';
+  if (c.cr != null && c.par != null && Math.abs(c.cr - c.par) > 10) return 'Looks like 9-hole ratings. Use the 18-hole Slope, Scratch Rating and Par from the scorecard.';
+  return '';
+}
+function render() {
+  var s = st(), ga = s.src === 'ga';
+  if (!VIEW) {
+    [].forEach.call(document.querySelectorAll('input[name=fm]'), function (r) { r.checked = r.value === s.fmt; });
+    [].forEach.call(document.querySelectorAll('input[name=src]'), function (r) { r.checked = r.value === s.src; });
+    if ($('tees-box').hidden === ga) $('tees-box').hidden = !ga;
+    var help = ga ? 'Each player\u2019s GA Handicap (plus: +1.2) and men or women, for the Consistency Factor. We work out the Daily Handicaps.' : 'Each player\u2019s Daily Handicap for the tees you play (club chart or our Daily Handicap calculator). Plus handicap: +2.';
+    if ($('players-help').textContent !== help) $('players-help').textContent = help;
+    for (var i = 0; i < 4; i++) {
+      var lab = 'Player ' + (i + 1) + (ga ? ' GA Handicap' : ' Daily Handicap'); if ($('phl' + i).textContent !== lab) $('phl' + i).textContent = lab;
+      if ($('gw' + i).hidden === ga) $('gw' + i).hidden = !ga;
+      [].forEach.call(document.querySelectorAll('input[name=g' + i + ']'), function (r) { r.checked = r.value === s.players[i].g; });
+      var ph = $('ph' + i), plh = ga ? '0.0' : '0'; if (ph.placeholder !== plh) ph.placeholder = plh;
+      if (document.activeElement !== ph && !BAD['ph' + i]) { var hv = fmtH(s.players[i].v, s.src); if (ph.value !== hv) ph.value = hv; }
+      var pn = $('pn' + i); if (document.activeElement !== pn && pn.value !== s.players[i].n) pn.value = s.players[i].n;
+    }
+    ['sl', 'cr', 'par'].forEach(function (k) { var el = $(k); if (document.activeElement !== el && !BAD[k]) { var tv = s.tees[k] == null ? '' : (k === 'cr' ? s.tees.cr.toFixed(1) : String(s.tees[k])); if (el.value !== tv) el.value = tv; } });
+    var te = ga ? (BAD.sl || BAD.cr || BAD.par || teesErr(s.tees)) : ''; if ($('tees-err').textContent !== te) $('tees-err').textContent = te;
+    var pc = $('pct'), pv = pctOf(s) + '%'; if (document.activeElement !== pc && !BAD.pct && pc.value !== pv) pc.value = pv;
+    siGrid(s);
+    var errs = Object.keys(BAD).filter(function (k) { return BAD[k] && !/^(sl|cr|par)$/.test(k); });
+    var et = errs.length ? BAD[errs[0]] : (!okSI(s.si) ? 'Stroke index: use each number once, 1 to 18.' : '');
+    if ($('err').textContent !== et) $('err').textContent = et;
+  }
+  var c = calc(s), hero = $('hero'), html;
+  if (!VIEW && c.res && Object.keys(BAD).some(function (k) { return BAD[k]; })) c = { need: 'Check the highlighted entry' }; // an invalid box never leaves an old result on screen
+  var r = c.res;
+  if (!r) {
+    html = '<p class="gc-kicker">' + (VIEW ? 'Shared \u00b7 ' : '') + esc(kicker(s)) + '</p><p class="gc-big">' + esc(c.need) + '</p><p class="mp-sub">' + (ga ? 'Each player\u2019s GA Handicap, with the Slope, Scratch Rating and Par of the tees you play.' : 'Each player\u2019s Daily Handicap for the tees you play.') + '</p>';
+    if (hero.innerHTML !== html) hero.innerHTML = html;
+    $('table-card').hidden = true;
+  } else {
+    var conv = ga ? '<p id="fb-conv">Daily Handicaps = ((GA Handicap \u00d7 ' + s.tees.sl + ' \u00f7 113) + (' + s.tees.cr.toFixed(1) + ' \u2212 ' + s.tees.par + ')) \u00d7 0.93 \u00d7 Consistency Factor (men 0.9986, women 1.0483): ' + r.names.map(function (nm, i) { return esc(nm) + ' ' + fmtNum(r.dh[i].raw, 2) + ' \u2192 ' + fmtNum(r.dhs[i], 0); }).join(', ') + '.</p>' : '';
+    html = '<p class="gc-kicker">' + (VIEW ? 'Shared \u00b7 ' : '') + esc(kicker(s)) + '</p><p class="gc-big" id="mp-result">' + esc(sentence(s, r)) + '</p>';
+    if (hero.innerHTML !== html) hero.innerHTML = html;
+    $('mp-method').innerHTML = '<p id="mp-rule">' + rule(s) + '</p>' + conv;
+    $('fb-each').innerHTML = eachHtml(s, r);
+    $('mp-table').innerHTML = tableHtml(s, r); $('table-card').hidden = false;
+    if (!VIEW && EDITED && !EXAMPLE_ON && !SENT) { SENT = true; gcTrackCalc(); }
+    if (!VIEW && window.GCGrow) { if (EXAMPLE_ON) GCGrow.gear('fourbbb'); else GCGrow.result('fourbbb'); }
+  }
+  $('actions').hidden = !r; $('mp-method').hidden = !r;
+  var exH = !!VIEW || S.players.some(function (p) { return p.v != null || p.n; }); if ($('btn-example').hidden !== exH) $('btn-example').hidden = exH;
+  document.documentElement.classList.toggle('mp-has-state', exH && !document.documentElement.classList.contains('mp-view'));
+  LINK = null;
+  if (r && window.GCShare) { var mine = s; GCShare.encode(pack(s, false)).then(function (code) { if (st() === mine) LINK = linkBase() + '?utm_source=share&utm_medium=link&utm_campaign=4bbb#r=' + code; }); }
+  document.documentElement.classList.add('mp-ready');
+}
+function gcTrackCalc() { if (window.gcTrack) gcTrack('fourbbb_calculate', 'fourbbb', '4'); }
+function siGrid(s) {
+  var g = $('si-grid');
+  if (g.childNodes.length !== 18) { var h = ''; for (var i = 0; i < 18; i++) h += '<label for="si' + i + '">Hole ' + (i + 1) + '<input id="si' + i + '" type="text" inputmode="numeric" autocomplete="off" maxlength="2"></label>'; g.innerHTML = h; }
+  for (var j = 0; j < 18; j++) { var el = $('si' + j); if (document.activeElement !== el && !BAD['si' + j] && el.value !== String(s.si[j])) el.value = s.si[j]; }
+}
+function linkBase() { return /^https:\/\/(www\.)?golfcalculators\.com$/.test(location.origin) ? URL : location.origin + location.pathname; }
+function shareText() {
+  var s = st(), c = calc(s); if (!c.res) return '';
+  return GCShare.gsm([headLine(s), sentence(s, c.res), 'Work out yours: ' + (LINK || linkBase())].join('\n'));
+}
+function whenLink() { return LINK ? Promise.resolve(LINK) : GCShare.encode(pack(st(), false)).then(function (code) { return LINK = linkBase() + '?utm_source=share&utm_medium=link&utm_campaign=4bbb#r=' + code; }); }
+function share() {
+  track('result_shared');
+  var go2 = function () { var text = shareText(); if (navigator.share) return navigator.share({ title: '4BBB handicaps', text: text }).catch(function () {}); return copyText(text, 'Copied'); };
+  return LINK ? go2() : whenLink().then(go2);
+}
+function copyText(t, msg) {
+  window._copied = t;
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { toast(msg); }, function () { toast('Copy failed'); });
+  toast(msg); return Promise.resolve();
+}
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+function edited() { EXAMPLE_ON = false; EDITED = true; save(); render(); }
+function readPlayer(i) {
+  var el = $('ph' + i), t = el.value.trim();
+  if (!t) { S.players[i].v = null; BAD['ph' + i] = ''; el.removeAttribute('aria-invalid'); return; }
+  var v = parseH(t, S.src);
+  if (v == null) { BAD['ph' + i] = 'Player ' + (i + 1) + ': enter ' + (S.src === 'ga' ? 'a GA Handicap like 14.2 (plus: +1.2), up to 54.0.' : 'a Daily Handicap like 14 (plus: +2).'); el.setAttribute('aria-invalid', 'true'); S.players[i].v = null; }
+  else { BAD['ph' + i] = ''; el.removeAttribute('aria-invalid'); S.players[i].v = v; }
+}
+function readTees(k) {
+  var el = $(k), t = el.value.trim().replace(',', '.'), v = t === '' ? null : +t;
+  var good = t === '' || (k === 'cr' ? /^\d{2}(\.\d)?$/.test(t) && v >= 25 && v <= 85 : /^\d{2,3}$/.test(t));
+  BAD[k] = good ? '' : { sl: 'Slope must be 55\u2013155', cr: 'Enter Scratch Rating', par: 'Enter Par' }[k];
+  if (good) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
+  S.tees[k] = good ? v : null;
+}
+function readPct() {
+  var el = $('pct'), t = el.value.trim().replace('%', ''), good = /^\d{1,3}$/.test(t) && +t <= 100;
+  BAD.pct = good ? '' : 'The allowance is a whole percentage from 0 to 100.';
+  if (good) { el.removeAttribute('aria-invalid'); S.pct = +t === FPCT[S.fmt] ? null : +t; } else el.setAttribute('aria-invalid', 'true');
+}
+function readSI(j) {
+  var el = $('si' + j), t = el.value.trim(), good = /^\d{1,2}$/.test(t) && +t >= 1 && +t <= 18;
+  BAD['si' + j] = good ? '' : 'Stroke index is a whole number from 1 to 18.';
+  if (good) { el.removeAttribute('aria-invalid'); S.si[j] = +t; } else el.setAttribute('aria-invalid', 'true');
+}
+function loadExample() {
+  var E = EXAMPLE; S = blank(); BAD = {};
+  [0, 1, 2, 3].forEach(function (i) { var el = $('ph' + i); if (el) el.removeAttribute('aria-invalid'); });
+  S.fmt = E.fmt; S.src = E.src; E.players.forEach(function (p, i) { S.players[i] = { n: p[0], v: p[1], g: 'men' }; });
+  EXAMPLE_ON = true; save(); render();
+}
+function leaveView() { VIEW = null; GCShare.clearHash(); document.documentElement.classList.remove('mp-view'); track('start_own_from_viewer'); render(); }
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'btn-share') share();
+  else if (t.id === 'btn-copy') { track('result_shared'); whenLink().then(function (l) { copyText(l, 'Link copied'); }); }
+  else if (t.id === 'btn-example') loadExample();
+  else if (t.id === 'mp-own') leaveView();
+  else if (t.id === 'btn-si-reset') { S.si = defSI(); Object.keys(BAD).forEach(function (k) { if (/^si/.test(k)) { BAD[k] = ''; var el = $(k); if (el) el.removeAttribute('aria-invalid'); } }); edited(); }
+  else if (t.dataset.pct) { var p = Math.max(0, Math.min(100, pctOf(S) + +t.dataset.pct)); S.pct = p === FPCT[S.fmt] ? null : p; BAD.pct = ''; $('pct').removeAttribute('aria-invalid'); edited(); }
+  else if (t.dataset.step) { var j = +t.dataset.i, cv = S.players[j].v == null ? 0 : S.players[j].v, nv = Math.round((cv + +t.dataset.step) * 10) / 10;
+    if (okH(nv, S.src)) { S.players[j].v = nv; BAD['ph' + j] = ''; $('ph' + j).removeAttribute('aria-invalid'); $('ph' + j).value = fmtH(nv, S.src); edited(); } }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target, m;
+  if (el.name === 'fm') { if (S.fmt !== el.value) { S.fmt = el.value; S.pct = null; BAD.pct = ''; $('pct').removeAttribute('aria-invalid'); edited(); } }
+  else if (el.name === 'src') { if (S.src !== el.value) { S.src = el.value; S.players.forEach(function (p) { if (p.v != null && S.src === 'dh') p.v = Math.round(p.v); if (p.v != null && !okH(p.v, S.src)) p.v = null; });
+    [0, 1, 2, 3].forEach(function (i) { BAD['ph' + i] = ''; $('ph' + i).removeAttribute('aria-invalid'); }); edited(); } }
+  else if ((m = /^g(\d)$/.exec(el.name || ''))) { S.players[+m[1]].g = el.value; edited(); }
+});
+document.addEventListener('input', function (e) {
+  var id = e.target.id, m;
+  if ((m = /^ph(\d)$/.exec(id))) { readPlayer(+m[1]); edited(); }
+  else if ((m = /^pn(\d)$/.exec(id))) { S.players[+m[1]].n = cleanName(e.target.value); edited(); }
+  else if ((m = /^si(\d{1,2})$/.exec(id))) { readSI(+m[1]); edited(); }
+  else if (id === 'pct') { readPct(); edited(); }
+  else if (id === 'sl' || id === 'cr' || id === 'par') { readTees(id); edited(); }
+});
+document.addEventListener('focusout', function (e) { if (/^(ph\d|pn\d|sl|cr|par|pct|si\d{1,2})$/.test(e.target.id || '')) setTimeout(render, 0); });
+
+var raw = window.GCShare ? GCShare.fromHash(location.hash) : null;
+if (raw != null) {
+  GCShare.decode(raw).then(function (o) {
+    var s = clean(o); if (!s || !calc(s).res) throw { code: 'bad' };
+    VIEW = s; track('shared_link_opened'); render();
+  }).catch(function (e) {
+    var x = GCShare.TEXT[e && e.code === 'browser' ? 'browser' : 'bad'];
+    $('mp-shared-t').textContent = x[0]; $('mp-shared-p').textContent = x[1];
+    document.documentElement.classList.remove('mp-view'); document.documentElement.classList.add('mp-err-v');
+    render();
+  });
+} else render();
+window.GC4BBBUI = { state: function () { return S; }, view: function () { return VIEW; }, render: render, loadExample: loadExample, share: share, shareText: shareText, link: whenLink, leaveView: leaveView, parseH: parseH, clean: clean, pack: pack };
+})();
+</script>
+<!-- Email signup + gear (v11): verbatim copy of /gc-grow.js. tests/run fails if it drifts. -->
+<script type="application/json" data-src="/affiliates.json">{
+ "note": "v11 Gear for this game. One entry per item: id (lowercase, used as the GA affiliate_click item), label, note, url per store (us: amazon.com, tag golfcalc-20; au: amazon.com.au, tag golfcalc-22). A tool shows its listed items that have a url for the region; with no urls the block renders nothing. Inlined verbatim into the calculator pages (a JSON script tag with data-src /affiliates.json); tests/run fails if a copy drifts. v12: AU visitors (navigator.language en-AU or an Australia/* time zone) get the au url, everyone else the default region (us).",
+ "region": "us",
+ "tag": "golfcalc-20",
+ "tags": {"us": "golfcalc-20", "au": "golfcalc-22"},
+ "disclosure": "We may earn a commission from links on this page.",
+ "items": [
+  {"id": "rangefinder", "label": "Golf rangefinder", "note": "Exact yardage to the pin", "url": {"us": "https://www.amazon.com/s?k=golf+rangefinder&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+rangefinder&tag=golfcalc-22"}},
+  {"id": "golf-balls", "label": "Golf balls", "note": "Dozen packs for the next round", "url": {"us": "https://www.amazon.com/s?k=golf+balls&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+balls&tag=golfcalc-22"}},
+  {"id": "scorecard-holder", "label": "Scorecard holder", "note": "Keeps the card dry, with a pencil", "url": {"us": "https://www.amazon.com/s?k=golf+scorecard+holder&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+scorecard+holder&tag=golfcalc-22"}}
+ ],
+ "tools": {
+  "skins": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "stableford": ["scorecard-holder", "rangefinder", "golf-balls"],
+  "daily-handicap": ["rangefinder", "scorecard-holder"],
+  "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+ }
+}
+</script>
+<script data-src="/gc-grow.js">/* gc-grow.js: golfcalculators.com email signup + "Gear for this game" (v11, Nov 2026). Inlined verbatim into every page as
+   <script data-src="/gc-grow.js">; tests/run fails if a copy drifts from this file.
+   - Newsletter forms (footer on every page, and the card after a result on the four calculators) post to Netlify Forms
+     ("newsletter", honeypot bot-field) with fetch: inline "You're in", inline errors, no page jump. The address goes only
+     in the POST body to this site; never into a URL, storage or analytics.
+   - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
+     signup (localStorage keeps only a date or a flag).
+   - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
+     Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
+     Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
+     a click sends affiliate_click {tool, item id, store} and nothing else. */
+(function () {
+  var DISMISS = 'gc_nl_dismissed_v1', DONE = 'gc_nl_done_v1', SESSION = 'gc_nl_shown_v1', DAYS30 = 30 * 864e5, shownHere = false;
+  function get(st, k) { try { return window[st].getItem(k); } catch (e) { return null; } }
+  function put(st, k, v) { try { window[st].setItem(k, v); } catch (e) {} }
+  function track(name, tool, item, store) { if (window.gcTrack) window.gcTrack(name, tool, item, store); }
+  function storeFor(lang, tz) { return /^en-AU$/i.test(String(lang || '')) || /^Australia\//.test(String(tz || '')) ? 'au' : 'us'; }
+  function store() {
+    var tz = ''; try { tz = window.Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    return storeFor(navigator.language, tz);
+  }
+  function toolOf(form) { var t = form.querySelector('input[name="tool"]'); return t ? t.value : 'site'; }
+  function body(form) {
+    var out = [];
+    for (var i = 0; i < form.elements.length; i++) {
+      var el = form.elements[i];
+      if (!el.name || el.disabled || (el.type === 'checkbox' && !el.checked) || el.type === 'submit') continue;
+      out.push(encodeURIComponent(el.name) + '=' + encodeURIComponent(el.value));
+    }
+    return out.join('&');
+  }
+  function say(form, msg) {
+    var err = form.querySelector('.gc-nl-err'), em = form.querySelector('input[type="email"]');
+    err.textContent = msg;
+    if (msg) em.setAttribute('aria-invalid', 'true'); else em.removeAttribute('aria-invalid');
+  }
+  function done(form) {
+    put('localStorage', DONE, '1');
+    var ok = document.createElement('p');
+    ok.className = 'gc-nl-ok'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
+    ok.textContent = 'You\u2019re in. Watch for one email a month, at most.';
+    form.hidden = true; form.parentNode.insertBefore(ok, form.nextSibling);
+    try { ok.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function submit(e) {
+    var form = e.target;
+    if (!form.matches || !form.matches('form.gc-nl-form')) return;
+    e.preventDefault();
+    var em = form.querySelector('input[type="email"]'), consent = form.querySelector('input[name="consent"]'), btn = form.querySelector('button[type="submit"]');
+    var v = (em.value || '').trim();
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v)) { say(form, 'Enter an email address like name@example.com.'); em.focus(); return; }
+    if (consent && !consent.checked) { say(form, 'Tick the box to say we can email you.'); consent.focus(); return; }
+    say(form, '');
+    var hp = form.querySelector('input[name="bot-field"]');
+    if (hp && hp.value) { done(form); return; } // a bot filled the hidden field: look done, send nothing
+    btn.disabled = true;
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body(form) })
+      .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); done(form); track('email_signup', toolOf(form)); })
+      .catch(function () { btn.disabled = false; say(form, 'That didn\u2019t go through. Check your connection and try again.'); });
+  }
+  document.addEventListener('submit', submit);
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.gc-nl-x');
+    if (x) {
+      var card = x.closest('.gc-nl-card'); card.hidden = true;
+      put('localStorage', DISMISS, String(Date.now()));
+      track('email_dismiss', toolOf(card.querySelector('form')));
+      return;
+    }
+    var a = e.target.closest && e.target.closest('a[data-aff]');
+    if (a) track('affiliate_click', a.getAttribute('data-tool'), a.getAttribute('data-aff'), a.getAttribute('data-store'));
+  });
+  function cardAllowed() {
+    if (get('localStorage', DONE)) return false;
+    var d = +get('localStorage', DISMISS);
+    if (d && Date.now() - d < DAYS30) return false;
+    return shownHere || !get('sessionStorage', SESSION);
+  }
+  function gear(tool) {
+    var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
+    if (!box || box.childNodes.length) return;
+    try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
+    var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
+    var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
+    var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
+      var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
+    }).slice(0, 3);
+    if (!list.length) return; // nothing to show: no heading, no disclosure, no box
+    var h = document.createElement('h2'); h.textContent = 'Gear for this game'; box.appendChild(h);
+    var ul = document.createElement('ul'); ul.className = 'gc-gear-list';
+    list.forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('strong'), s = document.createElement('span');
+      var k = pick(it);
+      a.href = it.url[k]; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
+      a.setAttribute('data-aff', it.id); a.setAttribute('data-tool', tool); a.setAttribute('data-store', k);
+      b.textContent = it.label + ' \u2197'; s.textContent = it.note || '';
+      a.appendChild(b); a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var p = document.createElement('p'); p.className = 'gc-gear-disc'; p.textContent = cfg.disclosure || 'We may earn a commission from links on this page.';
+    box.appendChild(p);
+    box.hidden = false;
+  }
+  window.GCGrow = {
+    // call when a calculator shows the user's own result
+    result: function (tool) {
+      var card = document.getElementById('gc-nl-card');
+      if (card && cardAllowed()) { card.hidden = false; shownHere = true; put('sessionStorage', SESSION, '1'); }
+      gear(tool);
+    },
+    gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
+  };
+})();
+</script>
+</body>
+</html>

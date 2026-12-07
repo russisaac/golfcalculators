@@ -56,4 +56,9 @@ if(fs.existsSync(path.join(SITE,'handicap-calculator.html'))){const h=boot(path.
  compare('handicap-calculator',ex,{'r1-score':r0.s,'r1-score-b':r0.s,'r1-cr':f(r0.cr),'r1-sl':r0.sl,'r1-step':f(r0.s-r0.cr),'r1-raw':((r0.s-r0.cr)*113/r0.sl).toFixed(3),'r1-diff':f(G.diffOf(r0)),
    n:c.n,diffs:c.diffs.map(f).join(', '),count:c.count,low:low.map(f).join(' and '),avg:String(c.avg),hi:G.fmt(c.index),beat:G.fmt(nx.d)});
  ok('handicap-calculator: the example is 8 rounds with no PCC, so 7-or-8 → lowest 2, no adjustment (section 3(D))',E.length===8&&E.every(x=>!x.pcc)&&c.count===2&&c.adj===0);}
+// v20 4BBB: the Load example through the page's own UI and engine (stroke 85%, match 90%), and the tees-mode DH anchor via its dhCalc
+if(fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))){const h=boot(path.join(SITE,'4bbb-handicap-calculator.html'),{url:'https://golfcalculators.com/4bbb-handicap-calculator'});const G=h.w.GC4BBB,U=h.w.GC4BBBUI;
+ h.$('btn-example').click();const sb=G.calc(U.state()).res.al.ph;const r=h.d.querySelector('input[name=fm][value=match]');r.checked=true;h.fire(r,'change');const mt=G.calc(U.state()).res.al.ph;
+ const w={'ga-m':G.dhCalc(14.2,128,71,72,'men',false).daily,'ga-w':G.dhCalc(14.2,128,71,72,'women',false).daily};sb.forEach((v,i)=>w['sb-'+i]=v);[1,2,3].forEach(i=>w['mt-'+i]=mt[i]);
+ compare('4bbb-handicap-calculator',exMap(h.d),w);}
 process.exit(report('worked-examples')?1:0);
