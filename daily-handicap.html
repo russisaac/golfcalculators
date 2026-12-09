@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)</title>
-<meta name="description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
+<title>Daily Handicap Calculator Australia &amp; Lookup Chart (2026)</title>
+<meta name="description" content="Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <link rel="canonical" href="https://golfcalculators.com/daily-handicap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
-<meta property="og:description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
+<meta property="og:title" content="Daily Handicap Calculator Australia &amp; Lookup Chart (2026)">
+<meta property="og:description" content="Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <meta property="og:url" content="https://golfcalculators.com/daily-handicap">
 <meta property="og:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Handicap Calculator &amp; Chart | 0.93 Formula (GA)">
-<meta name="twitter:description" content="Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.">
+<meta name="twitter:title" content="Daily Handicap Calculator Australia &amp; Lookup Chart (2026)">
+<meta name="twitter:description" content="Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/daily-handicap.png">
 <meta name="twitter:image:alt" content="Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css (v11: Daily Handicap moved onto it). tests/run fails if it drifts. -->
@@ -209,6 +209,17 @@ html{scroll-padding-top:60px}
 <style>
   /* Daily Handicap (v11 restyle onto gc.css: card, input, button, hero). Calculator logic unchanged. */
   .dh-lede{color:var(--ink-2);margin-top:var(--s2)}
+  /* v21: served quick answer and the static chart for common tees (plain served HTML: no JS, no layout shift) */
+  .dh-quick{margin-top:var(--s2);color:var(--ink)}
+  .dh-fresh{margin-top:var(--s1);font-size:var(--fs-sm);color:var(--muted)}
+  .dh-table{margin-top:var(--s4)}
+  .dh-table-scroll{margin-top:var(--s3);overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .dh-tbl.dh-tbl5 th,.dh-tbl.dh-tbl5 td{padding:var(--s2) 6px;text-align:right}
+  @media (max-width:374px){.dh-tbl.dh-tbl5 th,.dh-tbl.dh-tbl5 td{padding-left:4px;padding-right:4px}}
+  .dh-tbl.dh-tbl5 th:first-child{text-align:left}
+  .dh-tbl5 thead th{font-size:var(--fs-sm);line-height:1.3;vertical-align:bottom;position:static}
+  .dh-tbl.dh-tbl5 td:last-child{font-weight:400} /* v21 PO fix: was .dh-tbl5 td:last-child, outranked by the later .dh-tbl td:last-child (chart) rule, so the Women column was bold */
+  .dh-tbl5 tbody th{font-weight:700}
   .dh-card{margin-top:var(--s4)}
   .dh-card h2{margin-bottom:var(--s3)}
   .dh-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -289,14 +300,22 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/daily-handicap#app",
    "name": "Daily Handicap Calculator",
    "url": "https://golfcalculators.com/daily-handicap",
-   "description": "Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.",
+   "description": "Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "AUD"
    },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-09",
    "inLanguage": "en"
   },
   {
@@ -366,7 +385,7 @@ html{scroll-padding-top:60px}
      "name": "What is a Daily Handicap chart?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and the chart on this page builds it with the Golf Australia formula. You can print it or share the link."
+      "text": "A table of GA Handicaps against Daily Handicaps for one set of tees (also called a Daily Handicap lookup chart, table or handicap graph), so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and the chart on this page builds it with the Golf Australia formula. You can print it or share the link."
      }
     },
     {
@@ -392,12 +411,37 @@ html{scroll-padding-top:60px}
       "@type": "Answer",
       "text": "Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do I find my club's Daily Handicap lookup chart?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, enter the Slope, Scratch Rating and Par from the scorecard and make your own chart on this page; print it or save it as a PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get a golf handicap in Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Join a club (or other provider) affiliated with Golf Australia and submit scores for three 18-hole rounds; two 9-hole scores can count as one 18-hole round if your club allows. While you play those first rounds you get a Temporary Daily Handicap of 54 (27 for 9 holes). Once the three rounds are in, Golf Australia CONNECT gives you a GA Handicap. You can estimate it with the GA Handicap calculator."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a Golf Australia Daily Handicap lookup chart PDF?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Golf Australia publishes the formula, and each club publishes the charts for its own tees, usually as a PDF or a printed sheet. To get one for any course, make a chart on this page and choose Print, then Save as PDF."
+     }
     }
    ]
   },
   {
    "@type": "BreadcrumbList",
    "@id": "https://golfcalculators.com/daily-handicap#breadcrumb",
+   "name": "Daily Handicap Calculator breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -446,11 +490,14 @@ html{scroll-padding-top:60px}
      v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
      page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
      players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
   var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -473,8 +520,8 @@ html{scroll-padding-top:60px}
   }
   window.gcTrack = function (name, tool, item, store) {
     if (name === 'scramble_calculate') { // v12: {mode} only
-      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
-      gtag('event', name, { mode: item });
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
       return true;
     }
     if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
@@ -510,14 +557,16 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap" aria-current="page">Daily Hcp</a>
-    <a href="/scramble-handicap-calculator">Scramble</a>
+    <a href="/handicap-calculator">Handicap</a>
   </nav>
 </div></header>
 <main class="gc-main gc-wide">
-<h1>Golf Australia Daily Handicap</h1>
+<h1>Daily Handicap calculator (Golf Australia)</h1>
+<p class="dh-quick" id="dh-quick">Daily Handicap = (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93 × Consistency Factor (0.9986 men, 1.0483 women), rounded to a whole number. Example: GA Handicap <span data-q="ga">18.0</span> on tees with Slope <span data-q="slope">130</span>, Scratch Rating <span data-q="scratch">72</span> and Par <span data-q="par">72</span> gives a Daily Handicap of <span data-q="men">19</span> for men and <span data-q="women">20</span> for women.</p>
+<p class="dh-fresh" id="dh-fresh">Checked against Golf Australia's WHS reference guide (January 2026 edition, section 3(H)). Updated December 2026.</p>
 <p class="lede dh-lede">Calculate your Daily Handicap using the current Golf Australia formula (<span class="nowrap">effective <a href="https://www.golfaustralia.com.au/news/australian-rules-of-handicapping-updated-with-launch-of-golf-australias-new-digital-platform-620524" rel="noopener">2 Oct 2025</a>)</span>. Works for 18 or 9 holes.</p>
 
-<div class="gc-card dh-card">
+<div class="gc-card dh-card" id="dh-form">
   <h2>Your details</h2>
   <div class="dh-grid">
     <div>
@@ -565,7 +614,7 @@ html{scroll-padding-top:60px}
   </div>
   <button type="button" class="gc-btn gc-btn-secondary gc-btn-block dh-ex" id="dh-example">Load example</button>
   <p class="dh-note" id="chart-link">Daily Handicap is called Course Handicap in the US. Need the whole table for a course? <a class="dh-link" href="#chart">Make a printable Daily Handicap chart</a></p>
-  <p class="dh-note" id="hi-link">No GA Handicap yet? <a class="dh-link" href="/handicap-calculator">Estimate it from your rounds</a></p>
+  <p class="dh-note" id="hi-link">No GA Handicap yet? <a class="dh-link" href="/handicap-calculator">Estimate it with the GA Handicap calculator</a></p>
   <p class="dh-note">Formula: ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor. <a href="https://www.golf.org.au/your-handicap-has-changed/" target="_blank" rel="noopener">Golf Australia guide</a></p>
 </div>
 
@@ -582,9 +631,41 @@ html{scroll-padding-top:60px}
 </div>
 </div>
 
+<section class="gc-card dh-table" id="dh-table" aria-labelledby="dh-table-h">
+  <h2 id="dh-table-h">Daily Handicap chart for common tees (handicap graph)</h2>
+  <p class="gc-muted">Find your GA Handicap on the left and read across to your Daily Handicap. Every number below comes from the same formula as the calculator. Your club's chart for your actual tees is the one that counts: make it below, or use the calculator above.</p>
+  <div class="dh-table-scroll" role="region" aria-label="Daily Handicap chart for common tees, scrolls" tabindex="0">
+    <table class="dh-tbl dh-tbl5">
+      <caption class="sr-only">Daily Handicap by GA Handicap on four example sets of tees (Slope / Scratch Rating / Par, 18 holes)</caption>
+      <thead><tr><th scope="col">GA Hcp</th><th scope="col">Men<br>113 / 72 / 72</th><th scope="col">Men<br>128 / 71 / 72</th><th scope="col">Men<br>135 / 73 / 72</th><th scope="col">Women<br>128 / 74 / 72</th></tr></thead>
+      <tbody id="dh-table-body"><!-- dh:table:start -->
+          <tr><th scope="row">+2.0</th><td>+2</td><td>+3</td><td>+1</td><td>0</td></tr>
+          <tr><th scope="row">0.0</th><td>0</td><td>+1</td><td>1</td><td>2</td></tr>
+          <tr><th scope="row">5.0</th><td>5</td><td>4</td><td>6</td><td>7</td></tr>
+          <tr><th scope="row">10.0</th><td>9</td><td>10</td><td>12</td><td>13</td></tr>
+          <tr><th scope="row">12.0</th><td>11</td><td>12</td><td>14</td><td>15</td></tr>
+          <tr><th scope="row">14.0</th><td>13</td><td>14</td><td>16</td><td>17</td></tr>
+          <tr><th scope="row">16.0</th><td>15</td><td>16</td><td>19</td><td>20</td></tr>
+          <tr><th scope="row">18.0</th><td>17</td><td>18</td><td>21</td><td>22</td></tr>
+          <tr><th scope="row">20.0</th><td>19</td><td>20</td><td>23</td><td>24</td></tr>
+          <tr><th scope="row">22.0</th><td>20</td><td>22</td><td>25</td><td>26</td></tr>
+          <tr><th scope="row">24.0</th><td>22</td><td>24</td><td>28</td><td>28</td></tr>
+          <tr><th scope="row">26.0</th><td>24</td><td>26</td><td>30</td><td>31</td></tr>
+          <tr><th scope="row">28.0</th><td>26</td><td>29</td><td>32</td><td>33</td></tr>
+          <tr><th scope="row">30.0</th><td>28</td><td>31</td><td>34</td><td>35</td></tr>
+          <tr><th scope="row">36.0</th><td>33</td><td>37</td><td>41</td><td>42</td></tr>
+          <tr><th scope="row">45.0</th><td>42</td><td>46</td><td>51</td><td>52</td></tr>
+          <tr><th scope="row">54.0</th><td>50</td><td>56</td><td>61</td><td>62</td></tr>
+          <!-- dh:table:end --></tbody>
+    </table>
+  </div>
+  <p class="dh-note">Slope / Scratch Rating / Par, 18 holes.</p>
+  <p class="dh-note">Your tees are different? <a class="dh-link" href="#chart">Make a printable lookup chart</a> for your own Slope, Scratch Rating and Par below (save as PDF from the print dialog), or work out a single Daily Handicap with <a class="dh-link" href="#dh-form">the calculator</a>.</p>
+</section>
+
 <section class="gc-card dh-chart" id="chart" aria-labelledby="chart-h">
-  <h2 id="chart-h">Daily Handicap lookup chart</h2>
-  <p class="gc-muted" id="chart-intro">A table of GA Handicap bands and the Daily Handicap (Course Handicap in the US) each one gets on one set of tees. Enter the Slope, Scratch Rating and Par, then print it or send the link to your group.</p>
+  <h2 id="chart-h">Make a Daily Handicap lookup chart for your tees</h2>
+  <p class="gc-muted" id="chart-intro">Enter your Slope, Scratch Rating and Par to get a full GA Handicap to Daily Handicap lookup table (+5.0 to 54.0) for one set of tees. Print it, save it as a PDF or send the link to your group.</p>
   <div class="dh-chart-start" id="chart-start">
     <button type="button" class="gc-btn gc-btn-primary gc-btn-block dh-chart-go" id="chart-open" aria-controls="chart-form" aria-expanded="false">Make a chart</button>
     <button type="button" class="gc-btn gc-btn-secondary gc-btn-block dh-ex" id="chart-example">Load example</button>
@@ -631,7 +712,17 @@ html{scroll-padding-top:60px}
   <p>A Daily Handicap chart (the US calls the same figure a Course Handicap) lists every GA Handicap against the strokes it gets from one set of tees. It is the table many clubs put up near the first tee. Enter the Slope Rating, Scratch Rating and Par for the tees and the chart above runs every GA Handicap from +5.0 to 54.0 through the same formula, then groups the results into bands that share a Daily Handicap. You can print it or send the link.</p>
   <p>Worked example (illustrative numbers): slope 135, Scratch Rating 73.4, Par 72, men's tees. A GA Handicap of 14.2 gives 14.2 × 135 ÷ 113 = 16.965, plus 73.4 − 72 = 1.4 makes 18.365, × 0.93 = 17.079, × 0.9986 = 17.055, which rounds to 17. On the chart that is the row for GA Handicaps 13.7 to 14.6, a Daily Handicap of 17.</p>
   <p class="gc-learn-src" id="rules-source">Source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 3(H) (Daily Handicap formulas and rounding).</p>
-  <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate your GA Handicap from your rounds</a>. Playing a team game? <a href="/scramble-handicap-calculator">Work out a scramble or Ambrose team handicap</a>, <a href="/match-play-handicap-calculator">see match play strokes</a> or <a href="/nassau-calculator">score a Nassau</a>.</p>
+  <p>Got your strokes? <a href="/stableford">Count your Stableford points</a>, or <a href="/skins">settle skins with your group</a>. No GA Handicap yet? <a href="/handicap-calculator">Estimate it with the GA Handicap calculator</a>. Playing a team game? <a href="/scramble-handicap-calculator">Work out a scramble or Ambrose team handicap</a>, <a href="/match-play-handicap-calculator">see match play strokes</a> or <a href="/nassau-calculator">score a Nassau</a>.</p>
+  <h2 id="dh-games-h">Play a game with your Daily Handicap</h2>
+  <div class="gc-next dh-games">
+    <a href="/stableford"><strong>Stableford →</strong><span>Points per hole with your strokes, plus the countback.</span></a>
+    <a href="/skins"><strong>Skins →</strong><span>Net skins by stroke index, and who pays whom.</span></a>
+    <a href="/4bbb-handicap-calculator"><strong>4BBB →</strong><span>Four-ball allowances at 85% or 90% of each Daily Handicap.</span></a>
+    <a href="/ambrose-handicap-calculator"><strong>Ambrose →</strong><span>Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8.</span></a>
+    <a href="/match-play-handicap-calculator"><strong>Match play →</strong><span>Who gets how many strokes, and on which holes.</span></a>
+    <a href="/wolf-golf-calculator"><strong>Wolf →</strong><span>Wolf for 3, 4 or 5 players, net or gross.</span></a>
+  </div>
+  <p class="dh-more-games">More games: <a href="/las-vegas-golf-calculator">Las Vegas</a> · <a href="/nines-calculator">Nines and Split Sixes</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>What is a Daily Handicap?</h3><p>It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees.</p></div>
@@ -641,10 +732,13 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>How do I work out a 9-hole Daily Handicap?</h3><p>Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (section 3(H)). Choose 9 holes in the calculator.</p></div>
   <div class="gc-faq-item"><h3>Where do I find the Slope Rating and Scratch Rating?</h3><p>They are set for each set of tees, usually printed on the scorecard or on the club's Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop.</p></div>
   <div class="gc-faq-item"><h3>How does rounding work?</h3><p>The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, section 3(H)).</p></div>
-  <div class="gc-faq-item"><h3>What is a Daily Handicap chart?</h3><p>A table of GA Handicaps against Daily Handicaps for one set of tees, so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and <a href="#chart">the chart on this page</a> builds it with the Golf Australia formula. You can print it or share the link.</p></div>
+  <div class="gc-faq-item"><h3>What is a Daily Handicap chart?</h3><p>A table of GA Handicaps against Daily Handicaps for one set of tees (also called a Daily Handicap lookup chart, table or handicap graph), so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and <a href="#chart">the chart on this page</a> builds it with the Golf Australia formula. You can print it or share the link.</p></div>
   <div class="gc-faq-item"><h3>Is a Daily Handicap the same as a Course Handicap?</h3><p>Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula.</p></div>
   <div class="gc-faq-item"><h3>Does PCC change my Daily Handicap?</h3><p>No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H)).</p></div>
   <div class="gc-faq-item"><h3>What do women and mixed groups use?</h3><p>Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events.</p></div>
+  <div class="gc-faq-item"><h3>Where do I find my club's Daily Handicap lookup chart?</h3><p>Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, enter the Slope, Scratch Rating and Par from the scorecard and <a href="#chart">make your own chart on this page</a>; print it or save it as a PDF.</p></div>
+  <div class="gc-faq-item"><h3>How do I get a golf handicap in Australia?</h3><p>Join a club (or other provider) affiliated with Golf Australia and submit scores for three 18-hole rounds; two 9-hole scores can count as one 18-hole round if your club allows. While you play those first rounds you get a Temporary Daily Handicap of 54 (27 for 9 holes). Once the three rounds are in, Golf Australia CONNECT gives you a GA Handicap. You can estimate it with the <a href="/handicap-calculator">GA Handicap calculator</a>.</p></div>
+  <div class="gc-faq-item"><h3>Is there a Golf Australia Daily Handicap lookup chart PDF?</h3><p>Golf Australia publishes the formula, and each club publishes the charts for its own tees, usually as a PDF or a printed sheet. To get one for any course, <a href="#chart">make a chart on this page</a> and choose Print, then Save as PDF.</p></div>
 <!-- seo:content:end --></section>
 </main>
 <footer class="gc-footer">
@@ -1015,6 +1109,7 @@ chartInit();
   "daily-handicap": ["rangefinder", "scorecard-holder"],
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
