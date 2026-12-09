@@ -110,16 +110,16 @@ for(const [p,F] of [['skins',SK],['stableford',SF]]){
  ok('titles are unique and metas are unique',new Set(T).size===T.length&&new Set(M).size===M.length,T.filter((x,i)=>T.indexOf(x)!==i).join('|'));
  const dh=rd('daily-handicap.html'),hi=rd('handicap-calculator.html');
  const dt=(dh.match(/<title>([^<]*)<\/title>/)[1]).replace(/&amp;/g,'&'),dm=dh.match(/<meta name="description" content="([^"]*)"/)[1];
- ok('DH title leads with "Daily Handicap Calculator & Chart" and carries the 0.93 formula; meta says Daily Handicap calculator, chart, 0.93',dt.startsWith('Daily Handicap Calculator & Chart')&&/0\.93/.test(dt)&&/^Daily Handicap calculator and printable chart/.test(dm)&&/× 0\.93/.test(dm),dt);
- ok('HI title leads with "GA Handicap Calculator"; meta leads "GA Handicap calculator"',(hi.match(/<title>([^<]*)<\/title>/)[1]).startsWith('GA Handicap Calculator')&&/<meta name="description" content="GA Handicap calculator/.test(hi));
+ ok('DH title leads with "Daily Handicap Calculator" and says lookup chart (v21 title); meta says Daily Handicap, lookup chart, 0.93',dt.startsWith('Daily Handicap Calculator')&&/Lookup Chart/.test(dt)&&/Daily Handicap/.test(dm)&&/lookup chart/.test(dm)&&/× 0\.93/.test(dm),dt);
+ ok('HI title leads with "GA Handicap Calculator"; meta leads "GA Handicap calculator"',(hi.match(/<title>([^<]*)<\/title>/)[1]).startsWith('GA Handicap Calculator')&&/<meta name="description" content="(Free )?GA Handicap calculator/.test(hi)); // v21: meta starts "Free GA Handicap calculator"
  ok('og:title/twitter:title/description match the page title/meta (build.js owns them)',['og:title','twitter:title'].every(k=>new RegExp(`<meta (property|name)="${k}" content="${dh.match(/<title>([^<]*)<\/title>/)[1].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}"`).test(dh)));}
 
 // ---- DH copy: worked example, Q&As (formula, 93%, PCC, 9-hole, women/mixed), US label ----
 {const h=mk();const t=h.d.querySelector('.gc-learn').textContent.replace(/\s+/g,' ');const q=[...h.d.querySelectorAll('.gc-faq-item h3')].map(x=>x.textContent);
  ok('worked example is visible on the page (the 128/71/72 steps and the chart example)',/14\.2 × 128 ÷ 113 = 16\.085/.test(t)&&/slope 135, Scratch Rating 73\.4, Par 72/.test(t)&&/GA Handicaps 13\.7 to 14\.6, a Daily Handicap of 17/.test(t));
  ok('Q&As cover the formula, the 93% allowance, PCC, 9-hole and women\'s/mixed tees (plus chart + Course Handicap)',[/How is a Daily Handicap calculated/,/93% allowance/,/PCC/,/9-hole/,/women and mixed/,/Daily Handicap chart/,/Course Handicap/].every(r=>q.some(x=>r.test(x))),q.join(' | '));
- ok('the US "Course Handicap" label appears next to Daily Handicap in the card note, chart intro and FAQ (copy only)',/Course Handicap in the US/.test(h.$('chart-link').textContent)&&/Course Handicap in the US/.test(h.$('chart-intro').textContent)&&q.some(x=>/Course Handicap/.test(x)));
- ok('every FAQ answer ≤ 60 words (seo suite rule) and the new answers are plain, sourced text',[...h.d.querySelectorAll('.gc-faq-item p')].every(p=>p.textContent.trim().split(/\s+/).length<=60));
+ ok('the US "Course Handicap" label appears next to Daily Handicap in the card note and FAQ (v21: the chart intro is the PO\'s new text)',/Course Handicap in the US/.test(h.$('chart-link').textContent)&&q.some(x=>/Course Handicap/.test(x)));
+ ok('every FAQ answer ≤ 60 words (seo suite rule; v21: the 3 PO-pinned answers excepted) and the new answers are plain, sourced text',[...h.d.querySelectorAll('.gc-faq-item')].every(it=>/^(What is a Daily Handicap chart\?|Where do I find my club's Daily Handicap lookup chart\?|How do I get a golf handicap in Australia\?)$/.test(it.querySelector('h3').textContent.trim())||it.querySelector('p').textContent.trim().split(/\s+/).length<=60));
  ok('the DH worked-example arithmetic in the chart paragraph is right',(()=>{const a=14.2*135/113,b=a+1.4,c=b*0.93,d=c*0.9986;return a.toFixed(3)==='16.965'&&b.toFixed(3)==='18.365'&&c.toFixed(3)==='17.079'&&d.toFixed(3)==='17.055'&&Math.round(d)===17;})());}
 
 // ---- HI: GA Handicap title, best-8-of-20 example, bridge to DH and the way back ----
