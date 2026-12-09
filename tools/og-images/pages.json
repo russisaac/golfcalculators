@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Eleven calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
+    "value": "Twelve calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: eleven golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
+    "ogDescription": "Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.",
+    "alt": "Golf Calculators: twelve golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -42,8 +42,8 @@
     "kicker": "Free golf calculator",
     "title": "Daily Handicap Chart",
     "value": "Slope, Scratch Rating and par in. A printable lookup chart out.",
-    "ogTitle": "Daily Handicap Calculator & Chart | 0.93 Formula (GA)",
-    "ogDescription": "Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.",
+    "ogTitle": "Daily Handicap Calculator Australia & Lookup Chart (2026)",
+    "ogDescription": "Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.",
     "alt": "Daily Handicap Chart: Slope, Scratch Rating and par in. A printable lookup chart out. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -54,8 +54,8 @@
     "kicker": "Free golf calculator",
     "title": "Handicap Index Calculator",
     "value": "Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20.",
-    "ogTitle": "GA Handicap Calculator | Golf Handicap Calculator (AU)",
-    "ogDescription": "GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.",
+    "ogTitle": "GA Handicap Calculator Australia | Handicap From Your Scores",
+    "ogDescription": "Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'",
     "alt": "Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -66,8 +66,8 @@
     "kicker": "Free golf calculator",
     "title": "Scramble & Ambrose",
     "value": "Team handicaps for 2, 3 or 4 players, USGA or Ambrose.",
-    "ogTitle": "Scramble Handicap Calculator | Texas Scramble & Ambrose",
-    "ogDescription": "Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.",
+    "ogTitle": "Scramble Handicap Calculator | Texas Scramble USGA %",
+    "ogDescription": "Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.",
     "alt": "Scramble & Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -177,6 +177,18 @@
     "ogTitle": "4BBB Handicap Calculator | Stableford & Match Play",
     "ogDescription": "4BBB handicap calculator: four-ball Stableford and stroke play at 85%, match play at 90% off the lowest. Daily Handicaps in, strokes by hole out.",
     "alt": "4BBB Handicap Calculator: 85% for Stableford and stroke play, 90% off the lowest in match play. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "ambrose-handicap-calculator",
+    "file": "ambrose-handicap-calculator.html",
+    "url": "https://golfcalculators.com/ambrose-handicap-calculator",
+    "kicker": "Free golf calculator",
+    "title": "Ambrose Handicap",
+    "value": "Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances.",
+    "ogTitle": "Ambrose Handicap Calculator | 2, 3 & 4 Person Teams (AU)",
+    "ogDescription": "Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.",
+    "alt": "Ambrose Handicap: Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances. golfcalculators.com",
     "tagline": "Free · No sign-up"
   }
 ]
