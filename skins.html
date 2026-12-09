@@ -236,11 +236,14 @@ html{scroll-padding-top:60px}
      v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
      page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
      players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
   var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -263,8 +266,8 @@ html{scroll-padding-top:60px}
   }
   window.gcTrack = function (name, tool, item, store) {
     if (name === 'scramble_calculate') { // v12: {mode} only
-      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
-      gtag('event', name, { mode: item });
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
       return true;
     }
     if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
@@ -317,6 +320,8 @@ html{scroll-padding-top:60px}
   #players.nine .sk-player+.sk-player{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)} /* link and note clearly belong to the player above */
   .sk-cardhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
   .sk-colhead{display:flex;justify-content:space-between;font-size:var(--fs-sm);color:var(--muted);margin:var(--s1) 0}
+  .sk-hcphint{font-size:var(--fs-sm);margin:var(--s2) 0 0} /* v21: US-neutral handicap hint */
+  @media (min-width:360px) and (max-width:899px){#scr-setup .gc-card.sk-pad{padding-top:var(--s2);padding-bottom:var(--s2)}#scr-setup>.gc-stack>*+*{margin-top:var(--s2)}#scr-setup .sk-hcphint{margin-top:var(--s1)}#scr-setup .sk-actions.sk-start{padding-top:var(--s2);padding-bottom:var(--s2);margin-top:var(--s2)}#scr-setup .sk-title{margin-bottom:var(--s2)}} /* v21: the served handicap hint adds 44px; tighter setup spacing keeps Start on the first screen at 375x812 */
   .sk-colhead span:last-child{width:132px;text-align:center}
   .sk-tight .gc-stepper button{width:44px}
   .sk-tight .gc-stepper input,.sk-tight .gc-stepper output{width:44px}
@@ -429,11 +434,19 @@ html{scroll-padding-top:60px}
    "description": "Free golf skins calculator: hole-by-hole scores, carryovers, net or gross, and an instant settle-up of who pays whom. Share it to the group chat.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "AUD"
    },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-09",
    "inLanguage": "en"
   },
   {
@@ -487,7 +500,7 @@ html{scroll-padding-top:60px}
      "name": "How are handicap strokes given in net skins?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Players get one stroke on each hole whose stroke index is at or below their Daily Handicap, and a second on the hardest holes if it is over 18. A plus handicap gives strokes back from stroke index 18. For 9 holes, use each player's 9-hole Daily Handicap (from the Daily Handicap calculator), not half the 18-hole one."
+      "text": "Each player gets a stroke where the stroke index is at or below their Course Handicap (Daily Handicap in Australia), and two on the hardest holes above 18. Plus handicaps give strokes back from index 18. For 9 holes, use each player's 9-hole Course or Daily Handicap (in Australia, from the Daily Handicap calculator), not half the 18-hole one."
      }
     },
     {
@@ -511,6 +524,7 @@ html{scroll-padding-top:60px}
   {
    "@type": "BreadcrumbList",
    "@id": "https://golfcalculators.com/skins#breadcrumb",
+   "name": "Golf Skins Calculator breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -538,7 +552,7 @@ html{scroll-padding-top:60px}
     <a href="/skins" aria-current="page">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap">Daily Hcp</a>
-    <a href="/scramble-handicap-calculator">Scramble</a>
+    <a href="/handicap-calculator">Handicap</a>
   </nav>
 </div></header>
 
@@ -554,8 +568,9 @@ html{scroll-padding-top:60px}
     <div class="gc-card sk-pad sk-tight">
       <div class="sk-cardhead"><h2 id="players-h">Players</h2>
         <span class="gc-stepper" role="group" aria-label="Number of players"><button type="button" id="btn-less" aria-label="Remove the last player">−</button><output id="pcount" aria-live="polite">4</output><button type="button" id="btn-add" aria-label="Add a player">+</button></span></div>
-      <div class="sk-colhead" id="colhead" aria-hidden="true"><span>Name</span><span id="hcp-col">Daily handicap</span></div>
-      <div id="players"><div class="sk-player"><label class="sr-only" for="pn0">Player 1 name</label><input class="gc-input" id="pn0" data-i="0" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 1" value=""><span class="gc-stepper" role="group" aria-label="Player 1 daily handicap"><button type="button" data-h="-1" data-i="0" aria-label="Lower handicap for Player 1">−</button><input id="ph0" data-i="0" type="text" autocomplete="off" aria-label="Player 1 daily handicap (+ for plus)" aria-describedby="pl0" value="0"><button type="button" data-h="1" data-i="0" aria-label="Raise handicap for Player 1">+</button></span><p class="sk-plusnote" id="pl0" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn1">Player 2 name</label><input class="gc-input" id="pn1" data-i="1" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 2" value=""><span class="gc-stepper" role="group" aria-label="Player 2 daily handicap"><button type="button" data-h="-1" data-i="1" aria-label="Lower handicap for Player 2">−</button><input id="ph1" data-i="1" type="text" autocomplete="off" aria-label="Player 2 daily handicap (+ for plus)" aria-describedby="pl1" value="0"><button type="button" data-h="1" data-i="1" aria-label="Raise handicap for Player 2">+</button></span><p class="sk-plusnote" id="pl1" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn2">Player 3 name</label><input class="gc-input" id="pn2" data-i="2" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 3" value=""><span class="gc-stepper" role="group" aria-label="Player 3 daily handicap"><button type="button" data-h="-1" data-i="2" aria-label="Lower handicap for Player 3">−</button><input id="ph2" data-i="2" type="text" autocomplete="off" aria-label="Player 3 daily handicap (+ for plus)" aria-describedby="pl2" value="0"><button type="button" data-h="1" data-i="2" aria-label="Raise handicap for Player 3">+</button></span><p class="sk-plusnote" id="pl2" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn3">Player 4 name</label><input class="gc-input" id="pn3" data-i="3" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 4" value=""><span class="gc-stepper" role="group" aria-label="Player 4 daily handicap"><button type="button" data-h="-1" data-i="3" aria-label="Lower handicap for Player 4">−</button><input id="ph3" data-i="3" type="text" autocomplete="off" aria-label="Player 4 daily handicap (+ for plus)" aria-describedby="pl3" value="0"><button type="button" data-h="1" data-i="3" aria-label="Raise handicap for Player 4">+</button></span><p class="sk-plusnote" id="pl3" aria-live="polite"></p></div></div>
+      <div class="sk-colhead" id="colhead" aria-hidden="true"><span>Name</span><span id="hcp-col">Handicap</span></div>
+      <div id="players"><div class="sk-player"><label class="sr-only" for="pn0">Player 1 name</label><input class="gc-input" id="pn0" data-i="0" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 1" value=""><span class="gc-stepper" role="group" aria-label="Player 1 handicap"><button type="button" data-h="-1" data-i="0" aria-label="Lower handicap for Player 1">−</button><input id="ph0" data-i="0" type="text" autocomplete="off" aria-label="Player 1 handicap (+ for plus)" aria-describedby="pl0" value="0"><button type="button" data-h="1" data-i="0" aria-label="Raise handicap for Player 1">+</button></span><p class="sk-plusnote" id="pl0" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn1">Player 2 name</label><input class="gc-input" id="pn1" data-i="1" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 2" value=""><span class="gc-stepper" role="group" aria-label="Player 2 handicap"><button type="button" data-h="-1" data-i="1" aria-label="Lower handicap for Player 2">−</button><input id="ph1" data-i="1" type="text" autocomplete="off" aria-label="Player 2 handicap (+ for plus)" aria-describedby="pl1" value="0"><button type="button" data-h="1" data-i="1" aria-label="Raise handicap for Player 2">+</button></span><p class="sk-plusnote" id="pl1" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn2">Player 3 name</label><input class="gc-input" id="pn2" data-i="2" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 3" value=""><span class="gc-stepper" role="group" aria-label="Player 3 handicap"><button type="button" data-h="-1" data-i="2" aria-label="Lower handicap for Player 3">−</button><input id="ph2" data-i="2" type="text" autocomplete="off" aria-label="Player 3 handicap (+ for plus)" aria-describedby="pl2" value="0"><button type="button" data-h="1" data-i="2" aria-label="Raise handicap for Player 3">+</button></span><p class="sk-plusnote" id="pl2" aria-live="polite"></p></div><div class="sk-player"><label class="sr-only" for="pn3">Player 4 name</label><input class="gc-input" id="pn3" data-i="3" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Player 4" value=""><span class="gc-stepper" role="group" aria-label="Player 4 handicap"><button type="button" data-h="-1" data-i="3" aria-label="Lower handicap for Player 4">−</button><input id="ph3" data-i="3" type="text" autocomplete="off" aria-label="Player 4 handicap (+ for plus)" aria-describedby="pl3" value="0"><button type="button" data-h="1" data-i="3" aria-label="Raise handicap for Player 4">+</button></span><p class="sk-plusnote" id="pl3" aria-live="polite"></p></div></div>
+      <p class="gc-muted sk-hcphint" id="hcp-hint">Use each player's Course Handicap (US) or Daily Handicap (Australia). Plus handicaps: type +2.</p>
     </div>
     <div class="gc-card sk-pad sk-game">
       <h2 class="sr-only">Game</h2>
@@ -702,11 +717,13 @@ html{scroll-padding-top:60px}
   <a href="/wolf-golf-calculator"><strong>Playing Wolf? →</strong><span>Partner, Lone Wolf or Blind Wolf for 3 to 5 players.</span></a>
   <a href="/nines-calculator"><strong>Playing Nines? →</strong><span>5-3-1 or Split Sixes 4-2-0 for 3 or 4 players.</span></a>
 </div>
+<p class="gc-hcplinks" style="margin-top:var(--s4)">Handicaps: <a href="/daily-handicap" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">Daily Handicap calculator</a> · <a href="/handicap-calculator" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">GA Handicap calculator</a></p> <!-- v21: in-body links to both handicap tools -->
+
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
   <p>Skins has no governing rulebook, so this calculator uses the common club format. Each hole is worth one skin and the lowest score wins it outright. If the lowest score is tied, the skin carries to the next hole. Each skin is worth the stake from every other player.</p>
   <h3>Worked example</h3>
-  <p>Four players play for $5 a skin, net, with full handicaps and carryovers on. Their Daily Handicaps are Alex <span data-ex="play-0">0</span>, Blake <span data-ex="play-1">4</span>, Casey <span data-ex="play-2">8</span> and Drew <span data-ex="play-3">12</span>. Strokes go by stroke index (SI), so Drew gets one stroke on SI 1–12, Casey on SI 1–8 and Blake on SI 1–4.</p>
+  <p>Four players play for $5 a skin, net, with full handicaps and carryovers on. Their handicaps (Course or Daily Handicap) are Alex <span data-ex="play-0">0</span>, Blake <span data-ex="play-1">4</span>, Casey <span data-ex="play-2">8</span> and Drew <span data-ex="play-3">12</span>. Strokes go by stroke index (SI), so Drew gets one stroke on SI 1–12, Casey on SI 1–8 and Blake on SI 1–4.</p>
   <ul class="gc-learn-list">
     <li>Hole 1 (par 4, SI 5): the nets are Alex <span data-ex="h1-net-0">4</span>, Blake <span data-ex="h1-net-1">5</span>, Casey <span data-ex="h1-net-2">3</span> and Drew <span data-ex="h1-net-3">4</span>. Casey wins <span data-ex="h1-value">1</span> skin.</li>
     <li>Holes 2–4: two or more players tie for the low net on each, so <span data-ex="h5-carry">3</span> skins carry.</li>
@@ -729,7 +746,7 @@ html{scroll-padding-top:60px}
   </ul>
   <p>Blake pays Drew $90.00, Casey pays Drew $50.00 and Alex pays Drew $30.00. The balances still add up to $0 and every skin has an owner. Alex lost less because three of the skins are now his, even though he still finishes behind Drew.</p>
   <p>Two things change the answer. Switching carryovers off means a tied hole is simply dead, so fewer skins are won and the balances shrink. Changing the stake scales every payment by the same amount. The calculator recalculates the settle-up the moment you change either one. To share the result, use <strong>Share result</strong> or <strong>Copy link</strong> and the group sees the same payments.</p>
-  <p>Playing net? <a href="/daily-handicap">Work out each player's Daily Handicap first</a>, then <a href="/stableford">count Stableford points from the same round</a>.</p>
+  <p>Playing net? Use each player's Course Handicap or Daily Handicap. In Australia, <a href="/daily-handicap">work out the Daily Handicap</a> first, then <a href="/stableford">count Stableford points from the same round</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>How do carryovers work in a skins game?</h3><p>If two or more players tie for the lowest score on a hole, nobody wins that skin and it carries to the next hole, which is then worth two skins. Carries keep adding up until one player wins a hole outright. You can switch carryovers off under More options.</p></div>
@@ -737,7 +754,7 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>What happens to skins still carried after the 18th?</h3><p>Your group decides before the round. Common choices are that nobody wins them, or that a playoff, such as a chip-off or an extra hole, decides who takes them all. Both are under More options, and the calculator asks for the playoff winner when one is needed.</p></div>
   <div class="gc-faq-item"><h3>How much should a skin be worth?</h3><p>Whatever your group agrees. Remember that each skin is paid by every other player: at $5 a skin in a four-ball, winning one skin collects $15. Small stakes keep it social, and the calculator handles any amount.</p></div>
   <div class="gc-faq-item"><h3>How are skins payouts split?</h3><p>Each player's balance is the stake × (number of players × their skins − total skins won), so the balances always add up to $0. The calculator then lists who pays whom, matching the biggest debts with the biggest winnings so the group needs only a few payments.</p></div>
-  <div class="gc-faq-item"><h3>How are handicap strokes given in net skins?</h3><p>Players get one stroke on each hole whose stroke index is at or below their Daily Handicap, and a second on the hardest holes if it is over 18. A plus handicap gives strokes back from stroke index 18. For 9 holes, use each player's 9-hole Daily Handicap (from the <a href="/daily-handicap">Daily Handicap calculator</a>), not half the 18-hole one.</p></div>
+  <div class="gc-faq-item"><h3>How are handicap strokes given in net skins?</h3><p>Each player gets a stroke where the stroke index is at or below their Course Handicap (Daily Handicap in Australia), and two on the hardest holes above 18. Plus handicaps give strokes back from index 18. For 9 holes, use each player's 9-hole Course or Daily Handicap (in Australia, from the <a href="/daily-handicap">Daily Handicap calculator</a>), not half the 18-hole one.</p></div>
   <div class="gc-faq-item"><h3>Pot or pay each other?</h3><p>Paying each other is the classic way: every skin is worth the stake from each of the other players. With a pot, everyone puts in an equal share of the skins won × the stake, and each winner takes the stake for every skin. Pot amounts are smaller: a quarter of pay-each-other in a four-ball. Choose under More options.</p></div>
   <div class="gc-faq-item"><h3>Can players on different tees play skins together?</h3><p>Yes. Each player gets shots by their own tee's stroke index, and a hole is decided on net score against each player's own par, so a net 6 on a par 5 ties a net 5 on a par 4 (Golf Australia WHS guide, January 2026, section 3(I)). Turn on “Players on different tees” in setup.</p></div>
 <!-- seo:content:end --></section>
@@ -1212,8 +1229,8 @@ function show(screen, focus) {
 
 /* Setup */
 function renderPlayers() {
-  var gross = S.scoring === 'gross', n = S.players.length, nine = isNine(S), lbl = nine ? '9-hole Daily Handicap' : 'daily handicap';
-  $('hcp-col').textContent = nine ? '9-hole Daily Handicap' : 'Daily handicap';
+  var gross = S.scoring === 'gross', n = S.players.length, nine = isNine(S), lbl = nine ? '9-hole handicap' : 'handicap'; // v21: US-neutral (Course Handicap in the US, Daily Handicap in Australia)
+  $('hcp-col').textContent = nine ? '9-hole handicap' : 'Handicap';
   $('players').classList.toggle('nine', nine && !gross);
   $('players').innerHTML = S.players.map(function (p, i) {
     var nm = esc(nameOf(p, i));
@@ -1652,6 +1669,7 @@ else {
   "daily-handicap": ["rangefinder", "scorecard-holder"],
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
