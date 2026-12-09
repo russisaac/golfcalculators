@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>GA Handicap Calculator | Golf Handicap Calculator (AU)</title>
-<meta name="description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
+<title>GA Handicap Calculator Australia | Handicap From Your Scores</title>
+<meta name="description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
 <link rel="canonical" href="https://golfcalculators.com/handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="GA Handicap Calculator | Golf Handicap Calculator (AU)">
-<meta property="og:description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
+<meta property="og:title" content="GA Handicap Calculator Australia | Handicap From Your Scores">
+<meta property="og:description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
 <meta property="og:url" content="https://golfcalculators.com/handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GA Handicap Calculator | Golf Handicap Calculator (AU)">
-<meta name="twitter:description" content="GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.">
+<meta name="twitter:title" content="GA Handicap Calculator Australia | Handicap From Your Scores">
+<meta name="twitter:description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
 <meta name="twitter:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta name="twitter:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -209,6 +209,20 @@ html{scroll-padding-top:60px}
 <style>
   .hi-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
   .hi-lede{color:var(--ink-2);margin:0 0 var(--s3)}
+  /* v21: served quick answer and the "if I shoot" table (plain served HTML: no JS, no layout shift) */
+  .hi-quick{color:var(--ink);margin:0 0 var(--s1)}
+  .hi-fresh{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--s3)}
+  .hi-shoot{margin-top:var(--s6)}
+  .hi-shoot h2{margin:0 0 var(--s2)}
+  .hi-shoot-scroll{margin-top:var(--s3);overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .hi-shoot-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .hi-shoot-tbl th,.hi-shoot-tbl td{padding:var(--s2) 6px;text-align:right;border-bottom:1px solid var(--line)}
+  .hi-shoot-tbl th:first-child{text-align:left}
+  .hi-shoot-tbl thead th{font-size:var(--fs-sm);line-height:1.3;vertical-align:bottom}
+  .hi-shoot-tbl tbody tr:last-child>*{border-bottom:0}
+  @media (max-width:374px){.hi-shoot{padding-left:var(--s3);padding-right:var(--s3)}.hi-shoot-tbl th,.hi-shoot-tbl td{padding-left:2px;padding-right:2px}}
+  .hi-shoot-links{margin-top:var(--s3)}
+  .hi-shoot-links a{display:inline-block;min-height:var(--tap);line-height:var(--tap);font-weight:700}
   .hi-tabs{margin-bottom:var(--s3)}
   .hi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:end} /* v20: "Scratch Rating" wraps at 320/375; the inputs stay in one line */
   .hi-grid .gc-input{padding:0 var(--s2)}
@@ -267,14 +281,22 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/handicap-calculator#app",
    "name": "Golf Handicap Calculator",
    "url": "https://golfcalculators.com/handicap-calculator",
-   "description": "GA Handicap calculator: estimate your WHS Handicap Index from your last 20 rounds, the best 8 of 20 differentials, with a worked example. Free, Australia.",
+   "description": "Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "AUD"
    },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-09",
    "inLanguage": "en"
   },
   {
@@ -304,7 +326,7 @@ html{scroll-padding-top:60px}
      "name": "Is a GA Handicap the same as a Handicap Index?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Golf Australia calls the World Handicap System Handicap Index your GA Handicap. Your Daily Handicap is different: it is the strokes you get on one course and set of tees, worked out from your GA Handicap. Use the Daily Handicap calculator for that."
+      "text": "Yes. Golf Australia calls the World Handicap System Handicap Index your GA Handicap. It is the same number on every course, and your Daily Handicap for each set of tees is worked out from it."
      }
     },
     {
@@ -338,12 +360,29 @@ html{scroll-padding-top:60px}
       "@type": "Answer",
       "text": "A new round lowers it only if its differential beats one that counts by enough to bring the average down. The calculator shows your next round to beat: the highest differential, and roughly the score at your last course, that would lower your estimate."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "What is my handicap if I shoot 90?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a course with Scratch Rating 72 and Slope 125, a 90 is a Score Differential of 16.3, so if your best 8 rounds were all 90s your handicap would be about 16.3. A 100 gives 25.3 and an 80 gives 7.2. Harder courses (higher Slope or Scratch Rating) give lower differentials for the same score."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the GA Handicap the same as a Daily Handicap?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your GA Handicap (Handicap Index) is the same on every course. Your Daily Handicap is the number of strokes you get on a particular set of tees, worked out from your GA Handicap with the Slope, Scratch Rating and Par. Work it out with the Daily Handicap calculator."
+     }
     }
    ]
   },
   {
    "@type": "BreadcrumbList",
    "@id": "https://golfcalculators.com/handicap-calculator#breadcrumb",
+   "name": "Golf Handicap Calculator breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -392,11 +431,14 @@ html{scroll-padding-top:60px}
      v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
      page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
      players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
   var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -419,8 +461,8 @@ html{scroll-padding-top:60px}
   }
   window.gcTrack = function (name, tool, item, store) {
     if (name === 'scramble_calculate') { // v12: {mode} only
-      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
-      gtag('event', name, { mode: item });
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
       return true;
     }
     if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
@@ -457,13 +499,15 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap">Daily Hcp</a>
-    <a href="/scramble-handicap-calculator">Scramble</a>
+    <a href="/handicap-calculator" aria-current="page">Handicap</a>
   </nav>
 </div></header>
 <main class="gc-main gc-wide">
 <div class="gc-card hi-shared" id="hi-shared" role="status"><h2 style="margin:0">Shared Handicap estimate</h2><p class="gc-muted" style="margin-top:var(--s1)">Read-only, from the rounds the sender entered.</p>
   <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="hi-own" style="margin-top:var(--s3)">Work out your own</button></div>
-<div class="hi-title"><h1 id="hi-h">Golf handicap calculator</h1><button type="button" class="gc-btn gc-btn-ghost hi-own" id="btn-example">Load example</button></div>
+<div class="hi-title"><h1 id="hi-h">GA Handicap calculator (WHS Handicap Index)</h1><button type="button" class="gc-btn gc-btn-ghost hi-own" id="btn-example">Load example</button></div>
+<p class="hi-quick hi-own" id="hi-quick">Your GA Handicap is the average of your best 8 Score Differentials from your last 20 rounds. Score Differential = (adjusted gross score − Scratch Rating − PCC) × 113 ÷ Slope. With fewer than 20 rounds, a smaller number of differentials is used (table below).</p>
+<p class="hi-fresh hi-own" id="hi-fresh">Checked against Golf Australia's WHS reference guide (January 2026 edition, section 3). Updated December 2026.</p>
 <p class="hi-lede hi-own">Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds.</p>
 
 <section class="gc-card hi-own" id="entry" aria-labelledby="entry-h">
@@ -521,6 +565,31 @@ html{scroll-padding-top:60px}
   <a href="/match-play-handicap-calculator"><strong>Match play strokes →</strong><span>Who gets how many strokes, on which holes: singles, four-ball, foursomes.</span></a>
 </div>
 
+<section class="gc-card hi-shoot" id="if-i-shoot" aria-labelledby="if-i-shoot-h">
+  <h2 id="if-i-shoot-h">What is my handicap if I shoot 80, 90 or 100?</h2>
+  <p class="gc-muted">If your counting rounds were all the same score on a course with Scratch Rating 72, Slope 125 and Par 72 (PCC 0), this is the handicap you'd end up with. Real handicaps average your best 8 of 20 differentials, so use the calculator above with your own scores.</p>
+  <div class="hi-shoot-scroll" role="region" aria-label="Handicap by score table, scrolls" tabindex="0">
+    <table class="hi-shoot-tbl">
+      <caption class="sr-only">Score Differential, GA Handicap and men's Daily Handicap for one repeated score, on Scratch Rating 72, Slope 125, Par 72, PCC 0</caption>
+      <thead><tr><th scope="col">Score</th><th scope="col">Score Differential</th><th scope="col">Handicap (GA / Handicap Index)</th><th scope="col">Daily Handicap at these tees (men)</th></tr></thead>
+      <tbody id="hi-shoot-body"><!-- hi:table:start -->
+          <tr><th scope="row">75</th><td>2.7</td><td>2.7</td><td>3</td></tr>
+          <tr><th scope="row">80</th><td>7.2</td><td>7.2</td><td>7</td></tr>
+          <tr><th scope="row">85</th><td>11.8</td><td>11.8</td><td>12</td></tr>
+          <tr><th scope="row">90</th><td>16.3</td><td>16.3</td><td>17</td></tr>
+          <tr><th scope="row">95</th><td>20.8</td><td>20.8</td><td>21</td></tr>
+          <tr><th scope="row">100</th><td>25.3</td><td>25.3</td><td>26</td></tr>
+          <tr><th scope="row">104</th><td>28.9</td><td>28.9</td><td>30</td></tr>
+          <tr><th scope="row">105</th><td>29.8</td><td>29.8</td><td>31</td></tr>
+          <tr><th scope="row">110</th><td>34.4</td><td>34.4</td><td>35</td></tr>
+          <tr><th scope="row">115</th><td>38.9</td><td>38.9</td><td>40</td></tr>
+          <tr><th scope="row">120</th><td>43.4</td><td>43.4</td><td>45</td></tr>
+          <!-- hi:table:end --></tbody>
+    </table>
+  </div>
+  <p class="hi-shoot-links">Use these in a game: <a href="/daily-handicap">Daily Handicap for today's tees →</a> · <a href="/stableford">Stableford →</a> · <a href="/skins">Skins →</a></p>
+</section>
+
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
   <p>Each round becomes a Gross Differential: (adjusted gross score − Scratch Rating − PCC) × 113 ÷ Slope Rating, rounded to one decimal place. Your GA Handicap (the World Handicap System Handicap Index) is the average of the lowest 8 of your most recent 20 differentials, rounded to one decimal place. With fewer than 20 rounds, a smaller number counts:</p>
@@ -545,15 +614,25 @@ html{scroll-padding-top:60px}
   <p>The other 12 differentials, from 15.5 up to 22.5, do not count today. When round 21 is added, the oldest round drops out and the best 8 of the newest 20 are worked out again. The GA Handicap estimate for this player is <strong>13.1</strong>.</p>
   <p class="gc-learn-src" id="rules-source">Rules source: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 3(B) Gross Differential, section 3(C) and section 3(D) the GA Handicap calculation, section 3(E) rounding and the 54.0 limit; <a href="https://www.randa.org/roh/the-rules-of-handicapping/rule-5" rel="noopener">R&amp;A Rules of Handicapping, Rule 5</a>. This is an estimate: Golf Australia calculates your official GA Handicap.</p>
   <p>Got your GA Handicap? <a href="/daily-handicap">Work out your Daily Handicap for today's tees</a>, then <a href="/stableford">count your Stableford points for the round</a>. Playing a team game? <a href="/scramble-handicap-calculator">Work out a scramble or Ambrose team handicap</a>, <a href="/match-play-handicap-calculator">see match play strokes</a> or <a href="/nassau-calculator">score a Nassau</a>.</p>
+  <h2 id="hi-games-h">Play a game with your GA Handicap</h2>
+  <div class="gc-next hi-games">
+    <a href="/skins"><strong>Skins →</strong><span>Net skins by stroke index, and who pays whom.</span></a>
+    <a href="/4bbb-handicap-calculator"><strong>4BBB →</strong><span>Four-ball allowances at 85% or 90% of each Daily Handicap.</span></a>
+    <a href="/ambrose-handicap-calculator"><strong>Ambrose →</strong><span>Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8.</span></a>
+    <a href="/wolf-golf-calculator"><strong>Wolf →</strong><span>Wolf for 3, 4 or 5 players, net or gross.</span></a>
+  </div>
+  <p class="hi-more-games">More games: <a href="/las-vegas-golf-calculator">Las Vegas</a> · <a href="/nines-calculator">Nines and Split Sixes</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>How is a golf handicap calculated?</h3><p>Each round becomes a Gross Differential: (adjusted gross score − Scratch Rating − PCC) × 113 ÷ Slope Rating, to one decimal place. Your GA Handicap is the average of the lowest 8 of your most recent 20 differentials, rounded to one decimal place (Golf Australia WHS guide, January 2026, section 3(B) and section 3(C)).</p></div>
   <div class="gc-faq-item"><h3>What if I have fewer than 20 rounds?</h3><p>You need at least 3. With 3 rounds the lowest counts, minus 2.0; with 4, the lowest minus 1.0; with 5, the lowest; with 6, the lowest 2 averaged, minus 1.0. Then the number counted grows: 2 at 7, 3 at 9, 4 at 12, 5 at 15, 6 at 17, 7 at 19, 8 at 20 (section 3(D)).</p></div>
-  <div class="gc-faq-item"><h3>Is a GA Handicap the same as a Handicap Index?</h3><p>Yes. Golf Australia calls the World Handicap System Handicap Index your GA Handicap. Your Daily Handicap is different: it is the strokes you get on one course and set of tees, worked out from your GA Handicap. Use the <a href="/daily-handicap">Daily Handicap calculator</a> for that.</p></div>
+  <div class="gc-faq-item"><h3>Is a GA Handicap the same as a Handicap Index?</h3><p>Yes. Golf Australia calls the World Handicap System Handicap Index your GA Handicap. It is the same number on every course, and your Daily Handicap for each set of tees is worked out from it.</p></div>
   <div class="gc-faq-item"><h3>What is an adjusted gross score?</h3><p>Your gross score with each hole capped at net double bogey: par plus 2 plus any strokes you get on that hole. If you played Stableford, it is Par + Daily Handicap + (36 − your points), which is how Golf Australia works it out (section 3(B)).</p></div>
   <div class="gc-faq-item"><h3>Why might my official GA Handicap differ?</h3><p>Golf Australia also applies the soft and hard caps on how far it can rise above your Low GA Handicap, exceptional score reductions, the daily PCC and 9-hole score combining. This calculator uses only the rounds you enter, so check the Golf Australia app for your official figure.</p></div>
   <div class="gc-faq-item"><h3>What is the highest handicap?</h3><p>54.0. Any calculation above that is capped at 54.0 (Golf Australia WHS guide, section 3(E); Rules of Handicapping, Rule 5.3). There is no lower limit: a result below zero is a plus handicap, written with a plus sign, such as +1.2.</p></div>
   <div class="gc-faq-item"><h3>How do I lower my handicap?</h3><p>A new round lowers it only if its differential beats one that counts by enough to bring the average down. The calculator shows your next round to beat: the highest differential, and roughly the score at your last course, that would lower your estimate.</p></div>
+  <div class="gc-faq-item"><h3>What is my handicap if I shoot 90?</h3><p>On a course with Scratch Rating 72 and Slope 125, a 90 is a Score Differential of 16.3, so if your best 8 rounds were all 90s your handicap would be about 16.3. A 100 gives 25.3 and an 80 gives 7.2. Harder courses (higher Slope or Scratch Rating) give lower differentials for the same score.</p></div>
+  <div class="gc-faq-item"><h3>Is the GA Handicap the same as a Daily Handicap?</h3><p>No. Your GA Handicap (Handicap Index) is the same on every course. Your Daily Handicap is the number of strokes you get on a particular set of tees, worked out from your GA Handicap with the Slope, Scratch Rating and Par. Work it out with the <a href="/daily-handicap">Daily Handicap calculator</a>.</p></div>
 <!-- seo:content:end --></section>
 </main>
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
@@ -750,6 +829,7 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
   "daily-handicap": ["rangefinder", "scorecard-holder"],
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],

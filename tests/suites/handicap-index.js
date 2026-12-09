@@ -95,7 +95,7 @@ for(const [q,w] of [['ga=14.4','14.4'],['ga=%2B2.5','+2.5'],['ga=+2.5','+2.5'],[
  const q=boot(F,{url:'https://handicap--golfcalculators.netlify.app/handicap-calculator'});q.$('paste').value='1 2 3';fire(q,'btn-paste');ok('drafts/previews send nothing',!(q.w.dataLayer||[]).length);
  // static page checks
  const src=fs.readFileSync(F,'utf8'),d=new JSDOM(src).window.document,norm=s=>String(s||'').replace(/\s+/g,' ').trim();
- ok('title keeps the primary query "golf handicap calculator", ≤ 60 chars',/golf handicap calculator/i.test(d.title)&&d.title.length<=60,d.title);
+ ok('title leads with "GA Handicap Calculator" (v21 spec; was "golf handicap calculator"), ≤ 60 chars',/^GA Handicap Calculator/.test(d.title)&&d.title.length<=60,d.title);
  ok('no input[type=number]; every text input has inputmode',!d.querySelector('input[type=number]')&&[...d.querySelectorAll('input[type=text],textarea')].every(i=>i.getAttribute('inputmode')));
  ok('every input has a label',[...d.querySelectorAll('input:not([type=radio]):not([type=hidden]),textarea')].every(i=>d.querySelector(`label[for="${i.id}"]`)||i.getAttribute('aria-label')||i.closest('label')));
  ok('shared gc.css inlined byte-identical; shared header nav links the three calculators',(d.querySelector('style[data-src="/gc.css"]')||{}).textContent===fs.readFileSync(path.join(SITE,'gc.css'),'utf8')&&['/skins','/stableford','/daily-handicap'].every(u=>d.querySelector(`header nav.gc-nav a[href="${u}"]`)));
@@ -103,7 +103,7 @@ for(const [q,w] of [['ga=14.4','14.4'],['ga=%2B2.5','+2.5'],['ga=+2.5','+2.5'],[
  const by=t=>((g||{})['@graph']||[]).find(n=>n['@type']===t);
  ok('one JSON-LD block: WebApplication + FAQPage + BreadcrumbList',lds.length===1&&!!by('WebApplication')&&!!by('FAQPage')&&!!by('BreadcrumbList')&&by('WebApplication').url===URLP);
  const vis=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]),ld=(by('FAQPage').mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer.text)]);
- ok('FAQ: 5–7 questions, JSON-LD = visible text, each answer ≤ 60 words',vis.length>=5&&vis.length<=7&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([,a])=>a.split(' ').length<=60),String(vis.length));
+ ok('FAQ: 5–9 questions (v21: 9), JSON-LD = visible text, each answer ≤ 60 words',vis.length>=5&&vis.length<=9&&JSON.stringify(vis)===JSON.stringify(ld)&&vis.every(([,a])=>a.split(' ').length<=60),String(vis.length));
  ok('GA wording: "estimate" and "Golf Australia calculates your official GA Handicap" near the result',/estimate/i.test(d.getElementById('result').textContent)&&/Golf Australia calculates your official GA Handicap/.test(d.getElementById('result').textContent));
  const src2=d.getElementById('rules-source');ok('rules source cites the GA WHS guide (Edition January 2026, section 3(B)–(E)) and the Rules of Handicapping, with links',/Edition January 2026/.test(src2.textContent)&&/section 3\(B\)/.test(src2.textContent)&&!!src2.querySelector('a[href*="static.golf.com.au"]')&&!!src2.querySelector('a[href*="randa.org/roh"]'));
  ok('next-step links: Daily Handicap and Stableford',!!d.querySelector('.gc-next a[href="/daily-handicap"]')&&!!d.querySelector('.gc-next a[href="/stableford"]'));

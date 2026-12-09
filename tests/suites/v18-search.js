@@ -14,13 +14,13 @@ const radio=(h,name,v)=>{const r=h.d.querySelector(`input[name=${name}][value="$
 const txt=e=>e?norm(e.textContent):'';
 const CONTENT=require(path.join(SITE,'tools/seo/content.js'));
 const T3={
- 'scramble-handicap-calculator':{title:'Scramble Handicap Calculator | Texas Scramble & Ambrose',tl:55,meta:'Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.',ml:134,
+ 'scramble-handicap-calculator':{title:'Scramble Handicap Calculator | Texas Scramble USGA %',tl:52,meta:'Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.',ml:148, // v21 retitle
   faq:['How do you calculate a Texas scramble handicap?','How do you work out a 4-person scramble handicap?','What is a 2-man or 4-man Texas scramble handicap?','How is an Ambrose handicap calculated?','What is the difference between Ambrose and a Texas scramble?','Does Golf Australia use ÷ 8 for Ambrose?']},
  'match-play-handicap-calculator':{title:'Match Play Handicap Calculator | Four-Ball & Foursomes',tl:54,meta:'Who gets how many strokes, and on which holes: singles 100%, four-ball (4BBB) 90% of the difference (2024), foursomes 50%. Stroke table included.',ml:145,
   faq:['How do four-ball (4BBB) match play handicaps work since 2024?','How are foursomes match play strokes worked out?','How many strokes do you get in match play?']},
  'nassau-calculator':{title:'Nassau Golf Calculator | Presses & Who Pays Whom',tl:48,meta:'Score a Nassau hole by hole: front, back and overall, automatic 2-down presses, 1v1 or 2v2 better ball, then who pays whom in the fewest payments.',ml:146,
   faq:['What is a Nassau in golf?','How does a 2-down automatic press work?','Can you press a press?','What is the difference between 1 v 1 and 2 v 2 better ball?','Who pays whom in a Nassau?']}};
-const DHMETA='Daily Handicap calculator and printable chart for Australian golfers. Golf Australia formula: (GA Handicap × Slope ÷ 113 + Scratch Rating − Par) × 0.93.';
+const DHMETA='Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.'; // v21 PO text (144; was the v18 152-char meta)
 (async()=>{
 // ---- (a) exact titles and metas, one <h1>, FAQ headings, word counts ----
 for(const [p,E] of Object.entries(T3)){
@@ -59,8 +59,8 @@ ok('match play AU FAQ keeps the PO wording apart from the section citation',/Gol
   for(const t of all){if('/'+p===t)continue;ok(`${p}: links to ${t} with descriptive text`,l.some(([h,x])=>h===t&&x.length>=6),l.filter(([h])=>h===t).map(x=>x[1]).join('|'));}}}
 // ---- (d) copy: Scratch Rating in the Daily Handicap formula, no "§" anywhere served ----
 {const dh=rd('daily-handicap.html'),ix=rd('index.html');
- ok('DH meta is exactly the spec text (152 chars), and og/twitter/JSON-LD quote it',un((dh.match(/<meta name="description" content="([^"]*)"/)||[])[1])===DHMETA&&DHMETA.length===152&&un((dh.match(/og:description" content="([^"]*)"/)||[])[1])===DHMETA&&un((dh.match(/twitter:description" content="([^"]*)"/)||[])[1])===DHMETA&&dh.includes('"description": "'+DHMETA+'"'));
- ok('DH visible formula and note say Scratch Rating − Par; no "(Scratch − Par)" or "+ Scratch − Par" anywhere',/\(Scratch Rating − Par\)\) × 0\.93 × Consistency Factor/.test(dh)&&!/Scratch − Par/.test(dh)&&!/Scratch − Par/.test(ix));
+ ok('DH meta is exactly the spec text (v21: 144 chars), and og/twitter/JSON-LD quote it',un((dh.match(/<meta name="description" content="([^"]*)"/)||[])[1])===DHMETA&&DHMETA.length===144&&un((dh.match(/og:description" content="([^"]*)"/)||[])[1])===DHMETA&&un((dh.match(/twitter:description" content="([^"]*)"/)||[])[1])===DHMETA&&dh.includes('"description": "'+DHMETA+'"'));
+ ok('DH visible formula and note say Scratch Rating − Par; no "(Scratch − Par)" or "+ Scratch − Par" anywhere',/\(Scratch Rating − Par\)\) × 0\.93 × Consistency Factor/.test(dh)&&!/Scratch − Par/.test(dh.split(DHMETA).join(''))&&!/Scratch − Par/.test(ix)); // v21: the PO's meta (pinned verbatim) is the one place it may appear
  const d=new JSDOM(dh).window.document;ok('DH rendered formula lines all say Scratch Rating',[...d.querySelectorAll('.dh-note,#how-h ~ p')].filter(e=>/[Ff]ormula/.test(e.textContent)&&/× 0\.93/.test(e.textContent)&&/Par/.test(e.textContent)).every(e=>/Scratch Rating − Par/.test(e.textContent)));
  const hw=new JSDOM(ix).window.document.getElementById('how-we-calculate');
  ok('home #how-we-calculate formula says (Scratch Rating − Par) and cites section 3(H)',!!hw&&/\(Scratch Rating − Par\)\) × 0\.93 × Consistency Factor/.test(hw.textContent)&&/section 3\(H\)/.test(hw.textContent));

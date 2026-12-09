@@ -123,7 +123,7 @@ for(const [label,obj] of [['stake 0',{v:1,nm:['a','b','c','d'],hl:18,st:0,fl:1,c
  const png=fs.readFileSync(path.join(SITE,'og/las-vegas-golf-calculator.png'));
  ok('og PNG 1200×630 under 300 KB',png.slice(1,4).toString()==='PNG'&&png.readUInt32BE(16)===1200&&png.readUInt32BE(20)===630&&png.length<300*1024,png.length+' bytes');
  const nav=[...d.querySelectorAll('.gc-nav a')].map(a=>a.getAttribute('href')).join();
- ok('4-link header unchanged',nav==='/skins,/stableford,/daily-handicap,/scramble-handicap-calculator',nav);
+ ok('4-link header (v21: Handicap replaced Scramble)',nav==='/skins,/stableford,/daily-handicap,/handicap-calculator',nav);
  ok('data-gc vegas-v1; one .gc-r-grid with one .gc-r-side',d.body.getAttribute('data-gc')==='vegas-v1'&&d.querySelectorAll('.gc-r-grid').length===1&&d.querySelectorAll('.gc-r-side').length===1);
  ok('social-scoring sentence in the footer',/These tools are for social scoring, not for submitting an official handicap score\./.test(d.querySelector('.gc-footer-social').textContent));
  ok('signup posts tool "vegas" and keeps the teaser',[...d.querySelectorAll('input[name=tool]')].every(i=>i.value==='vegas')&&/Wolf, Las Vegas and Nines\. One email a month, max\./.test(d.getElementById('gc-nl-card').textContent));

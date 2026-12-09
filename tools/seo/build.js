@@ -9,15 +9,25 @@
 // usage: node tools/seo/build.js [--check]   (--check: exit 1 if any page would change)
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..');
-const pages=require('../og-images/pages.json');const C=require('./content.js');
+const pages=require('../og-images/pages.json');const C=require('./content.js');const T=require('../tables/tables.js'); // v21: served lookup tables
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const escText=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const between=(s,tag,body)=>{const a=`<!-- seo:${tag}:start -->`,b=`<!-- seo:${tag}:end -->`;const i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<i)throw new Error('missing markers '+tag);return s.slice(0,i+a.length)+body+s.slice(j);};
+const between=(s,tag,body,ns='seo')=>{const a=`<!-- ${ns}:${tag}:start -->`,b=`<!-- ${ns}:${tag}:end -->`;const i=s.indexOf(a),j=s.indexOf(b);if(i<0||j<i)throw new Error('missing markers '+tag);return s.slice(0,i+a.length)+body+s.slice(j);};
 const setMeta=(s,re,val,label)=>{if(!re.test(s))throw new Error('missing '+label);return s.replace(re,(m,p1,_v,p3)=>p1+esc(val)+p3);};
 // An FAQ entry may be [question, answer, {text, href}]: the first occurrence of `text` in the
 // visible answer becomes a link; JSON-LD keeps the same plain text.
 const faqAnswer=(a,ln)=>{if(!ln)return escText(a);const i=a.indexOf(ln.text);if(i<0)throw new Error('FAQ link text not in answer: '+ln.text);
   return escText(a.slice(0,i))+`<a href="${esc(ln.href)}">${escText(ln.text)}</a>`+escText(a.slice(i+ln.text.length));};
+// v21: WebApplication dateModified = the page's sitemap lastmod: the Sydney date of the last commit that touched the file
+// whose subject doesn't start "inline sync:" (today if the file has uncommitted changes), as prs/v15-sitemap.py and
+// tests/suites/v12-anchors.js work it out. Without git, the page keeps the date it already has.
+const {execFileSync}=require('child_process');
+const sydToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function lastmod(file,cur){try{const env={...process.env,TZ:'Australia/Sydney'},g=(...a)=>execFileSync('git',a,{cwd:ROOT,env,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
+  if(g('status','--porcelain','--',file))return sydToday();
+  const row=g('log','--format=%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).find(([d,sub])=>d&&!String(sub).startsWith('inline sync:'));
+  return row?row[0]:(cur||sydToday());}catch(e){return cur||sydToday();}}
+const PUBLISHER={'@type':'Organization','name':'Golf Calculators','url':'https://golfcalculators.com/'};
 let changed=0;
 for(const p of pages){
   const f=path.join(ROOT,p.file);let s=fs.readFileSync(f,'utf8');const before=s;
@@ -34,12 +44,16 @@ for(const p of pages){
     const faqHtml=`\n  <h2 id="faq-h">Frequently asked questions</h2>\n`+c.faq.map(([q,a,ln])=>`  <div class="gc-faq-item"><h3>${escText(q)}</h3><p>${faqAnswer(a,ln)}</p></div>`).join('\n')+'\n';
     s=between(s,'content',c.how+'\n'+faqHtml);
     const lang=(s.match(/<html lang="([^"]+)"/)||[])[1]||'en'; // v11: JSON-LD inLanguage = the page's own html lang
+    const dm=lastmod(p.file,(s.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)||[])[1]);
     const ld={'@context':'https://schema.org','@graph':[
-      {'@type':'WebApplication','@id':p.url+'#app','name':c.name,'url':p.url,'description':p.ogDescription,'applicationCategory':'SportsApplication','operatingSystem':'Any','offers':{'@type':'Offer','price':0,'priceCurrency':'AUD'},'inLanguage':lang},
+      {'@type':'WebApplication','@id':p.url+'#app','name':c.name,'url':p.url,'description':p.ogDescription,'applicationCategory':'SportsApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript','isAccessibleForFree':true,'offers':{'@type':'Offer','price':0,'priceCurrency':'AUD'},'publisher':PUBLISHER,'dateModified':dm,'inLanguage':lang},
       {'@type':'FAQPage','@id':p.url+'#faq','url':p.url,'inLanguage':lang,'mainEntity':c.faq.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))},
-      {'@type':'BreadcrumbList','@id':p.url+'#breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://golfcalculators.com/'},{'@type':'ListItem','position':2,'name':c.name,'item':p.url}]}]};
+      {'@type':'BreadcrumbList','@id':p.url+'#breadcrumb','name':c.name+' breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://golfcalculators.com/'},{'@type':'ListItem','position':2,'name':c.name,'item':p.url}]}]};
     s=between(s,'jsonld',`\n<script type="application/ld+json">\n${JSON.stringify(ld,null,1).replace(/</g,'\\u003c')}\n</script>\n`);
   }
+  // v21: the served Daily Handicap chart and the "if I shoot" table, rows generated from the pages' own functions
+  if(p.page==='daily-handicap'&&s.includes('<!-- dh:table:start -->'))s=between(s,'table',T.dhTbody(),'dh');
+  if(p.page==='handicap-calculator'&&s.includes('<!-- hi:table:start -->'))s=between(s,'table',T.hiTbody(),'hi');
   if(s!==before){changed++;if(!process.argv.includes('--check'))fs.writeFileSync(f,s);console.log((process.argv.includes('--check')?'would update ':'updated ')+p.file);}
 }
 if(process.argv.includes('--check')&&changed){console.error('pages are out of date: run node tools/seo/build.js');process.exit(1);}

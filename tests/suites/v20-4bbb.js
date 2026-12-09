@@ -140,29 +140,31 @@ for(const [n,hs,st,mt] of FX){const a=ui(hs,'stroke'),b=ui(hs,'match');ok(`${n} 
  ok('Appendix C links the USGA page; GA guide cited',!!d.querySelector('#learn a[href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm"]')&&/WHS Official reference guide for Australian administrators/.test(learn));
  const ld=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent),faqLd=ld['@graph'].find(x=>x['@type']==='FAQPage');
  ok('JSON-LD FAQ = visible FAQ',faqLd&&faqLd.mainEntity.length===7&&faqLd.mainEntity.every((q,i)=>norm(q.name)===txt(faqs[i].querySelector('h3'))&&norm(q.acceptedAnswer.text)===txt(faqs[i].querySelector('p'))));
- ok('/4bbb-handicap-calculator.html redirects 301!; sitemap lists it (14 URLs)',/^\/4bbb-handicap-calculator\.html \/4bbb-handicap-calculator 301!$/m.test(rd('_redirects'))&&rd('sitemap.xml').includes('<loc>https://golfcalculators.com/4bbb-handicap-calculator</loc>')&&(rd('sitemap.xml').match(/<loc>/g)||[]).length===14);
+ ok('/4bbb-handicap-calculator.html redirects 301!; sitemap lists it (14 URLs; v21: 15 with Ambrose)',/^\/4bbb-handicap-calculator\.html \/4bbb-handicap-calculator 301!$/m.test(rd('_redirects'))&&rd('sitemap.xml').includes('<loc>https://golfcalculators.com/4bbb-handicap-calculator</loc>')&&[14,15].includes((rd('sitemap.xml').match(/<loc>/g)||[]).length));
  const aff=JSON.parse(rd('affiliates.json'));ok('affiliates.json tool "fourbbb": scorecard-holder, golf-balls, rangefinder',(aff.tools.fourbbb||[]).join()==='scorecard-holder,golf-balls,rangefinder');
  ok('privacy lists the event with only the number of players; Last updated 7 December 2026',/when 4BBB handicaps are worked out \(with only the number of players: 4\)/.test(rd('privacy.html'))&&/Last updated 7 December 2026/.test(rd('privacy.html')));
  ok('feedback offers the page (option and PAGES)',/<option value="4bbb-handicap-calculator">4BBB handicap calculator<\/option>/.test(rd('feedback.html'))&&/'4bbb-handicap-calculator'/.test(rd('feedback.html')));
  ok('no webfont, no script src, weights 400/700',!/@font-face|fonts\.g/.test(src)&&![...d.querySelectorAll('script[src]')].length&&!/font-weight:\s*(500|600|750|800|900)\b/.test(src));}
 // ---- 9. home and cross-links ----
 {const hd=new JSDOM(rd('index.html')).window.document,cards=[...hd.querySelectorAll('.lp-cards a')],i=cards.findIndex(a=>a.getAttribute('href')==='/4bbb-handicap-calculator');
- ok('home: 10 tiles; 4BBB directly after Match Play Strokes, 32×32 SVG',cards.length===10&&i>0&&cards[i-1].getAttribute('href')==='/match-play-handicap-calculator'&&!!cards[i].querySelector('svg.lp-ic[width="32"][height="32"]'));
+ const V21=fs.existsSync(path.join(SITE,'ambrose-handicap-calculator.html')); // v21: + the Ambrose tile (11)
+ ok('home: 10 tiles (v21: 11); 4BBB directly after Match Play Strokes, 32×32 SVG',cards.length===(V21?11:10)&&i>0&&cards[i-1].getAttribute('href')==='/match-play-handicap-calculator'&&!!cards[i].querySelector('svg.lp-ic[width="32"][height="32"]'));
  const h=mk();h.$('btn-example').click();const want='Stableford: '+h.w.GC4BBB.calc(h.w.GC4BBBUI.state()).res.al.ph.join(', ');
  ok('home tile sample equals the Load example result ("Stableford: 9, 12, 16, 23")',txt(cards[i]&&cards[i].querySelector('.lp-eg'))===want&&want==='Stableford: 9, 12, 16, 23');
  ok('home tile copy',txt(cards[i].querySelector('strong'))==='4BBB Handicaps →'&&txt(cards[i].querySelector('span'))==='Four-ball Stableford, stroke and match play allowances, with strokes by hole.');
  ok('home: the last tile spans the row at ≥900px',/\.lp-cards a:last-child:nth-child\(3n\+1\)\{grid-column:1\/-1\}/.test(rd('index.html')));
- const E='Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.',m=(a,k)=>(hd.querySelector(`meta[${a}="${k}"]`)||{}).content;
- ok('home meta, og and twitter descriptions say Eleven (143)',m('name','description')===E&&E.length===143&&m('property','og:description')===E&&m('name','twitter:description')===E);
+ const E=V21?'Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.':'Eleven free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Handicap Index and Daily Handicap.',m=(a,k)=>(hd.querySelector(`meta[${a}="${k}"]`)||{}).content;
+ ok('home meta, og and twitter descriptions say Eleven (143) (v21: Twelve, 152)',m('name','description')===E&&E.length===(V21?152:143)&&m('property','og:description')===E&&m('name','twitter:description')===E);
  ok('no "Ten"/"ten calculators" left in home meta or alt',![...hd.querySelectorAll('meta')].some(x=>/\bTen\b|\bten golf/.test(x.content||'')));
  const pj=JSON.parse(rd('tools/og-images/pages.json')),hp=pj.find(p=>p.page==='home'),dp=pj.find(p=>p.page==='daily-handicap');
- ok('pages.json home value/alt say Eleven / eleven',hp.value==='Eleven calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.'&&hp.alt==='Golf Calculators: eleven golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com');
+ const N=V21?['Twelve','twelve']:['Eleven','eleven'];
+ ok('pages.json home value/alt say Eleven / eleven (v21: Twelve / twelve)',hp.value===N[0]+' calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.'&&hp.alt==='Golf Calculators: '+N[1]+' golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com');
  const mp=new JSDOM(rd('match-play-handicap-calculator.html')).window.document;
  ok('match play: 4th Related card to 4BBB',[...mp.querySelectorAll('.gc-next a')].length===4&&txt(mp.querySelector('.gc-next a[href="/4bbb-handicap-calculator"]'))==='4BBB handicap →Playing 4BBB? Allowances for four-ball Stableford, stroke and match play from Daily Handicaps.');
  const sf=new JSDOM(rd('stableford.html')).window.document;ok('stableford: second card in #setup-next',sf.querySelectorAll('#setup-next a.next-card').length===2&&!!sf.querySelector('#setup-next a.next-card[href="/4bbb-handicap-calculator"]'));
  const dh=new JSDOM(rd('daily-handicap.html')).window.document,mc=dh.querySelector('a.next-card[href="/match-play-handicap-calculator"]');
  ok('daily handicap: 4BBB card under the match-play card; match-play card no longer says "not Daily Handicaps"',!!mc&&mc.nextElementSibling&&mc.nextElementSibling.getAttribute('href')==='/4bbb-handicap-calculator'&&txt(mc.querySelector('span'))==='Singles, four-ball or foursomes: who gets how many strokes. In Australia, start from the Daily Handicap.'&&!/not Daily Handicaps/.test(rd('daily-handicap.html')));
- ok('header nav unchanged on the new page (Skins / Stableford / Daily Hcp / Scramble)',[...new JSDOM(src).window.document.querySelectorAll('.gc-nav a')].map(txt).join('/')==='Skins/Stableford/Daily Hcp/Scramble');}
+ ok('header nav on the 4BBB page (v21: Skins / Stableford / Daily Hcp / Handicap)',[...new JSDOM(src).window.document.querySelectorAll('.gc-nav a')].map(txt).join('/')==='Skins/Stableford/Daily Hcp/Handicap');}
 // ---- 10. B1: served default help text on Las Vegas and Nines ----
 {const lvs=rd('las-vegas-golf-calculator.html'),nns=rd('nines-calculator.html');
  const lv=new JSDOM(lvs).window.document,nn=new JSDOM(nns).window.document;
@@ -175,7 +177,8 @@ for(const [n,hs,st,mt] of FX){const a=ui(hs,'stroke'),b=ui(hs,'match');ok(`${n} 
  ok('4BBB #entry: served hidden state = rendered default',same(new JSDOM(src).window.document,mk().d,'#entry'));}
 // ---- 11. B2: no bare "Scratch" in served HTML ----
 {const files=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')),bad=[];
- for(const n of files){const s=rd(n).replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g,' ').replace(/<style[^>]*>[\s\S]*?<\/style>/g,' ');
+ const PIN='(GA × Slope ÷ 113 + Scratch − Par) × 0.93.'; // v21: the PO-pinned DH meta (builder-msg-v21 §1.1) is the one allowed short form
+ for(const n of files){const s=rd(n).split(PIN).join(' ').replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g,' ').replace(/<style[^>]*>[\s\S]*?<\/style>/g,' ');
   const vis=s.replace(/<(?!meta)[^>]*>/g,' ');
   for(const m of vis.matchAll(/Scratch(?! Rating| and Slope Ratings)/g))bad.push(n+': '+vis.slice(m.index-20,m.index+30));
   const vis2=vis.replace(/<meta[^>]*content="([^"]*)"[^>]*>/g,' $1 ').replace(/<meta[^>]*>/g,' ');

@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Scramble Handicap Calculator | Texas Scramble &amp; Ambrose</title>
-<meta name="description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
+<title>Scramble Handicap Calculator | Texas Scramble USGA %</title>
+<meta name="description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
 <link rel="canonical" href="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Scramble Handicap Calculator | Texas Scramble &amp; Ambrose">
-<meta property="og:description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
+<meta property="og:title" content="Scramble Handicap Calculator | Texas Scramble USGA %">
+<meta property="og:description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
 <meta property="og:url" content="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scramble Handicap Calculator | Texas Scramble &amp; Ambrose">
-<meta name="twitter:description" content="Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.">
+<meta name="twitter:title" content="Scramble Handicap Calculator | Texas Scramble USGA %">
+<meta name="twitter:description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta name="twitter:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -223,6 +223,7 @@ html{scroll-padding-top:60px}
   .sc-help{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--muted)}
   .sc-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
   .sc-err:empty{display:none}
+  .sc-amb a{display:inline-block;min-height:var(--tap);line-height:var(--tap);font-weight:700} /* v21: served link to the Ambrose page, 44px tall */
   .sc-hero .gc-big{font-size:var(--fs-xl)}
   .sc-break{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:1px solid rgba(255,255,255,.3)}
   .sc-break li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s2);align-items:baseline;padding:var(--s2) 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:var(--fs-sm)}
@@ -266,14 +267,22 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/scramble-handicap-calculator#app",
    "name": "Scramble Handicap Calculator",
    "url": "https://golfcalculators.com/scramble-handicap-calculator",
-   "description": "Team handicap for a Texas scramble or Ambrose: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or Ambrose ÷ 8, with the working shown.",
+   "description": "Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "AUD"
    },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-09",
    "inLanguage": "en"
   },
   {
@@ -311,7 +320,7 @@ html{scroll-padding-top:60px}
      "name": "How is an Ambrose handicap calculated?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose in the calculator."
+      "text": "The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose here, or use the Ambrose handicap calculator."
      }
     },
     {
@@ -319,7 +328,7 @@ html{scroll-padding-top:60px}
      "name": "What is the difference between Ambrose and a Texas scramble?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "They work the same way: everyone hits, the team picks the best shot and all play from there. Ambrose is the Australian name, often with a minimum number of drives from each player. Its traditional handicap is the combined Daily Handicaps ÷ 4 for pairs, ÷ 6 for threes and ÷ 8 for fours."
+      "text": "They work the same way: everyone hits, the team picks the best shot and all play from there. Ambrose is the Australian name, often with a minimum number of drives from each player. Its traditional handicap is the combined Daily Handicaps ÷ 4, 6 or 8 (see the Ambrose handicap calculator)."
      }
     },
     {
@@ -327,7 +336,7 @@ html{scroll-padding-top:60px}
      "name": "Does Golf Australia use ÷ 8 for Ambrose?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names."
+      "text": "Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8 (see the Ambrose handicap calculator). Use the method your event sheet names."
      }
     },
     {
@@ -351,6 +360,7 @@ html{scroll-padding-top:60px}
   {
    "@type": "BreadcrumbList",
    "@id": "https://golfcalculators.com/scramble-handicap-calculator#breadcrumb",
+   "name": "Scramble Handicap Calculator breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -399,11 +409,14 @@ html{scroll-padding-top:60px}
      v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
      page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
      players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
   var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -426,8 +439,8 @@ html{scroll-padding-top:60px}
   }
   window.gcTrack = function (name, tool, item, store) {
     if (name === 'scramble_calculate') { // v12: {mode} only
-      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
-      gtag('event', name, { mode: item });
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
       return true;
     }
     if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
@@ -464,7 +477,7 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap">Daily Hcp</a>
-    <a href="/scramble-handicap-calculator" aria-current="page">Scramble</a>
+    <a href="/handicap-calculator">Handicap</a>
   </nav>
 </div></header>
 <main class="gc-main gc-wide">
@@ -487,7 +500,8 @@ html{scroll-padding-top:60px}
       <label><input type="radio" name="mode" value="ambrose"><span>Ambrose</span></label>
       <label><input type="radio" name="mode" value="custom"><span>Custom %</span></label>
     </div>
-    <p class="sc-help" id="mode-help">25%, 20%, 15% and 10% of the Course Handicaps, lowest to highest (USGA Appendix C).</p></div>
+    <p class="sc-help" id="mode-help">25%, 20%, 15% and 10% of the Course Handicaps, lowest to highest (USGA Appendix C).</p>
+    <p class="sc-help sc-amb" id="amb-line">Playing Ambrose in Australia? <a href="/ambrose-handicap-calculator">Use the Ambrose handicap calculator.</a></p></div>
   <div class="sc-row" id="custom-box" hidden><span class="gc-label" id="custom-l">Allowance for each player, lowest handicap first</span>
     <ol class="sc-pcts" aria-labelledby="custom-l">
       <li class="sc-pct" id="pctrow0"><span id="pctl0">Lowest handicap</span><div class="gc-stepper"><button type="button" data-pstep="-5" data-i="0" aria-label="Lowest handicap: lower %">−</button><label class="sr-only" for="pc0" id="pcl0">Lowest handicap, % allowance</label><input id="pc0" type="text" inputmode="numeric" autocomplete="off"><button type="button" data-pstep="5" data-i="0" aria-label="Lowest handicap: raise %">+</button></div></li>
@@ -572,9 +586,9 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>How do you calculate a Texas scramble handicap?</h3><p>Work out each player's Course Handicap, sort them lowest to highest, take the USGA share of each (2 players 35% and 15%; 3 players 30%, 20%, 10%; 4 players 25%, 20%, 15%, 10%), add the shares and round the total once (USGA, checked 28 Nov 2026).</p></div>
   <div class="gc-faq-item"><h3>How do you work out a 4-person scramble handicap?</h3><p>Sort the four Course Handicaps from lowest to highest. Take 25% of the lowest, 20% of the next, 15% of the third and 10% of the highest, add them and round to the nearest whole number. The USGA's example team of 10.34, 15.35, 28.26 and 37.57 gets 13.65, so 14.</p></div>
   <div class="gc-faq-item"><h3>What is a 2-man or 4-man Texas scramble handicap?</h3><p>It is the team's single handicap for the event. A 2-man team takes 35% of the lower Course Handicap plus 15% of the higher; a 4-man team takes 25%, 20%, 15% and 10%, lowest to highest. Choose 2 or 4 players, enter each Course Handicap and the calculator adds the shares.</p></div>
-  <div class="gc-faq-item"><h3>How is an Ambrose handicap calculated?</h3><p>The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose in the calculator.</p></div>
-  <div class="gc-faq-item"><h3>What is the difference between Ambrose and a Texas scramble?</h3><p>They work the same way: everyone hits, the team picks the best shot and all play from there. Ambrose is the Australian name, often with a minimum number of drives from each player. Its traditional handicap is the combined Daily Handicaps ÷ 4 for pairs, ÷ 6 for threes and ÷ 8 for fours.</p></div>
-  <div class="gc-faq-item"><h3>Does Golf Australia use ÷ 8 for Ambrose?</h3><p>Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&amp;A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8. Use the method your event sheet names.</p></div>
+  <div class="gc-faq-item"><h3>How is an Ambrose handicap calculated?</h3><p>The traditional Australian method adds the players' Daily Handicaps and divides by 4 for 2 players, 6 for 3 and 8 for 4. Daily Handicaps of 10, 15, 28 and 38 give 91 ÷ 8 = 11.375, shown as 11.38, so 11. Choose Ambrose here, or use the <a href="/ambrose-handicap-calculator">Ambrose handicap calculator</a>.</p></div>
+  <div class="gc-faq-item"><h3>What is the difference between Ambrose and a Texas scramble?</h3><p>They work the same way: everyone hits, the team picks the best shot and all play from there. Ambrose is the Australian name, often with a minimum number of drives from each player. Its traditional handicap is the combined Daily Handicaps ÷ 4, 6 or 8 (see the <a href="/ambrose-handicap-calculator">Ambrose handicap calculator</a>).</p></div>
+  <div class="gc-faq-item"><h3>Does Golf Australia use ÷ 8 for Ambrose?</h3><p>Golf Australia's WHS guide (January 2026, section 10(A)) lists the R&amp;A and USGA allowances for “Ambrose or Scramble”: 25/20/15/10% for 4 golfers and 35/15% for 2, with team handicaps usually to one decimal place. Many clubs still use ÷ 8 (see the <a href="/ambrose-handicap-calculator">Ambrose handicap calculator</a>). Use the method your event sheet names.</p></div>
   <div class="gc-faq-item"><h3>Should I use Course Handicap or Handicap Index?</h3><p>Course Handicap. In Australia, enter each player's Daily Handicap for the tees played (see our <a href="/daily-handicap">Daily Handicap calculator</a>). It includes Golf Australia's 0.93 multiplier and the Consistency Factor, so it can differ by a stroke or so from a USGA Course Handicap. For the USGA method, choose Handicap Index and enter the Slope, Course Rating and Par.</p></div>
   <div class="gc-faq-item"><h3>Can our event use different percentages?</h3><p>Yes. The Appendix C allowances are recommendations for a normal field, and a committee can set its own in the terms of the competition. Choose Custom % and enter them, lowest handicap first.</p></div>
 <!-- seo:content:end --></section>
@@ -938,6 +952,7 @@ window.GCScrambleUI = { state: function () { return S; }, view: function () { re
   "daily-handicap": ["rangefinder", "scorecard-holder"],
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],

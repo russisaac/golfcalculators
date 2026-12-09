@@ -175,7 +175,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('og/wolf-golf-calculator.png: PNG 1200×630 and under 300 KB',png.slice(1,4).toString()==='PNG'&&png.readUInt32BE(16)===1200&&png.readUInt32BE(20)===630&&png.length<300*1024,png.length+' bytes');
  ok('og image is in pages.json (render.js is driven by it)',require('../../tools/og-images/pages.json').some(p=>p.page==='wolf-golf-calculator'&&p.file==='wolf-golf-calculator.html'));
  const nav=[...d.querySelectorAll('.gc-nav a')].map(a=>a.getAttribute('href')+'|'+norm(a.textContent)).join();
- ok('the 4-link header is unchanged (Skins, Stableford, Daily Hcp, Scramble)',nav==='/skins|Skins,/stableford|Stableford,/daily-handicap|Daily Hcp,/scramble-handicap-calculator|Scramble',nav);
+ ok('the 4-link header (v21: Skins, Stableford, Daily Hcp, Handicap)',nav==='/skins|Skins,/stableford|Stableford,/daily-handicap|Daily Hcp,/handicap-calculator|Handicap',nav);
  ok('body data-gc is wolf-v1; page has exactly one .gc-r-grid with one .gc-r-side; Load example is a button',d.body.getAttribute('data-gc')==='wolf-v1'&&d.querySelectorAll('.gc-r-grid').length===1&&d.querySelectorAll('.gc-r-side').length===1&&d.getElementById('btn-example').tagName==='BUTTON');
  ok('the social-scoring sentence appears exactly once in the footer',/These tools are for social scoring, not for submitting an official handicap score\./.test(d.querySelector('.gc-footer-social').textContent));
  ok('the signup form posts tool "wolf" and the teaser "Wolf, Las Vegas and Nines. One email a month, max." is kept',[...d.querySelectorAll('input[name=tool]')].every(i=>i.value==='wolf')&&/Wolf, Las Vegas and Nines\. One email a month, max\./.test(d.getElementById('gc-nl-card').textContent));
@@ -199,7 +199,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('.gitignore ignores .netlify/',/^\.netlify\/?$/m.test(rd('.gitignore')));}
 // ---- 11. home tile + cross-links ----
 {const hd=new JSDOM(rd('index.html')).window.document,a=hd.querySelector('.lp-cards a[href="/wolf-golf-calculator"]');
- ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===(fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?10:9) /* v19: + Las Vegas, Nines; v20: + 4BBB */,a?txt(a.querySelector('.lp-eg')):'none');
+ ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===(fs.existsSync(path.join(SITE,'ambrose-handicap-calculator.html'))?11:fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?10:9) /* v19: + Las Vegas, Nines; v20: + 4BBB; v21: + Ambrose */,a?txt(a.querySelector('.lp-eg')):'none');
  ok('home: the sample outcome is the Load example (Drew pays Blake $25)',!!a&&txt(a.querySelector('.lp-eg'))==='Drew pays Blake $25');
  ok('home: "How we calculate" links Wolf',!!hd.querySelector('#how-we-calculate a[href="/wolf-golf-calculator#how-h"]'));
  for(const n of ['skins.html','nassau-calculator.html'])ok(`${n}: links to /wolf-golf-calculator`,!!new JSDOM(rd(n)).window.document.querySelector('a[href="/wolf-golf-calculator"]'));}

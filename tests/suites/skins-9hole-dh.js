@@ -28,10 +28,10 @@ const saved=(players,extra={})=>JSON.stringify(Object.assign(E.defaultState(),{p
 // ---- setup: labels, links, notes ----
 { const h=open({storage:{[KEY]:saved([{name:'Mel',hcp:12},{name:'Sam',hcp:+0},{name:'Jo',hcp:24},{name:'Al',hcp:-2}])}});
   const lbl=i=>h.$('ph'+i).getAttribute('aria-label');
-  ok('18 holes: "Daily handicap", no per-player DH links or notes',txt(h.$('hcp-col'))==='Daily handicap'&&/^Mel daily handicap \(\+ for plus\)$/.test(lbl(0))&&!h.d.querySelector('.sk-dhlink')&&!h.d.querySelector('.sk-hcpnote'));
+  ok('18 holes: "Handicap" (v21 US-neutral; was "Daily handicap"), no per-player DH links or notes',txt(h.$('hcp-col'))==='Handicap'&&/^Mel handicap \(\+ for plus\)$/.test(lbl(0))&&!h.d.querySelector('.sk-dhlink')&&!h.d.querySelector('.sk-hcpnote'));
   ok('18 holes: fields show the 18-hole DH (12, 0, 24, +2)',[0,1,2,3].map(i=>h.$('ph'+i).value).join()==='12,0,24,+2');
   h.d.querySelector('input[name=holes][value=front]').click();
-  ok('front 9: column, field and group labels say "9-hole Daily Handicap"',txt(h.$('hcp-col'))==='9-hole Daily Handicap'&&lbl(0)==='Mel 9-hole Daily Handicap (+ for plus)'&&h.$('ph0').closest('.gc-stepper').getAttribute('aria-label')==='Mel 9-hole Daily Handicap',lbl(0));
+  ok('front 9: column, field and group labels say "9-hole handicap" (v21; was "9-hole Daily Handicap")',txt(h.$('hcp-col'))==='9-hole handicap'&&lbl(0)==='Mel 9-hole handicap (+ for plus)'&&h.$('ph0').closest('.gc-stepper').getAttribute('aria-label')==='Mel 9-hole handicap',lbl(0));
   ok('front 9: each player\'s "Work out 9-hole DH →" sits right after their stepper, in the same row, for that player',[0,1,2,3].every(i=>{const a=h.$('dhl'+i);return !!a&&a.closest('.sk-player')===h.$('ph'+i).closest('.sk-player')&&a.previousElementSibling===h.$('ph'+i).closest('.gc-stepper')&&a.getAttribute('href')==='/daily-handicap?from=skins&holes=9&p='+i&&txt(a)==='Work out 9-hole DH →'&&/^Work out .+’s 9-hole Daily Handicap$/.test(a.getAttribute('aria-label'));}));
   ok('saved before 9-hole DHs: prefilled with half the 18-hole DH (6, 0, 12, +1)',[0,1,2,3].map(i=>h.$('ph'+i).value).join()==='6,0,12,+1',[0,1,2,3].map(i=>h.$('ph'+i).value).join());
   ok('one-line "please check" note on each prefilled field ("Half of 18-hole DH 12: please check"), none for DH 0',txt(h.$('hn0'))==='Half of 18-hole DH 12: please check'&&txt(h.$('hn2'))==='Half of 18-hole DH 24: please check'&&txt(h.$('hn3'))==='Half of 18-hole DH +2: please check'&&txt(h.$('hn1'))==='',[0,1,2,3].map(i=>txt(h.$('hn'+i))).join(' | '));
@@ -42,7 +42,7 @@ const saved=(players,extra={})=>JSON.stringify(Object.assign(E.defaultState(),{p
   ok('stepping Mel\'s 9-hole DH: 6 → 7 is stored as the 9-hole DH, note cleared, 18-hole DH still 12',S().players[0].hcp9===7&&S().players[0].hcp===12&&h.$('ph0').value==='7'&&txt(h.$('hn0'))==='');
   h.set('ph2','11');ok('typing Jo\'s 9-hole DH 11: stored as the 9-hole DH, note cleared, 18-hole DH still 24',S().players[2].hcp9===11&&S().players[2].hcp===24&&txt(h.$('hn2'))==='');
   h.d.querySelector('input[name=holes][value="18"]').click();
-  ok('back to 18 holes: fields show the 18-hole DHs again (12, 0, 24, +2)',[0,1,2,3].map(i=>h.$('ph'+i).value).join()==='12,0,24,+2'&&txt(h.$('hcp-col'))==='Daily handicap'&&!h.d.querySelector('.sk-dhlink'));
+  ok('back to 18 holes: fields show the 18-hole DHs again (12, 0, 24, +2)',[0,1,2,3].map(i=>h.$('ph'+i).value).join()==='12,0,24,+2'&&txt(h.$('hcp-col'))==='Handicap'&&!h.d.querySelector('.sk-dhlink'));
   click(h,'button[data-h="-1"][data-i="0"]');ok('stepping on 18 holes changes only the 18-hole DH (12 → 11; 9-hole stays 7)',S().players[0].hcp===11&&S().players[0].hcp9===7);
   const later=open({storage:{[KEY]:h.w.localStorage.getItem(KEY)}});const L=later.w.GCSkinsUI.state();
   ok('later visit: both remembered separately (Mel 11 / 7, Jo 24 / 11, Sam and Al with no 9-hole DH yet)',L.players[0].hcp===11&&L.players[0].hcp9===7&&L.players[2].hcp===24&&L.players[2].hcp9===11&&L.players[1].hcp9==null&&L.players[3].hcp9==null);
@@ -75,6 +75,6 @@ const saved=(players,extra={})=>JSON.stringify(Object.assign(E.defaultState(),{p
 
 // ---- copy ----
 { const h=open();const it=[...h.d.querySelectorAll('.gc-faq-item')].find(e=>/strokes given in net skins/.test(txt(e.querySelector('h3'))));
-  ok('Skins FAQ: 9 holes use each player\'s 9-hole Daily Handicap, not half the 18-hole one, with the DH link',!!it&&/For 9 holes, use each player's 9-hole Daily Handicap \(from the Daily Handicap calculator\), not half the 18-hole one\./.test(txt(it))&&it.querySelector('a[href="/daily-handicap"]'));
+  ok('Skins FAQ: 9 holes use each player\'s 9-hole Course or Daily Handicap (v21 wording), not half the 18-hole one, with the DH link',!!it&&/For 9 holes, use each player's 9-hole Course or Daily Handicap \(in Australia, from the Daily Handicap calculator\), not half the 18-hole one\./.test(txt(it))&&it.querySelector('a[href="/daily-handicap"]'));
   ok('no Skins copy still says the 9-hole handicap is halved',!/(handicap is halved|and it is halved)/i.test(src)); }
 process.exitCode=report('skins-9hole-dh')?1:0;
