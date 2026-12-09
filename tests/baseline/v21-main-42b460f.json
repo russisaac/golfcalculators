@@ -1,0 +1,308 @@
+{
+ "_source": "Extracted from 42b460f (v20 branch head; local release/v20 only) for tests/suites/v21-handicap-seo.js, so the suite does not need git history (v21 PO fix, 9 Dec 2026).",
+ "testsPackageDeps": {
+  "@axe-core/playwright": "^4.13.0",
+  "jsdom": "^29.1.1",
+  "lighthouse": "^12.8.2",
+  "playwright-core": "^1.64.1"
+ },
+ "privacyVisibleText": "Golf Calculators Privacy Last updated 7 December 2026 Analytics golfcalculators.com uses Google Analytics to show us how the site is used. Google Analytics sets cookies in your browser. We also count a few anonymous events: when a round is settled, when a result is shared, when a shared result is opened, when someone starts their own round from one, when a Handicap Index is worked out, when a Daily Handicap is worked out, when a Daily Handicap lookup chart is made, when a scramble team handicap is worked out (with only the method: USGA, Ambrose or custom), when match play strokes are worked out (with only the format, such as “four-ball”), when a Nassau is settled (with only “1v1” or “2v2”), when a Wolf round is settled (with only the number of players: 3, 4 or 5), when a Las Vegas round is settled (with only the number of players: 4), when a Nines or Split Sixes round is settled (with only the game, Nines or Split Sixes, and the number of players: 3 or 4), when 4BBB handicaps are worked out (with only the number of players: 4), when someone signs up for or dismisses the email updates, and when a gear link is clicked. Each event records only which calculator or page it was (for a gear link, also which item, such as “rangefinder”, and which Amazon store), never names, scores or amounts, never a handicap, and never an email address. Shared links carry a short tag saying they came from a share. What is collected Google Analytics collects the pages you view, the type of device you use (for example phone or computer, and its browser) and your approximate location (such as your city or region). It does not collect your name or email address. The names and scores you type into a calculator are not sent to Google or to us. Who processes it Google processes this data for us, including on servers outside Australia. How to opt out You can opt out by installing Google’s opt-out browser add-on, or by blocking cookies in your browser settings. What stays on your device Some calculators remember your players, handicaps and scores in your browser’s local storage, so you don’t lose them if you close the page. This stays on your device and is not sent to us or to Google. You can remove it at any time by clearing this site’s data in your browser settings. Shared result links carry the names and scores inside the link itself; they are never sent to or stored by us and are stripped from analytics. Feedback form If you use the feedback form, we collect what you type (what worked, what didn’t and what you’d want), the page it is about, and your email address only if you choose to give it, so we can reply. Leave out anything you would rather not share. The form is processed and stored by Netlify, which hosts this site, including on servers outside Australia, and is sent to us. We use it only to improve the calculators and to reply to you, and we don’t add it to any mailing list. Email updates If you sign up for email updates (in the footer, or after a result), we collect your email address only, plus which page you signed up from. It is processed and stored by Netlify Forms, which hosts this site, including on servers outside Australia, and is sent to us. We use it only to email you about new calculators, at most once a month, and we never sell or share it. Your address is never put in a link or sent to Google Analytics. To unsubscribe, reply to any email from us, or email the address under Contact below, and we will remove you. Affiliate links We may earn a commission from links on this page and others: the “Gear for this game” links under some results go to Amazon: to Amazon.com.au if your browser’s language is English (Australia) or its time zone is in Australia, and to Amazon.com otherwise (your browser works this out on the page; nothing is stored). If you buy something there we may be paid a small commission, at no extra cost to you. As an Amazon Associate (Amazon.com.au and Amazon.com) we earn from qualifying purchases. Those links are marked as sponsored, open in a new tab, and Amazon’s own privacy notice applies once you are on Amazon. We only count that a gear link was clicked, which item it was and which store (Amazon.com.au or Amazon.com). Contact Questions about privacy: russ@simplifyy.com Leave this empty New golf calculators, first. One email a month, max.EmailSubscribe Yes, email me new calculators. Unsubscribe any time. Feedback · Privacy · golfcalculators.com As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).",
+ "scrambleH1": "Scramble handicap calculator",
+ "homeTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
+ "gameTitles": {
+  "skins": "Golf Skins Calculator – Carryovers & Who Pays Whom",
+  "stableford": "Stableford Calculator – Points with Handicap & Countback",
+  "match-play-handicap-calculator": "Match Play Handicap Calculator | Four-Ball & Foursomes",
+  "nassau-calculator": "Nassau Golf Calculator | Presses & Who Pays Whom",
+  "wolf-golf-calculator": "Wolf Golf Calculator – Lone Wolf, Blind Wolf & Who Pays Whom",
+  "las-vegas-golf-calculator": "Las Vegas Golf Calculator | 2v2 Pairing & Settle-Up",
+  "nines-calculator": "Nines & Split Sixes Calculator | 5-3-1 and 4-2-0",
+  "4bbb-handicap-calculator": "4BBB Handicap Calculator | Stableford & Match Play"
+ },
+ "homeSkinsHeroCta": "<a class=\"gc-btn gc-btn-primary gc-btn-block lp-cta\" id=\"lp-cta\" href=\"/skins\">Start a skins round</a>",
+ "homeSkinsHeroSampleText": "Skins settled · $5.00 a skinSample Alex pays Drew $75.00 Blake pays Drew $75.00 Casey pays Drew $35.00 Sample settle-up from a 4-ball, net skins with carryovers. Share it to the group chat in one tap.",
+ "contentKeys": {
+  "nassau-calculator": {
+   "name": "Nassau Golf Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>A Nassau is three bets at the same stake: the front nine, the back nine and the overall 18. Each is a match (holes won, halves allowed) or, if you choose aggregate, the lower total score for those holes. In 2 v 2, each side scores the better of its partners' scores on a hole, gross or net.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Automatic press (on by default): when a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and a press can itself be pressed.</li>\n    <li>No press starts when the trigger is on the last hole of a nine. The overall 18 is not auto-pressed unless you switch it on under More options.</li>\n    <li>The trailing side can also start a press by hand on any hole left in the nine.</li>\n    <li>Net: strokes come off the low player, 90% of the difference for 2 v 2 (the four-ball match play allowance) and 100% for 1 v 1, then go on the holes with the lowest stroke index.</li>\n  </ul>\n  <p>Every bet won is worth the stake to the winning side. In 2 v 2 the side's result is split equally between partners, then the payments are settled in the fewest transfers, the same way as our Skins calculator.</p>\n  <h3>Worked example</h3>\n  <p>A $5 Nassau, 1 v 1, gross, with automatic presses. Alex wins holes 1 to 4, Blake 5 to 7, Alex 8 and 9. Alex is 2 up after hole 2, so a press starts on hole 3; 2 up on that press after hole 4, a second starts on hole 5; Blake goes 2 up on that one after hole 6, so a third starts on hole 7.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Front: Alex 3 up, +$5. Press 3–9: Alex 1 up, +$5. Press 5–9: Blake 1 up, −$5. Press 7–9: Alex 1 up, +$5.</li>\n    <li>Back: Blake wins 10 and 11, the rest are halved. Blake 2 up, −$5 for Alex; the press from 12 is halved.</li>\n    <li>Overall: Alex 1 up, +$5.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Alex <span data-ex=\"e2-a\">+$10.00</span>, Blake <span data-ex=\"e2-b\">−$10.00</span>: <span data-ex=\"e2-pay\">Blake pays Alex $10.00</span>.</p>\n  <p>Net, 1 v 1, Course Handicaps 5 and 15: Blake gets 10 strokes, on stroke index 1 to 10. With Alex on 4 and Blake on 6 every hole, Alex is Front 9 up, Back 9 up and Overall 18 up, so Blake pays Alex $15.00.</p>\n  <p>Tap <strong>Load example</strong> at the top for a $5 Nassau with no presses: Blake pays Alex $5.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">A Nassau and its presses are house conventions, not part of the Rules of Golf; the 2-down automatic press is the usual convention (as at 28 Nov 2026). Net allowances, checked 28 Nov 2026: USGA, <a href=\"https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm\" rel=\"noopener\"><cite>Rules of Handicapping, Appendix C</cite></a> (four-ball match play 90%, individual 100%).</p>\n  <p>Playing net? <a href=\"/daily-handicap\">Work out a Daily Handicap</a> or <a href=\"/handicap-calculator\">estimate a GA Handicap</a> first. More games are on the <a href=\"/\">Golf Calculators home page</a>.</p>",
+   "faq": [
+    [
+     "What is a Nassau in golf?",
+     "A Nassau is three bets in one round at the same stake: the front nine, the back nine and the overall 18. A $5 Nassau puts up to $15 at stake before any presses. It is a betting game with house rules, not part of the Rules of Golf."
+    ],
+    [
+     "How does a 2-down automatic press work?",
+     "When a side goes 2 down in a bet, a new bet at the same stake starts on the next hole and runs to the end of that nine. Each bet starts at most one automatic press, and none starts on the 9th or 18th. This is the usual convention (28 Nov 2026), so agree it on the first tee."
+    ],
+    [
+     "Can you press a press?",
+     "Yes. A press is a bet in its own right, so if a side goes 2 down on a press, that press starts its own press on the next hole. Presses can chain like this to the end of the nine."
+    ],
+    [
+     "Is the overall 18 pressed too?",
+     "Not by default: automatic presses run on the front and back nines only. Switch on “Auto-press the overall 18” under More options if your group presses the overall as well; those presses run to the 18th."
+    ],
+    [
+     "What is the difference between 1 v 1 and 2 v 2 better ball?",
+     "In 1 v 1 each player plays their own ball against the other. In 2 v 2 better ball, each side counts the better score of its two partners on every hole. Winnings and losses are split equally between partners and then settled in the fewest payments."
+    ],
+    [
+     "Match play or aggregate?",
+     "Match play counts holes won, so a blow-up hole only loses that hole. Aggregate counts total strokes for the nine or the 18, so every shot matters. With aggregate, “2 down” for an automatic press means 2 strokes behind."
+    ],
+    [
+     "How are handicaps used in a net Nassau?",
+     "Strokes come off the low player: 90% of the difference for 2 v 2 better ball, the four-ball match play allowance, and 100% for 1 v 1 (Appendix C, checked 28 Nov 2026). In Australia, enter each player's Daily Handicap. You can change the allowance under More options."
+    ],
+    [
+     "Who pays whom in a Nassau?",
+     "Each bet won pays its stake from the loser. The calculator adds every front, back, overall and press result into one balance per player, then settles in the fewest payments. In the worked example Alex is +$10.00 and Blake −$10.00, so Blake pays Alex $10.00. In 2 v 2 each side's result is split between partners."
+    ]
+   ]
+  },
+  "wolf-golf-calculator": {
+   "name": "Wolf Golf Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>Wolf is a betting game for 3, 4 or 5 players with house rules. There is no official rulebook (it is not in the Rules of Golf or the Rules of Handicapping), so groups play it differently. This calculator uses one common default, shown below, and lists every hole so you can check it.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Tee order is fixed and the Wolf rotates: player 1 is Wolf on hole 1, player 2 on hole 2, and so on. The Wolf tees off last, after watching everyone else.</li>\n    <li>On each hole the Wolf calls one of three things. <strong>Partner</strong>: picks a named player after seeing their drive, and a pass on a drive is final. <strong>Lone Wolf</strong>: plays alone, decided after watching the drives. <strong>Blind Wolf</strong>: plays alone, declared before anyone tees off.</li>\n    <li>The best ball of each side decides the hole (gross or net). With four players a Partner hole is 2 v 2 and a Lone or Blind hole is 1 v 3; with three it is 2 v 1 or 1 v 2; with five it is 2 v 3 or 1 v 4.</li>\n    <li>Every winner takes N units from every loser. N is 1 on a Partner hole, 2 on Lone Wolf and 3 on Blind Wolf, win or lose. You can change the three rates under More options. Units always add to zero.</li>\n    <li>A tie pays nothing. With <strong>Carry halved holes</strong> on, a halved hole adds its rate to a pot, and the next hole that is won or lost pays its own rate plus the pot. Consecutive halves stack, and a pot still open after the last hole is left on the table.</li>\n    <li><strong>Catch-up</strong> (on by default): when the holes don't divide evenly by the players, the player with the lowest balance is Wolf on each leftover hole, recomputed after every hole. That is holes 17 and 18 with four players, 16 to 18 with five, and hole 9 of a nine-hole round with four. With three players there are no leftover holes. A tie for last goes to the earlier player in tee order.</li>\n    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (the same singles allowance as our match play and Nassau calculators; Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, January 2026, section 10(B)).</li>\n  </ul>\n  <p>Units become dollars at your stake per unit ($5 by default), then the payments are settled in the fewest transfers, the same way as our Skins calculator. A lost Blind Wolf in a foursome costs 9 units, $45 at the default, so many groups play for less.</p>\n  <h3>Worked example</h3>\n  <p>$5 a unit, four players, gross, default rates, carry off. Hole 1: Alex is Wolf and takes Blake. The best ball is 4 against 5, so Alex and Blake each win 1 unit from each of Casey and Drew. Hole 2: Blake goes Lone Wolf and scores 3 against a best of 4, so Alex, Casey and Drew each pay Blake 2 units. Hole 3: Casey goes Blind Wolf and scores 3 against a best of 4, so each of the others pays Casey 3 units. Hole 4: Drew takes Alex and the best balls tie at 4, so nothing is paid.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Units: Alex −3, Blake +5, Casey +5, Drew −7.</li>\n    <li>At $5 a unit: Alex −$15, Blake +$25, Casey +$25, Drew −$35.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Drew pays Blake $25.00, Alex pays Casey $15.00 and Drew pays Casey $10.00.</p>\n  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Wolf has no official rules; this is the default variant (every winner takes the units from every loser, Lone Wolf double, Blind Wolf triple). Sources checked 30 Nov 2026: Live Links Golf and WhyGolf (the same principle, for 3 to 5 players). Divot Golf (18 Nov 2026) and National Club Golfer (25 Jun 2025) describe a different points table (2/3/4/8, points only) that this calculator does not use. “Best ball of a side” as in <a href=\"https://www.randa.org/en/rog/the-rules-of-golf/rule-23\" rel=\"noopener\"><cite>R&amp;A Rule 23</cite></a>.</p>",
+   "faq": [
+    [
+     "What is Wolf in golf?",
+     "Wolf is a betting game for 3 to 5 players. The players tee off in a fixed order and the Wolf rotates each hole, teeing off last. On each hole the Wolf picks a partner, or plays alone as a Lone Wolf or Blind Wolf, and the best ball of each side wins the hole. It is a house game, not part of the Rules of Golf."
+    ],
+    [
+     "What is the difference between Lone Wolf and Blind Wolf?",
+     "A Lone Wolf decides to play alone after watching everyone drive. A Blind Wolf declares before anyone tees off, so it is riskier and pays more: by default a Partner hole is worth 1 unit, a Lone Wolf 2 and a Blind Wolf 3, from every opponent, win or lose."
+    ],
+    [
+     "How much can a Blind Wolf lose?",
+     "In a foursome a lost Blind Wolf is 3 units to each of the other three players: 9 units, which is $45 at the default $5 a unit. You can lower the stake or change the three rates under More options."
+    ],
+    [
+     "Can a player pass on a drive and pick them later?",
+     "No. In the default variant, passing on a player after their drive is final: the Wolf may not come back to them. Choose the call that matches what happened, then enter the scores."
+    ],
+    [
+     "What happens when the best balls tie?",
+     "A tie pays nothing by default. Switch on “Carry halved holes” and a halved hole adds its rate to a pot, which the next hole that is won or lost pays on top of its own rate. Halves stack, and a pot still open after the last hole is left on the table."
+    ],
+    [
+     "Who is Wolf on holes 17 and 18?",
+     "With four players over 18 holes the rotation covers 16 holes, so with Catch-up on (the default) the player with the lowest balance is Wolf on 17 and 18, recomputed after hole 17. Five players get this on 16, 17 and 18, and a nine-hole round with four players on hole 9. Three players have no leftover holes. Turn Catch-up off to keep rotating in tee order."
+    ],
+    [
+     "Is there an official rulebook for Wolf?",
+     "No. Wolf is a social game and the rules vary by group. This calculator uses the most common default (checked 30 Nov 2026) and lists every hole. Other versions exist: a 2/3/4/8 points table, a Wolf who tees off first, or different names for Lone and Blind Wolf. They are not built in, so agree your rules on the first tee."
+    ],
+    [
+     "Should Australians enter their Daily Handicap?",
+     "Yes. Golf Australia's WHS guide (January 2026, section 10(B)) works match play strokes from the difference between the players' Daily Handicaps, so enter each player's Daily Handicap for the tees being played and choose Course Handicap. It already includes Golf Australia's 0.93 multiplier and the Consistency Factor, so it is not the same number as a USGA Course Handicap."
+    ],
+    [
+     "How are handicaps used in a net Wolf?",
+     "Strokes come off the lowest handicap in the group: each player gets 100% of the difference, on the holes with the lowest stroke index, the same as singles match play. The calculator uses the net score of each player to find the best ball of each side. Our Match play strokes calculator shows the same strokes for a pair of players.",
+     {
+      "text": "Match play strokes calculator",
+      "href": "/match-play-handicap-calculator"
+     }
+    ],
+    [
+     "Can you play Wolf with 3 or 5 players?",
+     "Yes. With three players the sides are 2 v 1 (or 1 v 2) and everyone is Wolf equally often over 18 holes. With five players a Partner hole is 2 v 3 and a Lone or Blind hole is 1 v 4, and the Wolf still takes the same units from every loser."
+    ]
+   ]
+  },
+  "las-vegas-golf-calculator": {
+   "name": "Las Vegas Golf Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>Las Vegas is a betting game for two teams of two. There is no official rulebook (it is not in the Rules of Golf or the Rules of Handicapping), so groups play it differently. This calculator uses one common default, shown below.</p>\n  <ul class=\"gc-learn-list\">\n    <li>On each hole each team makes a two-digit number from its two scores, lower score first: 4 and 5 make 45. A score of 10 or more makes three or four digits: 4 and 10 make 410, 10 and 12 make 1012.</li>\n    <li>The lower number wins the difference in points: 45 against 46 is 1 point.</li>\n    <li><strong>Birdie flip</strong> (on by default): when exactly one team has a birdie or better, the other team's number is reversed, so 45 becomes 54. An eagle flips once, the same as a birdie. If both teams birdie, nothing flips.</li>\n    <li><strong>Cap at 9</strong> (off by default): any score above 9 counts as 9 before the number is made, so 4 and 10 make 49.</li>\n    <li><strong>Partners</strong> rotate every six holes by default: holes 1 to 6 are players 1 and 2 against 3 and 4, holes 7 to 12 are 1 and 3 against 2 and 4, and holes 13 to 18 are 1 and 4 against 2 and 3. Or choose Fixed teams.</li>\n    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, section 10(B)).</li>\n  </ul>\n  <p>Each point is worth the stake ($5 by default) to the winning team, split between the partners, settled in the fewest payments. Points add up fast: a one-sided flip is often 15 to 20 points ($75 to $100 a team, $37.50 to $50 a player, at $5), so many groups play for less.</p>\n  <h3>Worked example</h3>\n  <p>$5 a point, gross, fixed teams Alex and Blake against Casey and Drew, par 4 holes, flip on. Hole 1: 4 and 5 make 45 against 4 and 6 for 46, so Alex and Blake win 1 point. Hole 2: Alex birdies with a 3, so Casey and Drew's 45 flips to 54 against 35: Alex and Blake win 19. Hole 3: 55 against 45, so Casey and Drew win 10. Hole 4: 45 against 45 is halved.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Points: Alex and Blake +10, Casey and Drew −10.</li>\n    <li>At $5 a point, split two ways: Alex +$25, Blake +$25, Casey −$25, Drew −$25.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Casey pays Alex $25.00 and Drew pays Blake $25.00.</p>\n  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Las Vegas has no official rules; this is the default variant (lower score first, birdie flip on, no cap, partners rotating every six holes). Sources checked 6 Dec 2026: Live Links Golf, Picnic Golf, 18Birdies and Golf Digest (the same team number and flip). Some put a 10 first (104, not 410), double for an eagle or keep fixed teams; those are house options.</p>",
+   "faq": [
+    [
+     "What is Las Vegas in golf?",
+     "Las Vegas is a betting game for four players in two teams of two. On each hole each team puts its two scores together as a number, lower score first, so 4 and 5 make 45. The lower number wins the difference in points. It is a house game, not part of the Rules of Golf."
+    ],
+    [
+     "How does the birdie flip work?",
+     "When exactly one team makes a birdie or better, the other team's number is reversed: 45 becomes 54, which usually swings the hole by 9 points or more. An eagle flips once, the same as a birdie. If both teams birdie, nothing flips. You can turn the flip off under More options."
+    ],
+    [
+     "What happens when someone scores 10 or more?",
+     "The number grows: 4 and 10 make 410, so one blow-up hole can cost hundreds of points. Many groups cap scores at 9 to stop that; switch on Cap at 9 under More options and 4 and 10 make 49 instead."
+    ],
+    [
+     "How much money can change hands?",
+     "A lot. A one-sided birdie flip is often 15 to 20 points: $75 to $100 a team, or $37.50 to $50 a player, at $5 a point. Many groups play for 50c or $1 a point, or cap scores at 9."
+    ],
+    [
+     "Do partners change during the round?",
+     "By default, yes: partners rotate every six holes, so each player partners each other player once over 18 holes. Holes 1 to 6 are 1 and 2 against 3 and 4, 7 to 12 are 1 and 3 against 2 and 4, and 13 to 18 are 1 and 4 against 2 and 3. Or choose Fixed teams."
+    ],
+    [
+     "Is there an official rulebook for Las Vegas?",
+     "No. Las Vegas is a social game and the rules vary by group. This calculator uses one common default (checked 6 Dec 2026) and lists every hole. Other versions double the flip for an eagle, give the halved points to nobody or play the cap from the start, so agree your rules on the first tee."
+    ],
+    [
+     "How are handicaps used in a net game?",
+     "Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index, the same as singles match play. In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, section 10(B)). Net scores make the numbers and decide any flip.",
+     {
+      "text": "Daily Handicap",
+      "href": "/daily-handicap"
+     }
+    ]
+   ]
+  },
+  "nines-calculator": {
+   "name": "Nines and Split Sixes Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>Nines and Split Sixes are points games for a small group, with house rules. There is no official rulebook (neither is in the Rules of Golf or the Rules of Handicapping), so groups play them differently. This calculator uses one common default for each, shown below, and lists every hole so you can check it.</p>\n  <ul class=\"gc-learn-list\">\n    <li><strong>Nines</strong> (the default) is for three players. Each hole is worth 9 points: 5 for the best score, 3 for the next and 1 for the worst. Two tied for best score 4 each and the other 1; two tied for worst score 2 each and the best 5; all three tied score 3 each.</li>\n    <li><strong>Split Sixes</strong> is worth 6 points a hole: 4, 2 and 0 for three players. Two tied for best score 3 each and the third 0; a winner and two tied score 4, 1 and 1; all three tied score 2 each.</li>\n    <li>Split Sixes with four players scores 4, 2, 0 and 0: third and fourth both score 0 even if their scores differ. Two tied for best score 3 each, a winner and two tied second score 4, 1 and 1, three tied for best score 2 each, a winner and three tied score 3, 1, 1 and 1, and all four tied score 1.5 each.</li>\n    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, January 2026, section 10(B)).</li>\n  </ul>\n  <p>Every pair of players settles the difference in their points at the stake ($5 a point by default), then the payments are settled in the fewest transfers, as in our Skins calculator.</p>\n  <h3>Worked example</h3>\n  <p>Nines, three players, $5 a point, gross. Hole 1: Alex 4, Blake 5, Casey 6 score 5, 3 and 1. Hole 2: Alex and Blake tie on 4 and Casey has 5, so 4, 4 and 1. Hole 3: Alex 4, Blake and Casey tie on 5, so 5, 2 and 2. Hole 4: all three make 4, so 3 each, a halve.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Points: Alex 17, Blake 12, Casey 7.</li>\n    <li>Pairwise: Alex is 5 ahead of Blake and 10 ahead of Casey (+15), Blake is 5 ahead of Casey (0 overall) and Casey is −15.</li>\n    <li>At $5 a point: Alex +$75, Blake $0, Casey −$75.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Casey pays Alex $75.00.</p>\n  <p>Tap <strong>Load example</strong> at the top to see this round, with the reason for every hole.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Nines and Split Sixes have no official rules; these are the default variants (Nines 5-3-1 for three players, Split Sixes 4-2-0, or 4-2-0-0 with four, ties as listed). Sources checked 6 Dec 2026: 531 Golf, Settle Up Golf, Green Math Golf and Duck Hook Golf (the same points and tie splits for three players). The four-player Split Sixes split is this calculator's default; there is no common written rule for it.</p>",
+   "faq": [
+    [
+     "What is Nines in golf?",
+     "Nines is a points game for three players. Each hole is worth 9 points: 5 for the best score, 3 for the next and 1 for the worst, with ties split 4-4-1, 5-2-2 or 3-3-3. At the end every pair settles the difference in their points at the stake."
+    ],
+    [
+     "What is Split Sixes?",
+     "Split Sixes is a points game worth 6 points a hole: 4, 2 and 0 for three players, or 4, 2, 0 and 0 for four. Ties split as 3-3-0, 4-1-1 or 2-2-2 with three players. Choose Split Sixes in the calculator to score it."
+    ],
+    [
+     "How are ties scored?",
+     "In Nines two tied for best score 4 each, two tied for worst score 2 each, and three tied score 3 each. In Split Sixes they score 3-3-0, 4-1-1 or 2-2-2 with three players; with four, 3-3-0-0, 4-1-1-0, 2-2-2-0, 3-1-1-1, or 1.5 each when all four tie."
+    ],
+    [
+     "Can four players play Nines?",
+     "Nines is a three-player game here. For four players choose Split Sixes, which scores 4, 2, 0 and 0 a hole: third and fourth both score 0 even if their scores differ."
+    ],
+    [
+     "How is the money worked out?",
+     "Every pair of players settles the difference in their points at the stake. Your balance is the sum of those pairs, then the calculator settles everything in the fewest payments. At $5 a point, a clear win in Nines (5 against 3 and 1) is worth $30 to the winner."
+    ],
+    [
+     "Do Nines and Split Sixes pay the same?",
+     "With three players and a clear order on a hole, yes: 5-3-1 and 4-2-0 both put the winner 6 points ahead pairwise, so the money is the same. Tied holes can differ by variant, so pick the game you played."
+    ],
+    [
+     "Is there an official rulebook for Nines?",
+     "No. Nines and Split Sixes are social games and the rules vary by group. This calculator uses one common default for each (checked 6 Dec 2026) and lists every hole, so agree your rules on the first tee."
+    ],
+    [
+     "How are handicaps used in a net game?",
+     "Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index. In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, section 10(B)).",
+     {
+      "text": "Daily Handicap",
+      "href": "/daily-handicap"
+     }
+    ]
+   ]
+  },
+  "match-play-handicap-calculator": {
+   "name": "Match Play Handicap Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>Start from each player's Course Handicap for the tees being played (in Australia, Golf Australia's section 10(B) works from the Daily Handicap). From a Handicap Index it is Index × Slope ÷ 113 + (Course Rating − Par), kept unrounded. Then apply the allowance for the format and round once, to the nearest whole number (.5 up; a plus handicap moves toward zero):</p>\n  <ul class=\"gc-learn-list\">\n    <li>Singles match play, 100%: the higher player receives the difference in Course Handicap; the lower plays off 0.</li>\n    <li>Four-ball (4BBB, best-ball) match play, 90%: each player receives 90% of the difference between their Course Handicap and the lowest in the group. Since 2024 the 90% applies to the difference, not to each handicap first.</li>\n    <li>Foursomes match play, 50%: the side with the higher combined Course Handicap receives half the difference between the two totals.</li>\n    <li>Four-ball stroke play or Stableford, 85%: each player gets 85% of their own Course Handicap, not off the low player.</li>\n  </ul>\n  <p>Strokes fall on the lowest stroke indexes: 8 strokes go on stroke index 1 to 8, and a player receiving 19 gets one on every hole plus a second on stroke index 1.</p>\n  <h3>Worked example</h3>\n  <p>This is the four-ball example in Appendix C (C/2). Course Handicaps are A <span data-ex=\"ch-0\">10</span>, B <span data-ex=\"ch-1\">18</span>, C <span data-ex=\"ch-2\">27</span> and D <span data-ex=\"ch-3\">39</span>. A has the lowest, so A plays off 0 and the others take 90% of the difference from 10:</p>\n  <ul class=\"gc-learn-list\">\n    <li>B: 90% × 8 = 7.2, so <span data-ex=\"fb-1\">7</span> strokes, on stroke index 1 to 7</li>\n    <li>C: 90% × 17 = 15.3, so <span data-ex=\"fb-2\">15</span> strokes</li>\n    <li>D: 90% × 29 = 26.1, so <span data-ex=\"fb-3\">26</span> strokes (a second on stroke index 1 to 8)</li>\n  </ul>\n  <p class=\"gc-learn-result\">Singles A v B: B receives <span data-ex=\"singles\">8</span>. Foursomes A+B v C+D: 50% × (66 − 28) = <span data-ex=\"foursomes\">19</span> for C and D.</p>\n  <p>Appendix C's plus-handicap example (C/3), Course Handicaps +4, 16, 7 and 26: four-ball match play (90% off the lowest) gives 0, 18, 10 and 27; four-ball stroke play (85%) gives +3, 14, 6 and 22; foursomes, 12 v 33, gives 50% × 21 = 10.5, so 11.</p>\n  <p>Before 2024, players of 11 and 16 got 4 strokes; now it is 90% × 5 = 4.5, so <span data-ex=\"old-new\">5</span>. Tap <strong>Load example</strong> at the top to see the four-ball version with its stroke table.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Rules sources, checked 28 Nov 2026: USGA, <a href=\"https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm\" rel=\"noopener\"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024); The R&amp;A, <a href=\"https://www.randa.org/roh/appendices/appendix-c\" rel=\"noopener\"><cite>Appendix C</cite></a> (the same table and examples); USGA, <a href=\"https://www.usga.org/content/usga/home-page/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7g11.htm\" rel=\"noopener\"><cite>Four-Ball Match Play (90%)</cite></a> and <a href=\"https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h2.htm\" rel=\"noopener\"><cite>Foursomes Match Play</cite></a>; USGA, <a href=\"https://www.usga.org/content/dam/usga/pdf/Handicap/2024%20WHS%20Reference%20for%20Clubs.pdf\" rel=\"noopener\"><cite>2024 WHS Reference for Clubs</cite></a>; Golf Australia, <a href=\"https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf\" rel=\"noopener\"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A)–(C).</p>\n  <p>Need the handicaps first? <a href=\"/daily-handicap\">Work out a Daily Handicap</a>, or <a href=\"/handicap-calculator\">estimate a GA Handicap from recent rounds</a>. More games are on the <a href=\"/\">Golf Calculators home page</a>.</p>",
+   "faq": [
+    [
+     "How many strokes do you get in match play?",
+     "In singles match play the higher handicap receives the full difference in Course Handicap (100% allowance) and the lower player plays off 0. With Course Handicaps of 10 and 18, the 18 receives 8 strokes, on stroke index 1 to 8 (Rules of Handicapping, Appendix C, checked 28 Nov 2026)."
+    ],
+    [
+     "How do four-ball (4BBB) match play handicaps work since 2024?",
+     "Take each player's Course Handicap, find the difference from the lowest in the group, then apply 90% and round. Before 2024 the 90% came first. With 11 and 16 the difference is 5, 90% is 4.5, so 5 strokes; the old way gave 4 (USGA 2024 WHS Reference for Clubs, checked 28 Nov 2026)."
+    ],
+    [
+     "How are foursomes match play strokes worked out?",
+     "Add each side's Course Handicaps. The side with the higher total receives 50% of the difference, rounded once; the other side plays off 0. Course Handicaps 10 + 18 against 27 + 39 give 28 against 66, so the second side receives 19 strokes (Appendix C, C/2 Example 4)."
+    ],
+    [
+     "What allowance is used in four-ball stroke play or Stableford?",
+     "Each player gets 85% of their own Course Handicap, rounded. It is not worked out from the low player, because it is a stroke-play format. Course Handicaps of +4, 16, 7 and 26 become +3, 14, 6 and 22 (Appendix C, C/3)."
+    ],
+    [
+     "Should Australians enter their Daily Handicap?",
+     "Yes. Golf Australia's WHS guide (January 2026, section 10(B)) works match play strokes from the difference between the players' Daily Handicaps, so enter each player's Daily Handicap for the tees being played (from your club chart or our Daily Handicap calculator) and choose Course Handicap. A Daily Handicap already includes Golf Australia's 0.93 multiplier and the Consistency Factor, so it is not the same number as a USGA Course Handicap and the strokes can differ by a stroke or so. To follow the USGA and R&A method instead, choose Handicap Index and enter the Slope, Scratch Rating and Par. If your competition conditions say otherwise, follow them.",
+     {
+      "text": "Daily Handicap calculator",
+      "href": "/daily-handicap"
+     }
+    ],
+    [
+     "What happens to a plus handicap in match play?",
+     "In match play the lowest handicap plays off 0 and everyone else receives the difference, so a plus player simply plays off 0 and the others get the extra strokes. In stroke play a plus player gives strokes back to the course, starting at stroke index 18. Allowances move a plus handicap toward zero, including when rounding."
+    ],
+    [
+     "Do you round the Course Handicap before applying the allowance?",
+     "No. The allowance is applied to the unrounded Course Handicap and the result is rounded once (Rule 6.2a/1). Course Handicaps of 10.335 and 13.919 differ by 3.584; in four-ball, 90% of that is 3.23, so 3 strokes. Rounding them to 10 and 14 first would give 4."
+    ],
+    [
+     "Where do the strokes fall if I receive more than 18?",
+     "One on every hole, then a second on the holes with the lowest stroke index. A player receiving 19 gets two strokes on stroke index 1; 26 strokes means two on stroke index 1 to 8. For 9 holes, strokes go on the 9 holes in stroke-index order."
+    ]
+   ]
+  },
+  "4bbb-handicap-calculator": {
+   "name": "4BBB Handicap Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>4BBB (four-ball better-ball) is played in pairs, but every player plays their own ball off their own handicap. This calculator turns each player's Daily Handicap into the handicap they play off, using the allowance for the format. The result is rounded once, to the nearest whole number: .5 rounds up, and a plus handicap moves toward zero.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Stableford or stroke play, 85%: each player gets 85% of their own Daily Handicap. Nobody plays off the lowest, because the pair is scored against par or the field, not against the other pair.</li>\n    <li>Par or bogey, 90%: the same, at 90%.</li>\n    <li>Match play, 90% off the lowest: the lowest Daily Handicap plays off 0. Everyone else receives 90% of the difference between their Daily Handicap and the lowest, rounded once. Since 2024 the 90% is applied to the difference, not to each handicap first.</li>\n  </ul>\n  <p>Strokes fall on the lowest stroke indexes: a player receiving 8 gets a stroke on stroke index 1 to 8, and a player receiving 19 gets a stroke on every hole plus a second on stroke index 1. A plus player gives strokes back, starting at stroke index 18.</p>\n  <p>No Daily Handicap to hand? Choose GA Handicap and tees. Each Daily Handicap is then worked out as on our Daily Handicap calculator: ((GA Handicap × Slope ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, with 0.9986 for men and 1.0483 for women, rounded to a whole number. The allowance is applied to that Daily Handicap.</p>\n  <p>These are recommended allowances, not a rule. Golf Australia's January 2026 guide sets 90% for four-ball match play but lists no four-ball stroke or Stableford figure; 85% is the R&amp;A and USGA recommendation. The committee sets the allowance in the Terms of the Competition, so if your event says otherwise, change the allowance box.</p>\n  <h3>Worked example</h3>\n  <p>Daily Handicaps are Alex 10, Blake 14, Casey 19 and Drew 27. In 4BBB Stableford at 85% they become 8.5, 11.9, 16.15 and 22.95, so <span data-ex=\"sb-0\">9</span>, <span data-ex=\"sb-1\">12</span>, <span data-ex=\"sb-2\">16</span> and <span data-ex=\"sb-3\">23</span> (8.5 rounds up). In four-ball match play Alex plays off 0 and the others receive 90% of the difference: Blake 90% × 4 = 3.6, so <span data-ex=\"mt-1\">4</span>; Casey 90% × 9 = 8.1, so <span data-ex=\"mt-2\">8</span>; Drew 90% × 17 = 15.3, so <span data-ex=\"mt-3\">15</span>. As a check on the tees mode, a GA Handicap of 14.2 on Slope 128, Scratch Rating 71 and Par 72 is a Daily Handicap of <span data-ex=\"ga-m\">14</span> for a man and <span data-ex=\"ga-w\">15</span> for a woman.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Rules sources, checked 7 Dec 2026: Golf Australia, <a href=\"https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf\" rel=\"noopener\"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A) to (C); R&amp;A and USGA, <a href=\"https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm\" rel=\"noopener\"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024).</p>",
+   "faq": [
+    [
+     "What is 4BBB in golf?",
+     "4BBB is four-ball better-ball. Two partners each play their own ball and the pair counts the better score on each hole. It can be Stableford, stroke play, par or match play, and the handicap allowance depends on which."
+    ],
+    [
+     "What handicap allowance is used for 4BBB Stableford?",
+     "The R&A and USGA recommend 85% of each player's handicap for four-ball Stableford and stroke play, and 90% for par or bogey (Appendix C, checked 7 Dec 2026). Golf Australia's January 2026 guide lists no four-ball stroke figure, so your committee sets it."
+    ],
+    [
+     "How many strokes do you get in 4BBB match play?",
+     "The lowest handicap plays off 0. Everyone else receives 90% of the difference from the lowest, rounded once. Daily Handicaps of 10, 14, 19 and 27 give 0, 4, 8 and 15 strokes (Golf Australia guide section 10(B); Appendix C, C/2, checked 7 Dec 2026)."
+    ],
+    [
+     "Do I enter a Daily Handicap or a GA Handicap?",
+     "Enter each player's Daily Handicap for the tees being played, as Golf Australia's section 10(B) works from it. If you only have a GA Handicap, choose GA Handicap and tees. A Daily Handicap already includes the 0.93 multiplier, so the allowance comes on top of it."
+    ],
+    [
+     "What happens to a plus handicap in 4BBB?",
+     "In match play the lowest player, plus or not, plays off 0 and the others receive the extra strokes. In Stableford or stroke play a plus player gives strokes back from stroke index 18, and the allowance moves a plus handicap toward zero: +4 at 85% is +3 (Appendix C, C/3)."
+    ],
+    [
+     "Why did four-ball match play strokes change in 2024?",
+     "Before 2024 the 90% was applied to each handicap first. Now it is applied to the difference from the lowest. With 11 and 16 the difference is 5, 90% is 4.5, so 5 strokes; the old order gave 4. If your conditions name the older order, follow them."
+    ],
+    [
+     "Does a 4BBB round count toward my handicap?",
+     "Sometimes. Under Golf Australia's section 5(E), a four-ball score can be used only if the pair is at least 6 better than par net (42 Stableford points), the player's own score is on the card at least 9 times, and the adjusted score is 36 points or better."
+    ]
+   ]
+  },
+  "stableford": {
+   "name": "Stableford Points Calculator",
+   "how": "\n  <h2 id=\"how-h\">How it's calculated</h2>\n  <p>On each hole your handicap strokes come off your score to give a net score, which is then compared with par: net double bogey or worse scores 0 points, net bogey 1, net par 2, net birdie 3 and net eagle 4 (<a href=\"https://www.randa.org/en/rog/the-rules-of-golf/rule-21\" rel=\"noopener\">Rules of Golf, Rule 21.1b</a>). Strokes go by stroke index (SI), hardest hole first. Ties on the leaderboard are split with the Australian Countback Method: the last 9 holes, then the last 6, the last 3 and then hole by hole.</p>\n  <h3>Worked example</h3>\n  <p>One player with a Daily Handicap of <span data-ex=\"hcp\">20</span> plays the first 3 holes of the calculator's standard card. A handicap of 20 gives one stroke on every hole, plus a second stroke on SI 1 and SI 2.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Hole 1 (par 4, SI 5): <span data-ex=\"st-1\">1</span> stroke. A score of <span data-ex=\"sc-1\">5</span> is net 4, a net par: <span data-ex=\"pt-1\">2</span> points.</li>\n    <li>Hole 2 (par 4, SI 3): <span data-ex=\"st-2\">1</span> stroke. A score of <span data-ex=\"sc-2\">4</span> is net 3, a net birdie: <span data-ex=\"pt-2\">3</span> points.</li>\n    <li>Hole 3 (par 3, SI 1): <span data-ex=\"st-3\">2</span> strokes. A score of <span data-ex=\"sc-3\">6</span> is net 4, a net bogey: <span data-ex=\"pt-3\">1</span> point.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Total: <span data-ex=\"total\">6</span> points from 3 holes.</p>\n  <p>Two points a hole for 18 holes is 36, which means you played to your handicap.</p>\n  <p class=\"gc-learn-src\" id=\"rules-source\">Rules source: points from the <a href=\"https://www.randa.org/en/rog/the-rules-of-golf/rule-21\" rel=\"noopener\">R&amp;A Rules of Golf, Rule 21.1b</a>. Strokes, 9-hole rounds, plus handicaps and countback from Golf Australia, <a href=\"https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf\" rel=\"noopener\"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 3(H)(iii), section 10(C) and section 11.</p>\n  <h2 id=\"stableford-countback\">Stableford countback: how are ties split?</h2>\n  <p>Two players often finish on the same Stableford total. Golf Australia's default tiebreak is the Australian Countback Method: compare the points scored on the last 9 holes (10–18) first. If those are level, compare the last 6 (13–18), then the last 3 (16–18), and finally hole by hole backwards from the 18th. The first stage where the two totals differ decides the tie, and the player with more points ranks higher. The calculator runs this for every tie on the leaderboard and tells you which stage settled it.</p>\n  <h3>Worked example: Mel v Sam</h3>\n  <p>Tap <strong>Load example</strong> for a four-player round. Mel has a Daily Handicap of 12, Sam 2, Jo 24 and Al −2, a plus handicap. Their Stableford totals are Mel 37, Sam 37, Jo 33 and Al 32, so Mel and Sam are tied on 37 for first.</p>\n  <ul class=\"gc-learn-list\">\n    <li>Last 9 holes (10–18): Mel scored 20 points and Sam scored 18.</li>\n    <li>Mel is ahead at the first stage, so there is no need to look at the last 6, the last 3 or any single hole.</li>\n    <li>Mel finishes 1st and Sam 2nd. Jo (33) and Al (32) are not tied, so countback never touches them.</li>\n  </ul>\n  <p class=\"gc-learn-result\">Mel wins on countback: 20 v 18 on holes 10–18.</p>\n  <p>Had the last 9 been level, the next check is holes 13–18, then 16–18, then hole 18 on its own, then 17, then 16 and so on. If every one of those comparisons is level, the players are shown as tied after countback, and the Terms of the Competition decide what happens next, such as a shared prize or a playoff.</p>\n  <p>Countback uses the same net points as the leaderboard, hole by hole, after handicap strokes. If the whole field started on the 10th tee, tick that option in setup so the last nine become holes 1–9. In a 9-hole round countback starts with the last 6 holes.</p>\n  <p>Need your strokes? <a href=\"/daily-handicap\">Work out your Daily Handicap first</a>. Playing for money too? <a href=\"/skins\">Settle skins from the same round</a>.</p>",
+   "faq": [
+    [
+     "How do you calculate Stableford points with a handicap?",
+     "Take your handicap strokes off your score on each hole to get a net score, then compare it with par: net double bogey or worse 0 points, net bogey 1, net par 2, net birdie 3, net eagle 4 (Rules of Golf, Rule 21.1b). Add up the points for every hole."
+    ],
+    [
+     "How many shots do I get on each hole?",
+     "Use your Daily Handicap and the stroke index on the card. You get one shot on each hole whose stroke index is at or below your Daily Handicap. Over 18, you get one on every hole plus a second from stroke index 1. A plus handicap gives shots back from stroke index 18 (Golf Australia, section 10(C))."
+    ],
+    [
+     "How does the Stableford countback work?",
+     "Golf Australia's default, the Australian Countback Method, compares points on the last 9 holes (10–18), then the last 6 (13–18), then the last 3 (16–18), then hole by hole from the 18th. After a shotgun start it uses the same holes, whichever hole each player started on (GA WHS guide, January 2026, section 11)."
+    ],
+    [
+     "What if the whole field started on the 10th tee?",
+     "Then the countback uses the last nine (holes 1–9), then the last six (holes 4–9), then the last three (holes 7–9), then hole by hole from the 9th. Tick “Whole field started on the 10th tee” in setup. It applies only when everyone teed off on the 10th, not to a shotgun start."
+    ],
+    [
+     "How does Stableford work over 9 holes?",
+     "Use your 9-hole Daily Handicap, which is usually about half your 18-hole one. Your shots go to the 9 holes in order of their 18-hole stroke index, lowest first. A 9-hole countback compares the last 6 holes, then the last 3, then hole by hole from the 9th (Golf Australia, section 3(H) and section 11)."
+    ],
+    [
+     "What is a good Stableford score?",
+     "Two points a hole is net par, so 36 points over 18 holes means you played exactly to your handicap. Anything above 36 is better than your handicap, and below 36 is worse. Over 9 holes, 18 points is playing to handicap."
+    ],
+    [
+     "What if players are still tied after the countback?",
+     "If the last 9, last 6 and last 3 holes and every single hole are all level, the calculator shows the players as tied after countback (joint). Golf Australia says the Terms of the Competition should say what happens then, such as a shared prize or a playoff (WHS reference guide, January 2026, section 11)."
+    ],
+    [
+     "What if players are on different tees?",
+     "Each player scores points from their own tee's par and stroke index, and no extra strokes are added for the par difference (Golf Australia WHS guide, January 2026, section 3(I)). Turn on “Players on different tees” in setup, enter the second tee's card, and pick each player's tee."
+    ]
+   ]
+  }
+ }
+}
