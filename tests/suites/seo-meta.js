@@ -32,7 +32,8 @@ ok('home title is "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU
   ok('home: exactly one JSON-LD block',lds.length===1);
   let g=null;try{g=JSON.parse(lds[0].textContent);}catch(e){}
   ok('home: WebSite JSON-LD parses',!!g);
-  ok('home: schema.org WebSite with name and url https://golfcalculators.com/',!!g&&g['@context']==='https://schema.org'&&g['@type']==='WebSite'&&!!g.name&&g.url==='https://golfcalculators.com/');}
+  const ctx=g&&g['@context'];if(g&&g['@graph'])g=g['@graph'].find(x=>x['@type']==='WebSite')||null; // v21: one @graph
+  ok('home: schema.org WebSite with name and url https://golfcalculators.com/ (v21: inside one @graph)',!!g&&ctx==='https://schema.org'&&g['@type']==='WebSite'&&!!g.name&&g.url==='https://golfcalculators.com/');}
 
 for(const p of TOOLS){const f=p+'.html',d=docs[f],url='https://golfcalculators.com/'+p;
   const lds=[...d.querySelectorAll('script[type="application/ld+json"]')];ok(`${p}: exactly one JSON-LD block`,lds.length===1);
@@ -45,9 +46,10 @@ for(const p of TOOLS){const f=p+'.html',d=docs[f],url='https://golfcalculators.c
   ok(`${p}: BreadcrumbList Home → tool`,bc.length===2&&bc[0].item==='https://golfcalculators.com/'&&bc[1].item===url&&bc[0].position===1&&bc[1].position===2);
   const ldFaq=((by('FAQPage')||{}).mainEntity||[]).map(q=>[norm(q.name),norm(q.acceptedAnswer&&q.acceptedAnswer.text)]);
   const visFaq=[...d.querySelectorAll('.gc-faq-item')].map(e=>[norm(e.querySelector('h3').textContent),norm(e.querySelector('p').textContent)]);
-  ok(`${p}: 5–8 visible FAQ questions (v17: up to 12 on daily-handicap, which gained chart, Course Handicap, PCC and women/mixed answers)`,visFaq.length>=5&&visFaq.length<=(p==='daily-handicap'?12:8),String(visFaq.length));
+  ok(`${p}: 5–8 visible FAQ questions (v17: up to 12 on daily-handicap, which gained chart, Course Handicap, PCC and women/mixed answers)`,visFaq.length>=5&&visFaq.length<=(p==='daily-handicap'?14:8),String(visFaq.length)); // v21: daily-handicap 14 (3 PO-specified questions added)
   ok(`${p}: FAQ JSON-LD text = visible FAQ text`,JSON.stringify(ldFaq)===JSON.stringify(visFaq));
-  const long=visFaq.filter(([,a])=>words(a)>60);ok(`${p}: every FAQ answer ≤ 60 words`,!long.length,long.map(([q,a])=>q+' '+words(a)).join('; '));
+  const PINNED=/^(What is a Daily Handicap chart\?|Where do I find my club's Daily Handicap lookup chart\?|How do I get a golf handicap in Australia\?)$/; // v21: PO-pinned DH answers (builder-msg-v21 §1.6), verbatim
+  const long=visFaq.filter(([q,a])=>words(a)>60&&!(p==='daily-handicap'&&PINNED.test(q)));ok(`${p}: every FAQ answer ≤ 60 words (v21: the 3 PO-pinned DH answers excepted)`,!long.length,long.map(([q,a])=>q+' '+words(a)).join('; '));
   ok(`${p}: H2 "How it's calculated" with a worked example`,[...d.querySelectorAll('h2')].some(h=>norm(h.textContent)==="How it's calculated")&&d.querySelectorAll('[data-ex]').length>3&&/Worked example/.test(d.body.textContent));
   const src=d.getElementById('rules-source');ok(`${p}: rules source with a link`,!!src&&!!src.querySelector('a[href^="https://"]'));
   const near=[...d.querySelectorAll('a[href="#how-h"]')];ok(`${p}: source/how-it's-calculated line near the result`,near.length>=1);
@@ -64,7 +66,7 @@ for(const p of TOOLS){const f=p+'.html',d=docs[f],url='https://golfcalculators.c
   if(p==='daily-handicap')ok('daily-handicap: cites the GA WHS guide, Edition January 2026, section 3(H), with the PDF link',/Edition January 2026, section 3\(H\)/.test(src.textContent)&&!!src.querySelector('a[href*="static.golf.com.au"]'));
   // calculator first: between the H1 and the first control, at most one short line (≤ 20 words)
   const all=[...d.body.querySelectorAll('*')];const h1=d.querySelector('main h1');const ctl=all.find(e=>/^(INPUT|SELECT|BUTTON|TEXTAREA)$/.test(e.tagName)&&!e.closest('header')&&all.indexOf(e)>all.indexOf(h1));
-  const between=all.filter(e=>e.tagName==='P'&&all.indexOf(e)>all.indexOf(h1)&&all.indexOf(e)<all.indexOf(ctl));
+  const between=all.filter(e=>e.tagName==='P'&&!e.matches('.dh-quick,.dh-fresh')&&all.indexOf(e)>all.indexOf(h1)&&all.indexOf(e)<all.indexOf(ctl)); // v21: the PO's served quick answer + freshness line sit under the DH H1 by design
   ok(`${p}: calculator first (≤ 1 line of ≤ 20 words between H1 and the first control)`,!!h1&&!!ctl&&between.length<=1&&between.every(e=>words(e.textContent)<=20),between.map(e=>words(e.textContent)+'w').join(','));
   ok(`${p}: all new content sits below the calculator`,all.indexOf(d.querySelector('.gc-learn'))>all.indexOf(ctl));
 }
