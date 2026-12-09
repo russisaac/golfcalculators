@@ -327,11 +327,19 @@ html{scroll-padding-top:60px}
    "description": "Score Nines (5-3-1) or Split Sixes (4-2-0) hole by hole, including ties, then who pays whom in the fewest payments.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
     "price": 0,
     "priceCurrency": "AUD"
    },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-09",
    "inLanguage": "en"
   },
   {
@@ -409,6 +417,7 @@ html{scroll-padding-top:60px}
   {
    "@type": "BreadcrumbList",
    "@id": "https://golfcalculators.com/nines-calculator#breadcrumb",
+   "name": "Nines and Split Sixes Calculator breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -457,11 +466,14 @@ html{scroll-padding-top:60px}
      v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
      page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
      players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
   var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -484,8 +496,8 @@ html{scroll-padding-top:60px}
   }
   window.gcTrack = function (name, tool, item, store) {
     if (name === 'scramble_calculate') { // v12: {mode} only
-      if (!ON || tool !== 'scramble' || MODES.indexOf(item) < 0) return false;
-      gtag('event', name, { mode: item });
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
       return true;
     }
     if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
@@ -522,7 +534,7 @@ html{scroll-padding-top:60px}
     <a href="/skins">Skins</a>
     <a href="/stableford">Stableford</a>
     <a href="/daily-handicap">Daily Hcp</a>
-    <a href="/scramble-handicap-calculator">Scramble</a>
+    <a href="/handicap-calculator">Handicap</a>
   </nav>
 </div></header>
 <main class="gc-main gc-wide">
@@ -616,6 +628,8 @@ html{scroll-padding-top:60px}
   <a href="/wolf-golf-calculator"><strong>Wolf →</strong><span>Partner, Lone Wolf or Blind Wolf for 3 to 5 players.</span></a>
   <a href="/skins"><strong>Skins →</strong><span>Hole-by-hole skins with carryovers, settled in fewest payments.</span></a>
 </div>
+
+<p class="gc-hcplinks" style="margin-top:var(--s4)">Handicaps: <a href="/daily-handicap" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">Daily Handicap calculator</a> · <a href="/handicap-calculator" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">GA Handicap calculator</a></p> <!-- v21: in-body links to both handicap tools -->
 
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
@@ -1103,6 +1117,7 @@ window.GCNinesUI = { state: function () { return S; }, view: function () { retur
   "daily-handicap": ["rangefinder", "scorecard-holder"],
   "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
   "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
   "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
