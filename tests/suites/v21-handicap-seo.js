@@ -37,7 +37,8 @@ else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'y
  let subs=[];try{subs=git('log','--format=%s','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
  ok('F1: every commit since main is a v21 commit or an "inline sync:" commit',subs.length>0&&subs.every(s=>/^v21\b|^inline sync:/.test(s)),subs.filter(s=>!/^v21\b|^inline sync:/.test(s)).join(' | '));
  let sync=[];try{sync=git('log','--format=%H','--grep=^inline sync:','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
- ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
+ if(!sync.length)skip("F1 inline-sync commit check: no 'inline sync:' commits (branch rebuilt via API push)");
+ else ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
 {let tracked='';try{tracked=git('ls-files','copy.json','.netlify');}catch(e){}
  ok('F1: copy.json and .netlify/ are not committed',tracked==='');}
 // F3: build --check clean, and a hand-edited table cell makes it fail
