@@ -859,9 +859,28 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
     for(const u of ['/daily-handicap','/handicap-calculator',U,'/skins','/'])for(const [w,hgt] of [[360,640],[375,812]]){
       const ctx=await b.newContext({viewport:{width:w,height:hgt},isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());
       await ctx.addInitScript(()=>{window.__ls=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({v:+e.value.toFixed(4),src:(e.sources||[]).map(s=>s.node?(s.node.id||s.node.className||s.node.nodeName):'?').join(',')});}).observe({type:'layout-shift',buffered:true});});
-      const p=await ctx.newPage();await p.goto(base+u,{waitUntil:'load'});await p.waitForTimeout(1500);const ls=await p.evaluate(()=>window.__ls);
-      v21(`cold load layout-shift list is empty, ${u}`,`${w}x${hgt}`,ls.length>0,ls.length?JSON.stringify(ls):'0 entries');await ctx.close();}
+      const p=await ctx.newPage();await p.goto(base+u,{waitUntil:'load'});await p.waitForTimeout(1500);let ls=await p.evaluate(()=>window.__ls);await ctx.close();
+      if(u==='/daily-handicap'){let shifted=0;const det=[];for(let k=0;k<19;k++){ // v22 final: 20 cold loads (the CI shift was intermittent); the shift sources keep the text that moved
+        const c2=await b.newContext({viewport:{width:w,height:hgt},isMobile:true,hasTouch:true,deviceScaleFactor:2});await c2.route('**/.netlify/scripts/**',r=>r.abort());
+        await c2.addInitScript(()=>{window.__ls=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({v:+e.value.toFixed(4),src:(e.sources||[]).map(s=>s.node?(s.node.nodeType===3?'#text "'+s.node.textContent.trim().slice(0,30)+'"':(s.node.id||s.node.className||s.node.nodeName)):'?').join(',')});}).observe({type:'layout-shift',buffered:true});});
+        const p2=await c2.newPage();if(k%2){const cs=await c2.newCDPSession(p2);await cs.send('Emulation.setCPUThrottlingRate',{rate:4});}await p2.goto(base+u,{waitUntil:'load'});await p2.waitForTimeout(1500);const l2=await p2.evaluate(()=>window.__ls);if(l2.length){shifted++;det.push(JSON.stringify(l2));}await c2.close();}
+        if(shifted)ls=ls.concat([{runs_shifted:shifted,det:det.slice(0,3)}]);}
+      v21(`cold load layout-shift list is empty, ${u}`+(u==='/daily-handicap'?' (20 loads, every other with 4x CPU throttle)':''),`${w}x${hgt}`,ls.length>0,ls.length?JSON.stringify(ls):(u==='/daily-handicap'?'0 entries in 20 loads':'0 entries'));}
   }
+  // v22 final: first paint in the middle of the Daily Handicap intro. A network chunk boundary inside the "(effective 2 Oct 2025)" no-wrap
+  // span used to paint half a paragraph that then re-wrapped (CI: layout shift 0.0205 on a text node at 360x640). The page is served here in two
+  // chunks (350 ms apart) cut at several points of the intro paragraphs; every cut must give an empty layout-shift list.
+  {const v22c=(name,sz,bad,info)=>{if(bad)fail=1;rows.push({name:'v22 '+name+' '+sz,v22:info});console.log(`${bad?'FAIL':'PASS'}  v22 ${name} @${sz}: ${info}`);};
+    const http=require('http');const dh=fs.readFileSync(path.join(SITE,'daily-handicap.html'));const at=dh.indexOf('<span class="nowrap">effective'),q0=dh.indexOf('id="dh-quick"');
+    const cuts=[q0+60,q0+300,at-40,at+3,at+22,at+60,at+120,at+200,at+260];
+    const cs=http.createServer((q,r)=>{const m=/cut=(\d+)/.exec(q.url);r.writeHead(200,{'content-type':'text/html; charset=utf-8'});if(!m)return r.end(dh);r.write(dh.subarray(0,+m[1]));setTimeout(()=>r.end(dh.subarray(+m[1])),350);});
+    await new Promise(ok=>cs.listen(0,'127.0.0.1',ok));const cport=cs.address().port;
+    for(const [w,hgt] of [[360,640],[375,812],[320,640]]){const bad=[];
+      for(const c of cuts){const ctx=await b.newContext({viewport:{width:w,height:hgt},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+        await ctx.addInitScript(()=>{window.__ls=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({v:+e.value.toFixed(4),src:(e.sources||[]).map(s=>s.node?(s.node.nodeType===3?'#text "'+s.node.textContent.trim().slice(0,30)+'"':(s.node.id||s.node.className||s.node.nodeName)):'?').join(',')});}).observe({type:'layout-shift',buffered:true});});
+        const p=await ctx.newPage();await p.goto(`http://127.0.0.1:${cport}/daily-handicap?cut=${c}`,{waitUntil:'load'});await p.waitForTimeout(500);const ls=await p.evaluate(()=>window.__ls);if(ls.length)bad.push([c-q0,ls]);await ctx.close();}
+      v22c('/daily-handicap served in two chunks cut inside the intro paragraphs: layout-shift list is empty',`${w}x${hgt}`,bad.length>0,bad.length?JSON.stringify(bad):`0 entries at ${cuts.length} cut points`);}
+    cs.close();}
   // v11 P2 monetisation: the email card after a real result and the gear block on each calculator, the footer signup,
   // its error and success states (fetch stubbed: nothing is posted from a test), at 375x812 and 320x568, with axe and fit.
   if(fs.existsSync(path.join(SITE,'gc-grow.js'))){
@@ -1020,7 +1039,7 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       v22(`B9 ${u} blank → partial → complete on one hole: layout-shift list empty`,`${w}x${hgt}`,!blank||ls.length>0||errs.length>0,`opened blank ${blank}, ${ls.length?'shifts '+JSON.stringify(ls):'0 entries'}${errs.length?', JS errors '+errs.join('; '):''}`);await ctx.close();}
   }
   // v22 §2 Golf Trip Settle-Up (gated): T12 a returning visitor (saved T3 trip with 6 players) and a cold #t= viewer open with an
-  // empty layout-shift list at 320x640 and 375x812, 5 runs each; the exact settle for 20 non-zero players runs in under 100 ms
+  // empty layout-shift list at 320x640 and 375x812, 20 runs each (every other run at 4x CPU throttle; v22 final: was 5, which missed a saved-player-rows shift); the exact settle for 20 non-zero players runs in under 100 ms
   // (best of 3); the promoter flow (4 players, 3 costs, 1 imported Skins result) at 375 settles with no JS errors.
   if(pages.some(p=>p[0]==='golf-trip-settle-up')){
     const v22t=(name,sz,bad,info)=>{if(bad)fail=1;rows.push({name:'v22 trip '+name+' '+sz,v22:info});console.log(`${bad?'FAIL':'PASS'}  v22 trip ${name} @${sz}: ${info}`);};
@@ -1032,12 +1051,12 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
     v22t('exact settle, 20 non-zero players (best of 3)','375x812',Math.min(...ms)>=100,`${ms.map(x=>x.toFixed(1)).join(' / ')} ms`);await p0.context().close();
     for(const [label,u,saved] of [['T12 returning visitor (saved T3 + 6 players)','/golf-trip-settle-up',{gc_trip_v1:JSON.stringify(T12)}],['shared #t= viewer, cold','/golf-trip-settle-up#t='+tcode,{}]])
       for(const [w,hgt] of [[320,640],[375,812]]){const all=[],errs=[];let drawn=true;
-        for(let k=0;k<5;k++){const ctx=await b.newContext({viewport:{width:w,height:hgt},isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());
+        for(let k=0;k<20;k++){const ctx=await b.newContext({viewport:{width:w,height:hgt},isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.route('**/.netlify/scripts/**',r=>r.abort());
           await ctx.addInitScript(([o])=>{for(const k in o)localStorage.setItem(k,o[k]);},[saved]);await ctx.addInitScript(obs);
-          const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(base+u,{waitUntil:'load'});await p.waitForTimeout(1500);
+          const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));if(k%2){const cs=await ctx.newCDPSession(p);await cs.send('Emulation.setCPUThrottlingRate',{rate:4});}await p.goto(base+u,{waitUntil:'load'});await p.waitForTimeout(1500);
           all.push(await p.evaluate(()=>window.__ls));drawn=drawn&&await p.evaluate(()=>document.querySelectorAll('#tr-pays li').length===3&&/Alex pays Casey/.test(document.getElementById('tr-pays').textContent));await ctx.close();}
         const bad=all.filter(x=>x.length);
-        v22t(`${label}: layout-shift list empty (5 runs)`,`${w}x${hgt}`,bad.length>0||!drawn||errs.length>0,bad.length?`${bad.length}/5 runs shifted: ${JSON.stringify(bad)}`:`0 entries in every run; settlement drawn ${drawn}${errs.length?'; JS errors '+errs.join('; '):''}`);}
+        v22t(`${label}: layout-shift list empty (20 runs, every other run with 4x CPU throttle)`,`${w}x${hgt}`,bad.length>0||!drawn||errs.length>0,bad.length?`${bad.length}/20 runs shifted: ${JSON.stringify(bad)}`:`0 entries in all 20 runs; settlement drawn ${drawn}${errs.length?'; JS errors '+errs.join('; '):''}`);}
     {const p=await page(375,812);const errs=[];p.on('pageerror',e=>errs.push(e.message));const t0=Date.now();await p.goto(base+'/golf-trip-settle-up',{waitUntil:'load'});
       for(const [i,n] of ['Alex','Blake','Casey','Drew'].entries()){await p.tap('#tr-p'+i);await p.fill('#tr-p'+i,n);}
       const add=async(d,a,payer,un)=>{await p.fill('#tr-ex-desc',d);await p.fill('#tr-ex-amt',a);await p.selectOption('#tr-ex-payer',String(payer));for(const i of un||[])await p.tap(`#tr-ex-checks input[value="${i}"]`);await p.tap('#tr-ex-add');};

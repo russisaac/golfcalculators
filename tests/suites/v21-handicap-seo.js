@@ -39,7 +39,7 @@ else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'y
  let subs=[];try{subs=git('log','--format=%s','ada1778..'+v21end).split('\n').filter(Boolean);}catch(e){}
  ok('F1: every commit since main is a v21 commit or an "inline sync:" commit',subs.length>0&&subs.every(s=>/^v21\b|^inline sync:/.test(s)),subs.filter(s=>!/^v21\b|^inline sync:/.test(s)).join(' | '));
  if(v21end!=='HEAD'){let later=[];try{later=git('log','--format=%s','576eb91..HEAD').split('\n').filter(Boolean);}catch(e){}
-  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit or an "inline sync:" commit',later.every(s=>/^v2\d\b|^inline sync:/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:/.test(s)).join(' | '));}
+  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)).join(' | '));}
  let sync=[];try{sync=git('log','--format=%H','--grep=^inline sync:','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
  if(!sync.length)skip("F1 inline-sync commit check: no 'inline sync:' commits (branch rebuilt via API push)");
  else ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
@@ -70,7 +70,10 @@ for(const n of HTML){const d=doc(n);ok(`F7: ${n}: exactly one <h1>`,d.querySelec
  const pkg=JSON.parse(rd('tests/package.json'));ok('F8: no new framework, webfont or dependency (tests/package.json deps unchanged from 42b460f)',JSON.stringify(pkg.dependencies||{})===JSON.stringify(B.testsPackageDeps));
  let nd=null;if(BASE_OK){try{nd=git('diff','--name-only','ada1778','HEAD','--','netlify.toml','.github');}catch(e){nd=null;}}
  if(nd===null)skip('F8: netlify.toml and .github unchanged since main: skipped (commit ada1778 not in this clone, or git diff failed)');
- else ok('F8: netlify.toml and .github unchanged since main',nd==='',nd);
+ else { // v22 final: the PO added one CI commit (9cb68fa) that raises the checks job timeout 30 -> 50 min; allowed only if that is the whole .github/netlify change
+   const gh=git('diff','ada1778','HEAD','--','netlify.toml','.github').split('\n').filter(l=>/^[+-]/.test(l)&&!/^(\+\+\+|---)/.test(l)).join('\n');
+   const allowed=gh==='-    timeout-minutes: 30\n+    timeout-minutes: 50';
+   ok('F8: netlify.toml and .github unchanged since main (only the PO\'s checks.yml timeout 30 -> 50 allowed)',nd===''||allowed,nd+(allowed?' (allowed: checks timeout 30 -> 50)':''));}
  ok('F8: privacy page visible text unchanged since 42b460f apart from the nav (only the inlined gc-ga.js and the nav differ)',(()=>{const strip=s=>norm(new JSDOM(s.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<nav[\s\S]*?<\/nav>/,'')).window.document.body.textContent);return strip(rd('privacy.html'))===B.privacyVisibleText;})());}
 // F9: GA
 {const ga=rd('gc-ga.js');ok('F9: GA4 id still G-DH32H3GWKE',/var ID = 'G-DH32H3GWKE'/.test(ga));

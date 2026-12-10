@@ -527,6 +527,26 @@ html{scroll-padding-top:60px}
     <li><label class="sr-only" for="tr-p2">Player 3 name</label><input class="gc-input" type="text" id="tr-p2" data-p="2" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 3"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="2" aria-label="Remove Player 3">×</button></li>
     <li><label class="sr-only" for="tr-p3">Player 4 name</label><input class="gc-input" type="text" id="tr-p3" data-p="3" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 4"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="3" aria-label="Remove Player 4">×</button></li>
   </ol>
+  <script>
+  /* Returning visitor: put the saved player rows in the list before first paint, so the list does not grow when the main script restores them later (layout shift). Mirrors renderPlayers() and the player checks in validState(); the main script still validates everything and re-renders the same rows. */
+  (function () {
+    try {
+      var o = JSON.parse(localStorage.getItem('gc_trip_v1') || 'null'), p = o && o.v === 1 && o.p;
+      if (!Array.isArray(p) || p.length < 1 || p.length > 20 || ['AUD', 'NZD', 'USD', 'GBP', 'EUR'].indexOf(o.c) < 0 || !Array.isArray(o.e) || !Array.isArray(o.g)) return;
+      var h = '', i, x, n = p.length;
+      for (i = 0; i < n; i++) { if (typeof p[i] !== 'string' || Array.from(p[i]).length > 64) return; }
+      var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+      for (i = 0; i < n; i++) {
+        x = p[i]; if (x.normalize) x = x.normalize('NFC');
+        x = Array.from(x.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim()).slice(0, 16).join('').trim();
+        h += '<li><label class="sr-only" for="tr-p' + i + '">Player ' + (i + 1) + ' name</label><input class="gc-input" type="text" id="tr-p' + i + '" data-p="' + i + '" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player ' + (i + 1) + '" value="' + esc(x) + '">'
+          + '<button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="' + i + '" aria-label="Remove ' + esc(x || 'Player ' + (i + 1)) + '"' + (n < 2 ? ' disabled' : '') + '>\u00d7</button></li>';
+      }
+      document.getElementById('tr-players').innerHTML = h;
+      document.getElementById('tr-cur').value = o.c;
+    } catch (e) {}
+  })();
+  </script>
   <button type="button" class="gc-btn gc-btn-secondary gc-btn-block tr-more" id="tr-add-player">+ Add player</button>
   <p class="tr-err" id="tr-p-msg" role="alert"></p>
 </section>
