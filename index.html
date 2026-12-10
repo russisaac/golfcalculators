@@ -13,22 +13,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
 <title>Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)</title>
-<meta name="description" content="Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
+<meta name="description" content="Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
 <link rel="canonical" href="https://golfcalculators.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
 <meta property="og:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta property="og:description" content="Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
+<meta property="og:description" content="Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
 <meta property="og:url" content="https://golfcalculators.com/">
 <meta property="og:image" content="https://golfcalculators.com/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golf Calculators: twelve golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
+<meta property="og:image:alt" content="Golf Calculators: thirteen golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Golf Calculators – Skins, Match Play, Nassau &amp; Handicap (AU)">
-<meta name="twitter:description" content="Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
+<meta name="twitter:description" content="Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/home.png">
-<meta name="twitter:image:alt" content="Golf Calculators: twelve golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
+<meta name="twitter:image:alt" content="Golf Calculators: thirteen golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com">
 <meta name="google-site-verification" content="NdvPQyGmfWnsZmDl3yXK1pseexI_t8DYFPOClJAqC3I" />
 <script type="application/ld+json">
 {
@@ -115,7 +115,7 @@ a{color:var(--accent)}
 .gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
-.gc-stepper.is-default input{color:var(--muted)}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
 
 /* Segmented control (radio group) */
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
@@ -261,7 +261,7 @@ html{scroll-padding-top:60px}
   .lp-hcp h2{font-size:var(--fs-lg)}
   .lp-hcp ul{list-style:none;margin:var(--s1) 0 0;padding:0;display:flex;flex-wrap:wrap;column-gap:var(--s5)}
   .lp-hcp a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-  @media (min-width:560px) and (max-width:899px){.lp-cards a:last-child:nth-child(odd){grid-column:1/-1}} /* v21: 11 tiles, no lone tile in 2 columns */
+  @media (min-width:560px) and (max-width:899px){.lp-cards a:last-child:nth-child(odd){grid-column:1/-1}} /* v21: 11 tiles, no lone tile in 2 columns (v22: 12 tiles) */
   .lp-how{margin-top:var(--s8)}
   .lp-how h2{font-size:var(--fs-lg)}
   .lp-how p{margin-top:var(--s2);color:var(--ink-2)}
@@ -317,11 +317,15 @@ html{scroll-padding-top:60px}
      v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
      (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
      shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -365,6 +369,12 @@ html{scroll-padding-top:60px}
       gtag('event', name, { mode: item, players: store });
       return true;
     }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
     if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
@@ -425,6 +435,7 @@ html{scroll-padding-top:60px}
     <a href="/wolf-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3l4.5 3.5h7L20 3v9.5c0 4.5-3.5 7.5-8 8.5-4.5-1-8-4-8-8.5z"/><path d="M9 12.5h.01M15 12.5h.01M10.5 17h3"/></svg><strong>Wolf →</strong><span>3 to 5 players: Partner, Lone or Blind Wolf. Who pays whom.</span><b class="lp-eg">Drew pays Blake $25</b></a>
     <a href="/las-vegas-golf-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg><strong>Las Vegas →</strong><span>Four players, two teams, team numbers and the birdie flip. Who pays whom.</span><b class="lp-eg">Casey pays Alex $25</b></a>
     <a href="/nines-calculator"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg><strong>Nines &amp; Split Sixes →</strong><span>3 or 4 players: 5-3-1 or 4-2-0 a hole, ties included. Who pays whom.</span><b class="lp-eg">Casey pays Alex $75</b></a>
+    <a href="/golf-trip-settle-up"><svg class="lp-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg><strong>Golf Trip Settle-Up →</strong><span>Trip costs and Skins, Nassau, Wolf or Vegas bets in one list of who pays who.</span><b class="lp-eg">Alex pays Casey $226</b></a>
   </div>
   <section class="lp-how" id="how-we-calculate" aria-labelledby="how-we-h">
     <h2 id="how-we-h">How we calculate</h2>
@@ -446,7 +457,7 @@ html{scroll-padding-top:60px}
 </main>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="site"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
-<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a> · <a href="/golf-trip-settle-up">Golf trip settle-up</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=home">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
 </footer>
