@@ -96,7 +96,7 @@ a{color:var(--accent)}
 .gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
-.gc-stepper.is-default input{color:var(--muted)}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
 
 /* Segmented control (radio group) */
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
@@ -263,6 +263,7 @@ html{scroll-padding-top:60px}
   .mp-strip{position:sticky;top:49px;z-index:4;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:var(--s3) var(--s4);overflow-wrap:anywhere}
   .mp-strip strong{display:block;font-size:var(--fs-lg);line-height:1.25}
   .mp-strip span{display:block;font-size:var(--fs-sm);color:var(--ink-2);margin-top:var(--s1)}
+  .mp-need{margin:var(--s2) 0 0;min-height:1.5em;font-size:var(--fs-sm);color:var(--ink-2)}
   .mp-holehead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
   .mp-holeno{font-size:var(--fs-xl);font-weight:700;line-height:1.1;margin:0}
   .mp-progress{display:flex;gap:2px;margin-top:var(--s2)}
@@ -325,7 +326,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-10",
    "inLanguage": "en"
   },
   {
@@ -455,11 +456,15 @@ html{scroll-padding-top:60px}
      v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
      (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
      shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -503,6 +508,12 @@ html{scroll-padding-top:60px}
       gtag('event', name, { mode: item, players: store });
       return true;
     }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
     if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
@@ -603,6 +614,7 @@ html{scroll-padding-top:60px}
   <div class="mp-holehead"><h2 class="mp-holeno" id="play-h">Hole 1</h2><span class="gc-muted" id="hole-of">Stroke index 1 · 1 of 18</span></div>
   <div class="mp-progress" id="progress" aria-hidden="true"></div>
   <div id="scores"></div>
+  <p class="mp-need" id="mp-need" aria-live="polite"></p>
   <div class="mp-final" id="final" hidden></div>
   <div class="mp-nav">
     <button type="button" class="gc-btn gc-btn-secondary" id="btn-prev">← Strokes</button>
@@ -644,6 +656,7 @@ html{scroll-padding-top:60px}
   <p>Before 2024, players of 11 and 16 got 4 strokes; now it is 90% × 5 = 4.5, so <span data-ex="old-new">5</span>. Tap <strong>Load example</strong> at the top to see the four-ball version with its stroke table.</p>
   <p class="gc-learn-src" id="rules-source">Rules sources, checked 28 Nov 2026: USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024); The R&amp;A, <a href="https://www.randa.org/roh/appendices/appendix-c" rel="noopener"><cite>Appendix C</cite></a> (the same table and examples); USGA, <a href="https://www.usga.org/content/usga/home-page/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7g11.htm" rel="noopener"><cite>Four-Ball Match Play (90%)</cite></a> and <a href="https://www.usga.org/handicapping/roh/Content/rules/Committee%20Content/USGA/LG_R7h2.htm" rel="noopener"><cite>Foursomes Match Play</cite></a>; USGA, <a href="https://www.usga.org/content/dam/usga/pdf/Handicap/2024%20WHS%20Reference%20for%20Clubs.pdf" rel="noopener"><cite>2024 WHS Reference for Clubs</cite></a>; Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A)–(C).</p>
   <p>Need the handicaps first? <a href="/daily-handicap">Work out a Daily Handicap</a>, or <a href="/handicap-calculator">estimate a GA Handicap from recent rounds</a>. More games are on the <a href="/">Golf Calculators home page</a>.</p>
+  <p class="gc-trip-link">Playing a trip? <a href="/golf-trip-settle-up">Settle costs and bets together</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>How many strokes do you get in match play?</h3><p>In singles match play the higher handicap receives the full difference in Course Handicap (100% allowance) and the lower player plays off 0. With Course Handicaps of 10 and 18, the 18 receives 8 strokes, on stroke index 1 to 8 (Rules of Handicapping, Appendix C, checked 28 Nov 2026).</p></div>
@@ -659,7 +672,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="matchplay"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
-<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a> · <a href="/golf-trip-settle-up">Golf trip settle-up</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=match-play-handicap-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
@@ -1041,14 +1054,14 @@ function renderPlay(s, r) {
   $('play-h').textContent = over ? (m.done ? 'Match over' : 'All ' + N + ' holes played') : 'Hole ' + h;
   $('hole-of').textContent = over || ro ? 'Through ' + m.thru + ' of ' + N : 'Stroke index ' + si[h - 1] + ' \u00b7 ' + h + ' of ' + N;
   var pr = ''; for (var x = 1; x <= N; x++) pr += '<i class="' + (!over && !ro && x === h ? 'cur' : x <= m.thru ? 'done' : '') + '"></i>'; $('progress').innerHTML = pr;
-  var sd = sidesOf(s.fmt), have = s.scores[h], def = !have, vals = have ? have.slice() : r.strokes.map(function () { return 4; });
+  var sd = sidesOf(s.fmt), have = s.scores[h], vals = have ? have.slice() : r.strokes.map(function () { return null; }); // v22 R1: an unscored hole opens blank
   if (over || ro) { $('scores').innerHTML = ''; }
   else $('scores').innerHTML = '<h3 class="sr-only">Gross scores, hole ' + h + '</h3>' + sd.map(function (ix, k) {
     return (sd[0].length > 1 ? '<p class="mp-side">' + esc(r.sideNames[k]) + '</p>' : '') + ix.map(function (i) {
       var nm = esc(r.entryNames[i]), st0 = per[i][h - 1], note = st0 > 0 ? 'gets ' + (st0 === 1 ? 'a stroke' : st0 + ' strokes') : st0 < 0 ? 'gives ' + (-st0 === 1 ? 'a stroke' : -st0 + ' strokes') + ' back' : 'no stroke';
-      return '<div class="mp-score" id="srow' + i + '"><div class="mp-who"><b>' + nm + '</b><small>' + note + (def ? '<span class="gc-def"> \u00b7 default 4</span>' : '') + ' \u00b7 net <span id="net' + i + '">' + (vals[i] - st0) + '</span></small></div>' +
-        '<span class="gc-stepper' + (def ? ' is-default' : '') + '"><button type="button" data-sc="-1" data-i="' + i + '" aria-label="One less for ' + nm + '">\u2212</button>' +
-        '<input id="sc' + i + '" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" aria-label="' + nm + ' gross score, hole ' + h + '" value="' + vals[i] + '">' +
+      return '<div class="mp-score" id="srow' + i + '"><div class="mp-who"><b>' + nm + '</b><small>' + note + ' \u00b7 net <span id="net' + i + '">' + (vals[i] == null ? '\u2013' : vals[i] - st0) + '</span></small></div>' +
+        '<span class="gc-stepper"><button type="button" data-sc="-1" data-i="' + i + '" aria-label="One less for ' + nm + '">\u2212</button>' +
+        '<input id="sc' + i + '" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="\u2013" aria-label="' + nm + ' gross score, hole ' + h + (vals[i] == null ? ', not entered' : '') + '" value="' + (vals[i] == null ? '' : vals[i]) + '">' +
         '<button type="button" data-sc="1" data-i="' + i + '" aria-label="One more for ' + nm + '">+</button></span></div>'; }).join(''); }).join('');
   $('final').hidden = !(over || ro);
   if (over || ro) $('final').innerHTML = '<div class="gc-hero"><p class="gc-kicker">' + esc(NAME[s.fmt]) + (ro ? ' \u00b7 shared' : '') + '</p><p class="gc-big" id="mp-final-t">' + esc(status(m, r.sideNames)) + '</p><p class="mp-sub">' + esc(holeLine(m, r)) + '</p></div>';
@@ -1056,6 +1069,7 @@ function renderPlay(s, r) {
   $('btn-prev').textContent = over ? '\u2190 Edit scores' : h === 1 ? '\u2190 Strokes' : '\u2190 Hole ' + (h - 1);
   $('btn-next').textContent = h === N ? 'Finish \u2192' : 'Next hole \u2192';
   $('play-actions').hidden = ro || !(over || m.thru > 0);
+  needLine(vals, over || ro);
   if (!ro) { var w = winNow(s, r, h, vals); sd.forEach(function (ix, k) { ix.forEach(function (i) { var row = $('srow' + i); if (row) row.classList.toggle('is-win', w === k); }); }); }
 }
 function holeLine(m, r) { // "Holes: 1 Alex, 2 halved, ..." (short)
@@ -1063,14 +1077,20 @@ function holeLine(m, r) { // "Holes: 1 Alex, 2 halved, ..." (short)
   var won = [0, 0], halved = 0; m.holes.forEach(function (x) { if (x.win < 0) halved++; else won[x.win]++; });
   return 'Holes won: ' + r.sideNames[0] + ' ' + won[0] + ', ' + r.sideNames[1] + ' ' + won[1] + ', halved ' + halved + '.';
 }
-function winNow(s, r, h, vals) { var per = r.strokes.map(function (n) { return perHole(n, siOf(s)); }), sd = sidesOf(s.fmt);
+function winNow(s, r, h, vals) { if (!complete(vals)) return -1; var per = r.strokes.map(function (n) { return perHole(n, siOf(s)); }), sd = sidesOf(s.fmt);
   var side = sd.map(function (ix) { return Math.min.apply(null, ix.map(function (i) { return vals[i] - per[i][h - 1]; })); });
   return side[0] < side[1] ? 0 : side[1] < side[0] ? 1 : -1; }
-function curVals() { var n = calc(S).res.strokes.length, a = []; for (var i = 0; i < n; i++) { var el = $('sc' + i), v = el ? parseInt(el.value, 10) : 4; a.push(v >= 1 && v <= 20 ? v : 4); } return a; }
+function curVals() { var n = calc(S).res.strokes.length, a = []; for (var i = 0; i < n; i++) { var el = $('sc' + i), v = el ? parseInt(el.value, 10) : NaN; a.push(v >= 1 && v <= 20 ? v : null); } return a; } // v22: null = not entered
+function complete(a) { return a.every(function (v) { return v != null; }); }
+function needLine(vals, off) { // v22 R5: no hole result (winner highlight) and no Next until every score is in; the match can end on this hole
+  var N = vals.length, got = vals.filter(function (v) { return v != null; }).length, el = $('mp-need');
+  el.textContent = off || got === N ? '' : 'Enter all ' + N + ' scores' + (got ? ' \u00b7 ' + got + ' of ' + N + ' in' : '');
+  $('btn-next').disabled = !off && got < N;
+}
 function go(delta) {
   var c = calc(S); if (!c.res) return;
   var h = S.hole;
-  if (delta > 0) { S.scores[h] = curVals(); var m = matchOf(S, c.res); S.hole = Math.min(S.holes, h + 1); if (m.done || m.thru === S.holes) S.hole = m.thru; }
+  if (delta > 0) { var cv = curVals(); if (!complete(cv)) return; S.scores[h] = cv; var m = matchOf(S, c.res); S.hole = Math.min(S.holes, h + 1); if (m.done || m.thru === S.holes) S.hole = m.thru; }
   else { var m2 = matchOf(S, c.res), over = !!m2.done || m2.thru === S.holes;
     if (over) { S.hole = m2.thru; delete S.scores[m2.thru]; for (var k = m2.thru + 1; k <= 18; k++) delete S.scores[k]; } // edit the last hole played
     else if (h === 1) S.screen = 'setup'; else S.hole = h - 1; }
@@ -1142,15 +1162,15 @@ document.addEventListener('click', function (e) {
   else if (t.id === 'btn-prev') go(-1);
   else if (t.id === 'btn-new') { if (window.confirm('Start a new match with the same players? The scores will be cleared.')) { S.scores = {}; S.hole = 1; S.screen = 'setup'; edited(); } }
   else if (t.id === 'btn-si-reset') { if (askWipe()) { S.si = defSI(); BAD = {}; S.scores = {}; edited(); } }
-  else if (t.dataset.sc) { var i = +t.dataset.i, el = $('sc' + i), v = Math.max(1, Math.min(20, (parseInt(el.value, 10) || 4) + +t.dataset.sc)); el.value = v; afterScore(); }
+  else if (t.dataset.sc) { var i = +t.dataset.i, el = $('sc' + i), cur0 = parseInt(el.value, 10), v = cur0 >= 1 ? Math.max(1, Math.min(20, cur0 + +t.dataset.sc)) : 4; el.value = v; afterScore(); } // v22 R2: first tap on a blank = 4
   else if (t.dataset.pct) { var p = Math.max(0, Math.min(100, (S.pct == null ? PCT[S.fmt] : S.pct) + +t.dataset.pct)); S.pct = p === PCT[S.fmt] ? null : p; BAD.pct = ''; $('pct').removeAttribute('aria-invalid'); edited(); }
   else if (t.dataset.step) { var j = +t.dataset.i, cv = S.players[j].v == null ? 0 : S.players[j].v, nv = Math.round((cv + +t.dataset.step) * 100) / 100;
     if (okH(nv, S.kind)) { S.players[j].v = nv; BAD['ph' + j] = ''; $('ph' + j).removeAttribute('aria-invalid'); $('ph' + j).value = fmtH(nv, S.kind); edited(); } }
 });
 function afterScore() { // live: update the net figures and the hole winner as you tap
   var c = calc(S); if (!c.res) return; var vals = curVals(), per = c.res.strokes.map(function (n) { return perHole(n, siOf(S)); }), h = S.hole;
-  vals.forEach(function (v, i) { var n = $('net' + i); if (n) n.textContent = v - per[i][h - 1]; });
-  [].forEach.call(document.querySelectorAll('#scores .gc-stepper'), function (x) { x.classList.remove('is-default'); }); [].forEach.call(document.querySelectorAll('#scores .gc-def'), function (x) { x.remove(); });
+  vals.forEach(function (v, i) { var n = $('net' + i); if (n) n.textContent = v == null ? '\u2013' : v - per[i][h - 1]; var el = $('sc' + i); if (el) el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/, not entered$/, '') + (v == null ? ', not entered' : '')); });
+  needLine(vals, false);
   var w = winNow(S, c.res, h, vals); sidesOf(S.fmt).forEach(function (ix, k) { ix.forEach(function (i) { var row = $('srow' + i); if (row) row.classList.toggle('is-win', w === k); }); });
 }
 document.addEventListener('change', function (e) {

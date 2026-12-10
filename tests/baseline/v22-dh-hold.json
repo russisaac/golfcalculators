@@ -1,0 +1,64 @@
+{
+ "source": "daily-handicap.html at main 576eb91 (v21 live); PO copy hold 10 Dec 2026",
+ "title": "Daily Handicap Calculator Australia &amp; Lookup Chart (2026)",
+ "meta": "Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.",
+ "h1": "Daily Handicap calculator (Golf Australia)",
+ "faq": [
+  [
+   "What is a Daily Handicap?",
+   "It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees."
+  ],
+  [
+   "How is a Daily Handicap calculated in 2026?",
+   "((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, section 3(H)). The 0.93 is called the Multiplier."
+  ],
+  [
+   "What is the Consistency Factor?",
+   "It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (section 3(H))."
+  ],
+  [
+   "What is the 0.93 Multiplier (the 93% allowance)?",
+   "A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, section 3(H))."
+  ],
+  [
+   "How do I work out a 9-hole Daily Handicap?",
+   "Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (section 3(H)). Choose 9 holes in the calculator."
+  ],
+  [
+   "Where do I find the Slope Rating and Scratch Rating?",
+   "They are set for each set of tees, usually printed on the scorecard or on the club's Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop."
+  ],
+  [
+   "How does rounding work?",
+   "The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, section 3(H))."
+  ],
+  [
+   "What is a Daily Handicap chart?",
+   "A table of GA Handicaps against Daily Handicaps for one set of tees (also called a Daily Handicap lookup chart, table or handicap graph), so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and the chart on this page builds it with the Golf Australia formula. You can print it or share the link."
+  ],
+  [
+   "Is a Daily Handicap the same as a Course Handicap?",
+   "Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula."
+  ],
+  [
+   "Does PCC change my Daily Handicap?",
+   "No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H))."
+  ],
+  [
+   "What do women and mixed groups use?",
+   "Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events."
+  ],
+  [
+   "Where do I find my club's Daily Handicap lookup chart?",
+   "Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, enter the Slope, Scratch Rating and Par from the scorecard and make your own chart on this page; print it or save it as a PDF."
+  ],
+  [
+   "How do I get a golf handicap in Australia?",
+   "Join a club (or other provider) affiliated with Golf Australia and submit scores for three 18-hole rounds; two 9-hole scores can count as one 18-hole round if your club allows. While you play those first rounds you get a Temporary Daily Handicap of 54 (27 for 9 holes). Once the three rounds are in, Golf Australia CONNECT gives you a GA Handicap. You can estimate it with the GA Handicap calculator."
+  ],
+  [
+   "Is there a Golf Australia Daily Handicap lookup chart PDF?",
+   "Golf Australia publishes the formula, and each club publishes the charts for its own tees, usually as a PDF or a printed sheet. To get one for any course, make a chart on this page and choose Print, then Save as PDF."
+  ]
+ ]
+}

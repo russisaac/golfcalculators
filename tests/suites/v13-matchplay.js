@@ -107,7 +107,7 @@ ok('team names: "Alex & Blake are 2 up through 6", "… win 5 & 4"',G.status(M('
  radio(h,'fmt','fourball-match');ok('changing the format with scores asks first; "Cancel" keeps the format and the scores',h.w.GCMatchUI.state().fmt==='singles'&&Object.keys(h.w.GCMatchUI.state().scores).length===3&&h.d.querySelector('input[name=fmt][value=singles]').checked);
  h.w.confirm=()=>true;radio(h,'fmt','fourball-match');ok('…and OK clears them (never silently)',h.w.GCMatchUI.state().fmt==='fourball-match'&&!Object.keys(h.w.GCMatchUI.state().scores).length);}
 {const h=mk();h.set('ph0','0');h.set('ph1','0');h.$('btn-play').click();
- for(let i=0;i<10;i++){h.$('sc0').value='4';h.$('sc1').value='5';h.$('btn-next').click();}
+ for(let i=0;i<10;i++){h.$('sc0').value='4';h.$('sc1').value='5';h.fire(h.$('sc0'));h.fire(h.$('sc1'));h.$('btn-next').click();} // v22: typed scores (input event) enable Next
  ok('a decided match: "Player 1 wins 10 & 8", final card, share + new match',txt(h.$('mp-final-t'))==='Player 1 wins 10 & 8'&&!h.$('final').hidden&&h.$('btn-next').hidden&&!h.$('play-actions').hidden);
  const t=h.w.GCMatchUI.shareText();ok('share text after play: format, strokes sentence, the match result, the link last (ASCII)',/^Singles match play \(100%\)\nLevel match: no strokes either way\.\nPlayer 1 wins 10 & 8\nWork out yours: https:\/\/golfcalculators\.com\/match-play-handicap-calculator/.test(t),t);}
 // ---- 6. share link + viewer ----
@@ -162,10 +162,11 @@ for(const [label,obj] of [['5 players',{v:1,f:'singles',k:'ch',h:18,p:[['a',1],[
  ok('sitemap, .html 301, links from home, /handicap-calculator, /scramble and /daily-handicap',/<loc>https:\/\/golfcalculators\.com\/match-play-handicap-calculator<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/.test(rd('sitemap.xml'))&&/^\/match-play-handicap-calculator\.html \/match-play-handicap-calculator 301!$/m.test(rd('_redirects'))&&['index.html','handicap-calculator.html','scramble-handicap-calculator.html','daily-handicap.html'].every(n=>rd(n).includes('href="/match-play-handicap-calculator"')));
  ok('header nav (v21: Skins, Stableford, Daily Hcp, Handicap): match play and Nassau are not crammed into the sticky nav',[...d.querySelectorAll('.gc-nav a')].map(a=>a.getAttribute('href')).join()==='/skins,/stableford,/daily-handicap,/handicap-calculator');}
 {const h=mk();h.w.GCMatchUI.loadExample();h.$('btn-play').click();
- ok('[should-fix] an untouched hole shows "default 4" under each player (so Next is not a silent 4-4)',(h.$('scores').textContent.match(/default 4/g)||[]).length===4,txt(h.$('scores')).slice(0,120));
+ ok('[should-fix] an untouched hole opens blank (v22; was: shows "default 4"), Next waits for every score',[0,1,2,3].every(i=>h.$('sc'+i).value===''&&h.$('sc'+i).placeholder==='\u2013')&&h.$('btn-next').disabled&&txt(h.$('mp-need'))==='Enter all 4 scores',txt(h.$('scores')).slice(0,120));
  h.d.querySelector('#scores button[data-sc="1"]').click();
- ok('… and the label goes once a score is touched',!/default 4/.test(h.$('scores').textContent));
- h.$('btn-next').click();ok('… and the next untouched hole shows it again',(h.$('scores').textContent.match(/default 4/g)||[]).length===4);}
+ ok('… first tap gives 4 and the line counts the scores in (v22; was: the label goes once a score is touched)',h.$('sc0').value==='4'&&txt(h.$('mp-need'))==='Enter all 4 scores · 1 of 4 in'&&h.$('btn-next').disabled);
+ [1,2,3].forEach(i=>h.d.querySelector(`#scores button[data-sc="1"][data-i="${i}"]`).click());
+ h.$('btn-next').click();ok('… and the next untouched hole opens blank again (v22; was: shows "default 4" again)',[0,1,2,3].every(i=>h.$('sc'+i).value==='')&&h.$('btn-next').disabled);}
 {const h=mk();h.set('ph0','5');h.set('ph1','9');h.set('pn0','A'.repeat(24));h.set('pn1','B'.repeat(24));h.$('btn-play').click();
  ok('24-character names are text in the score rows (b wraps, overflow-wrap:anywhere in .mp-who b)',/\.mp-who b\{[^}]*overflow-wrap:anywhere/.test(src)&&txt(h.$('scores')).includes('A'.repeat(24)));}
 process.exitCode=report('v13-matchplay')?1:0;

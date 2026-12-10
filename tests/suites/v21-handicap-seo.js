@@ -34,8 +34,12 @@ const HTML=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')).sort();
 if(!BASE_OK){skip('F1: history checks (HEAD descends from main ada1778; commits since main; inline sync commits) skipped: commit ada1778 is not in this clone');}
 else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'yes';}catch(e){base='';}
  ok('F1: HEAD descends from main ada1778 (the squash merge of the v20 branch head 42b460f, plus its two post-merge fixes)',base==='yes');
- let subs=[];try{subs=git('log','--format=%s','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
+ // v22: v21 merged as 576eb91; the v21 rule covers ada1778..576eb91 and later releases name their own version (v22…)
+ let v21end='HEAD';try{git('cat-file','-e','576eb91^{commit}');git('merge-base','--is-ancestor','576eb91','HEAD');v21end='576eb91';}catch(e){}
+ let subs=[];try{subs=git('log','--format=%s','ada1778..'+v21end).split('\n').filter(Boolean);}catch(e){}
  ok('F1: every commit since main is a v21 commit or an "inline sync:" commit',subs.length>0&&subs.every(s=>/^v21\b|^inline sync:/.test(s)),subs.filter(s=>!/^v21\b|^inline sync:/.test(s)).join(' | '));
+ if(v21end!=='HEAD'){let later=[];try{later=git('log','--format=%s','576eb91..HEAD').split('\n').filter(Boolean);}catch(e){}
+  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)).join(' | '));}
  let sync=[];try{sync=git('log','--format=%H','--grep=^inline sync:','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
  if(!sync.length)skip("F1 inline-sync commit check: no 'inline sync:' commits (branch rebuilt via API push)");
  else ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
@@ -66,7 +70,10 @@ for(const n of HTML){const d=doc(n);ok(`F7: ${n}: exactly one <h1>`,d.querySelec
  const pkg=JSON.parse(rd('tests/package.json'));ok('F8: no new framework, webfont or dependency (tests/package.json deps unchanged from 42b460f)',JSON.stringify(pkg.dependencies||{})===JSON.stringify(B.testsPackageDeps));
  let nd=null;if(BASE_OK){try{nd=git('diff','--name-only','ada1778','HEAD','--','netlify.toml','.github');}catch(e){nd=null;}}
  if(nd===null)skip('F8: netlify.toml and .github unchanged since main: skipped (commit ada1778 not in this clone, or git diff failed)');
- else ok('F8: netlify.toml and .github unchanged since main',nd==='',nd);
+ else { // v22 final: the PO added one CI commit (9cb68fa) that raises the checks job timeout 30 -> 50 min; allowed only if that is the whole .github/netlify change
+   const gh=git('diff','ada1778','HEAD','--','netlify.toml','.github').split('\n').filter(l=>/^[+-]/.test(l)&&!/^(\+\+\+|---)/.test(l)).join('\n');
+   const allowed=gh==='-    timeout-minutes: 30\n+    timeout-minutes: 50';
+   ok('F8: netlify.toml and .github unchanged since main (only the PO\'s checks.yml timeout 30 -> 50 allowed)',nd===''||allowed,nd+(allowed?' (allowed: checks timeout 30 -> 50)':''));}
  ok('F8: privacy page visible text unchanged since 42b460f apart from the nav (only the inlined gc-ga.js and the nav differ)',(()=>{const strip=s=>norm(new JSDOM(s.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<nav[\s\S]*?<\/nav>/,'')).window.document.body.textContent);return strip(rd('privacy.html'))===B.privacyVisibleText;})());}
 // F9: GA
 {const ga=rd('gc-ga.js');ok('F9: GA4 id still G-DH32H3GWKE',/var ID = 'G-DH32H3GWKE'/.test(ga));
@@ -94,11 +101,11 @@ for(const [p,[t,tl,m,ml,h1]] of Object.entries(TT)){const H=head(p+'.html'),d=do
  if(h1)ok(`${IDS[p]}: ${p} H1 "${h1}"`,txt(d.querySelector('h1'))===h1,txt(d.querySelector('h1')));
  else ok(`${IDS[p]}: ${p} H1 unchanged from 42b460f`,txt(d.querySelector('h1'))===B.scrambleH1);}
 {const d=doc('daily-handicap.html');ok('T1: neither the DH title nor H1 contains "GA Handicap calculator"',!/GA Handicap calculator/i.test(head('daily-handicap.html').t)&&!/GA Handicap calculator/i.test(txt(d.querySelector('h1'))));}
-{const H=head('index.html'),HOME='Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.';
+{const V22=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html')),H=head('index.html'),HOME=V22?'Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.':'Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.';
  ok('T5: home title unchanged from 42b460f',H.t===B.homeTitle);
- ok('T5: home meta, og:description and twitter:description exactly the Twelve text (152)',H.m===HOME&&H.od===HOME&&H.td===HOME&&HOME.length===152);
+ ok('T5: home meta, og:description and twitter:description exactly the Twelve text (152) (v22: Thirteen, 154)',H.m===HOME&&H.od===HOME&&H.td===HOME&&HOME.length===(V22?154:152));
  const pj=require(path.join(SITE,'tools/og-images/pages.json')).find(p=>p.page==='home');const s=rd('index.html');
- ok('T5: no "Eleven"/"eleven" left in home meta, alt, OG card text or visible copy',!/eleven/i.test(s)&&!/eleven/i.test(pj.value+pj.alt+pj.ogDescription)&&/^Twelve/.test(pj.value)&&/twelve/.test(pj.alt));}
+ ok('T5: no "Eleven"/"eleven" left in home meta, alt, OG card text or visible copy',!/eleven/i.test(s)&&!/eleven/i.test(pj.value+pj.alt+pj.ogDescription)&&(V22?/^Thirteen/.test(pj.value)&&/thirteen/.test(pj.alt):/^Twelve/.test(pj.value)&&/twelve/.test(pj.alt)));}
 {const all=HTML.map(n=>[n,head(n)]);const ts=all.map(([,h])=>h.t),ms=all.map(([,h])=>h.m);
  ok('T6: all titles and metas unique',new Set(ts).size===ts.length&&new Set(ms).size===ms.length);
  ok('T6: titles ≤ 60, metas ≤ 155',all.every(([,h])=>h.t.length<=60&&h.m.length<=155),all.filter(([,h])=>h.t.length>60||h.m.length>155).map(([n])=>n).join());
@@ -254,17 +261,19 @@ const amk=(url=AURL,opt={})=>boot(AF,{url,beforeParse(w){zip(w);if(opt.before)op
  ok('L2: the #if-i-shoot anchor exists on the HI page and is the H2 section',!!doc('handicap-calculator.html').querySelector('section#if-i-shoot > h2'));
  ok('L2: the skins hero is unchanged from 42b460f',d.getElementById('lp-cta').outerHTML===B.homeSkinsHeroCta&&txt(d.getElementById('lp-sample'))===B.homeSkinsHeroSampleText);
  const cards=[...d.querySelectorAll('.lp-cards a')];const i=cards.findIndex(a=>a.getAttribute('href')==='/ambrose-handicap-calculator');
- ok('L3: 11 tiles in .lp-cards plus the Skins start card = 12 calculators; Ambrose right after Scramble & Ambrose',cards.length===11&&!!d.getElementById('lp-cta')&&i>0&&cards[i-1].getAttribute('href')==='/scramble-handicap-calculator');
+ const V22T=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'));ok('L3: 11 tiles in .lp-cards plus the Skins start card = 12 calculators (v22: 12 tiles, 13 calculators); Ambrose right after Scramble & Ambrose',cards.length===(V22T?12:11)&&!!d.getElementById('lp-cta')&&i>0&&cards[i-1].getAttribute('href')==='/scramble-handicap-calculator');
  const a=cards[i];ok('L3: Ambrose tile copy and sample "Team handicap 11" (= AMB-4)',txt(a.querySelector('strong'))==='Ambrose Handicap →'&&txt(a.querySelector('span'))==='Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8.'&&txt(a.querySelector('.lp-eg'))==='Team handicap 11'&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]'));
  ok('L3: no lone tile: at 2 columns the 11th tile spans the row (3/3/3/2 at ≥900px is checked in browser-checks)',/@media \(min-width:560px\) and \(max-width:899px\)\{\.lp-cards a:last-child:nth-child\(odd\)\{grid-column:1\/-1\}\}/.test(rd('index.html')));}
 {const GAME=['skins','stableford','scramble-handicap-calculator','ambrose-handicap-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator'];
  const miss=GAME.filter(p=>{const hr=mainHrefs(doc(p+'.html'));return !hr.has('/daily-handicap')||!hr.has('/handicap-calculator');});
  ok('L4: each of the 10 game pages links in the body (not the footer) to /daily-handicap and /handicap-calculator',!miss.length,miss.join());
  const C=require(path.join(SITE,'tools/seo/content.js'));const M={exports:B.contentKeys};
- const ch=['nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','stableford'].filter(k=>JSON.stringify(C[k])!==JSON.stringify(M.exports[k]));
- ok('L4: content.js keys for nassau, wolf, las-vegas, nines, match-play, 4bbb and stableford unchanged from 42b460f',!ch.length,ch.join());}
+ const TRIP=/\n  <p class="gc-trip-link">[^\n]*<\/p>$/; // v22: the trip body link appended to the how text is the only allowed change
+ const unTrip=c=>c&&Object.assign({},c,{how:c.how.replace(TRIP,'')});
+ const ch=['nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','stableford'].filter(k=>JSON.stringify(unTrip(C[k]))!==JSON.stringify(M.exports[k]));
+ ok('L4: content.js keys for nassau, wolf, las-vegas, nines, match-play, 4bbb and stableford unchanged from 42b460f (v22: apart from the appended trip body link)',!ch.length,ch.join());}
 {const sm=rd('sitemap.xml');const urls=[...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/g)].map(m=>[m[1],m[2]]);
- ok('L5: sitemap.xml has exactly 15 URLs, including the Ambrose page',urls.length===15&&(sm.match(/<url>/g)||[]).length===15&&urls.some(([u])=>u==='https://golfcalculators.com/ambrose-handicap-calculator'));
+ const NU=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'))?16:15;ok('L5: sitemap.xml has exactly 15 URLs, including the Ambrose page (v22: 16 with the trip page)',urls.length===NU&&(sm.match(/<url>/g)||[]).length===NU&&urls.some(([u])=>u==='https://golfcalculators.com/ambrose-handicap-calculator'));
  const lm=Object.fromEntries(urls);const bad=[];
  for(const n of HTML){const d=doc(n);const can=(d.querySelector('link[rel=canonical]')||{}).href;const g=ld(d);if(!g)continue;
    const app=g['@graph']&&g['@graph'].find(x=>x['@type']==='WebApplication');if(app&&app.dateModified!==lm[can])bad.push(`${n}: ${app.dateModified} vs ${lm[can]}`);}

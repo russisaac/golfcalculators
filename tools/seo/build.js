@@ -25,6 +25,8 @@ const {execFileSync}=require('child_process');
 const sydToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function lastmod(file,cur){try{const env={...process.env,TZ:'Australia/Sydney'},g=(...a)=>execFileSync('git',a,{cwd:ROOT,env,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
   if(g('status','--porcelain','--',file))return sydToday();
+  // v22: on a shallow clone (depth 1) git attributes every file to the boundary commit, so its date is not the page's real change: keep the served date
+  if(g('rev-parse','--is-shallow-repository')==='true')return cur||sydToday();
   const row=g('log','--format=%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).find(([d,sub])=>d&&!String(sub).startsWith('inline sync:'));
   return row?row[0]:(cur||sydToday());}catch(e){return cur||sydToday();}}
 const PUBLISHER={'@type':'Organization','name':'Golf Calculators','url':'https://golfcalculators.com/'};
@@ -46,7 +48,7 @@ for(const p of pages){
     const lang=(s.match(/<html lang="([^"]+)"/)||[])[1]||'en'; // v11: JSON-LD inLanguage = the page's own html lang
     const dm=lastmod(p.file,(s.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)||[])[1]);
     const ld={'@context':'https://schema.org','@graph':[
-      {'@type':'WebApplication','@id':p.url+'#app','name':c.name,'url':p.url,'description':p.ogDescription,'applicationCategory':'SportsApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript','isAccessibleForFree':true,'offers':{'@type':'Offer','price':0,'priceCurrency':'AUD'},'publisher':PUBLISHER,'dateModified':dm,'inLanguage':lang},
+      {'@type':'WebApplication','@id':p.url+'#app','name':c.name,'url':p.url,'description':p.ogDescription,'applicationCategory':c.category||'SportsApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript','isAccessibleForFree':true,'offers':{'@type':'Offer','price':0,'priceCurrency':'AUD'},'publisher':PUBLISHER,'dateModified':dm,'inLanguage':lang},
       {'@type':'FAQPage','@id':p.url+'#faq','url':p.url,'inLanguage':lang,'mainEntity':c.faq.map(([q,a])=>({'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}}))},
       {'@type':'BreadcrumbList','@id':p.url+'#breadcrumb','name':c.name+' breadcrumb','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://golfcalculators.com/'},{'@type':'ListItem','position':2,'name':c.name,'item':p.url}]}]};
     s=between(s,'jsonld',`\n<script type="application/ld+json">\n${JSON.stringify(ld,null,1).replace(/</g,'\\u003c')}\n</script>\n`);

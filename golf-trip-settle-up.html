@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Golf Calcs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#166534">
+<title>Golf Trip Expense Splitter &amp; Bet Settle-Up | Free</title>
+<meta name="description" content="Split golf trip costs and settle your Skins, Nassau, Wolf and Las Vegas bets in one list of who pays who. Free, no login, one shareable link.">
+<link rel="canonical" href="https://golfcalculators.com/golf-trip-settle-up">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="golfcalculators.com">
+<meta property="og:title" content="Golf Trip Expense Splitter &amp; Bet Settle-Up | Free">
+<meta property="og:description" content="Split golf trip costs and settle your Skins, Nassau, Wolf and Las Vegas bets in one list of who pays who. Free, no login, one shareable link.">
+<meta property="og:url" content="https://golfcalculators.com/golf-trip-settle-up">
+<meta property="og:image" content="https://golfcalculators.com/og/golf-trip-settle-up.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golf Trip Settle-Up: Trip costs and bets in one list of who pays who. golfcalculators.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golf Trip Expense Splitter &amp; Bet Settle-Up | Free">
+<meta name="twitter:description" content="Split golf trip costs and settle your Skins, Nassau, Wolf and Las Vegas bets in one list of who pays who. Free, no login, one shareable link.">
+<meta name="twitter:image" content="https://golfcalculators.com/og/golf-trip-settle-up.png">
+<meta name="twitter:image:alt" content="Golf Trip Settle-Up: Trip costs and bets in one list of who pays who. golfcalculators.com">
+<!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
+<style data-src="/gc.css">/* gc.css: golfcalculators.com shared design system (v1, Nov 2026)
+   One accent, neutrals, 4px spacing scale, 4 font sizes (12/16/22/32), 2 weights (400/700): v15,
+   shared header nav, card, button, stepper, segmented, hero, toast, footer. */
+:root{
+  --accent:#166534; --accent-ink:#fff; --accent-soft:#dcfce7; --accent-line:#86efac;
+  --ink:#0f172a; --ink-2:#334155; --muted:#475569; --line:#e2e8f0; --bg:#f6f8f7; --card:#fff;
+  --warn:#92400e; --warn-soft:#fef3c7; --danger:#b91c1c;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --fs-sm:12px; --fs-md:16px; --fs-lg:22px; --fs-xl:32px;
+  --r:12px; --r-sm:8px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
+  --tap:48px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg)}
+h1,h2,h3{margin:0;line-height:1.25}
+h1{font-size:var(--fs-lg)}
+h2{font-size:var(--fs-md)}
+p{margin:0}
+b,strong{font-weight:700} /* v15: never "bolder" (900) inside a 700 parent: two weights, 400 and 700 */
+a{color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+
+/* Header + nav */
+.gc-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.gc-header-in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3)}
+.gc-brand{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:var(--tap);color:var(--ink);text-decoration:none}
+.gc-brand img{display:block;width:28px;height:28px;border-radius:7px}
+/* v11 wordmark: "Golf Calculators" beside the flag (system font), visually hidden under 375px (the link keeps its
+   "Golf Calculators home" name). v14: four nav links (Skins, Stableford, Daily Hcp, Scramble). Under 560px the wordmark
+   is stacked at 11px and the links are 12px with 2px padding (4px flag gap), a 44px minimum width and no flex shrink, so all four fit
+   in one row with no sideways scroll at 320-559px, even in DejaVu Sans (the CI font). Was: three links, 12px wordmark,
+   hidden under 360px, compact under 480px. */
+.gc-word{display:block;font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.gc-word span{display:block}
+.gc-nav{display:flex;flex:1;justify-content:flex-end;gap:var(--s1)}
+.gc-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gc-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:559px){.gc-header-in{padding:0 6px;gap:4px}.gc-nav{gap:0}.gc-nav a{flex:none;padding:0 2px;min-width:44px;justify-content:center;font-size:12px}.gc-brand{gap:4px}.gc-word{font-size:11px}}
+@media (max-width:374px){.gc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (min-width:560px){.gc-word{font-size:var(--fs-md)}.gc-word span{display:inline}}
+
+/* Layout */
+.gc-main{max-width:640px;margin:0 auto;padding:var(--s4) var(--s4) var(--s8)}
+.gc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow)}
+.gc-stack>*+*{margin-top:var(--s3)}
+.gc-muted{color:var(--muted);font-size:var(--fs-sm)}
+.gc-label{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);margin-bottom:var(--s1)}
+
+/* Buttons */
+.gc-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);min-width:44px;padding:0 var(--s5);border-radius:var(--r-sm);border:1px solid transparent;font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gc-btn-primary{background:var(--accent);color:var(--accent-ink)}
+.gc-btn-secondary{background:var(--card);color:var(--ink);border-color:#cbd5e1}
+.gc-btn-ghost{background:transparent;color:var(--accent)}
+.gc-btn-block{width:100%}
+.gc-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Inputs */
+.gc-input{width:100%;min-height:var(--tap);padding:0 var(--s3);font:inherit;font-size:var(--fs-md);color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+
+/* Stepper */
+.gc-stepper{flex:none;display:inline-flex;align-items:center;border:1px solid #94a3b8;border-radius:var(--r-sm);background:var(--card);overflow:hidden}
+.gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-stepper button:active{background:var(--accent-soft)}
+.gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
+
+/* Segmented control (radio group) */
+.gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
+.gc-seg label{flex:1;position:relative}
+.gc-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.gc-seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);text-align:center}
+.gc-seg label+label span{border-left:1px solid #cbd5e1}
+.gc-seg input:checked+span{background:var(--accent);color:var(--accent-ink)}
+.gc-seg input:focus-visible+span{outline:3px solid #2563eb;outline-offset:-3px}
+
+/* Hero result */
+.gc-hero{background:var(--accent);color:#fff;border-radius:var(--r);padding:var(--s5) var(--s4);box-shadow:var(--shadow)}
+.gc-hero .gc-kicker{font-size:var(--fs-sm);font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.04em}
+.gc-hero .gc-big{font-size:var(--fs-xl);font-weight:700;line-height:1.2;margin-top:var(--s2)}
+.gc-hero .gc-big+.gc-big{margin-top:var(--s1)}
+
+/* v15: the share row, one pattern on every calculator (Handicap Index first): Share (solid) + Copy link (outline), directly under the result */
+main .gc-share-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s3)}
+main .gc-share-row[hidden]{display:none}
+.gc-share-row .gc-btn{padding-left:var(--s2);padding-right:var(--s2)}
+
+/* Next-step cards */
+.gc-next{display:grid;gap:var(--s3)}
+.gc-next a{display:block;padding:var(--s4);min-height:var(--tap);background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.gc-next a strong{display:block;color:var(--accent)}
+.gc-next a span{font-size:var(--fs-sm);color:var(--muted)}
+
+/* Toast */
+.gc-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s2) var(--s4);border-radius:999px;font-size:var(--fs-sm);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.gc-toast.show{opacity:1}
+
+/* Footer */
+.gc-footer{text-align:center;padding:var(--s4) var(--s4) var(--s8);color:var(--muted);font-size:var(--fs-sm)}
+.gc-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);color:var(--muted)}
+
+/* Your courses (gc-courses.js) */
+.gc-courses{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.gc-courses li{display:flex;gap:var(--s2);align-items:stretch}
+.gc-courses-use{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:var(--s2) var(--s3);gap:0}
+.gc-courses-use b{display:block;max-width:100%;overflow-wrap:anywhere}
+.gc-courses-use span{font-size:var(--fs-sm);font-weight:400;color:var(--muted)}
+.gc-courses-del{flex:none;width:var(--tap);padding:0;color:var(--muted)}
+.gc-courses-ask{flex-wrap:wrap;align-items:center;background:var(--warn-soft);border-radius:var(--r-sm);padding:var(--s2) var(--s3)}
+.gc-courses-ask>span:first-child{flex:1 1 100%;overflow-wrap:anywhere}
+.gc-courses-yn{display:flex;gap:var(--s2)}
+.gc-ask{border-left:4px solid var(--accent)}
+.gc-ask h2{margin-bottom:var(--s1)}
+.gc-ask .gc-ask-btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+/* v9 P4 feedback: "Send feedback" line after a result */
+.gc-fb{margin-top:var(--s3)}
+.gc-fb a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent)}
+/* v9 P5 Add to Home Screen tip (gc-a2hs.js) */
+.gc-a2hs-t,.gc-a2hs-p{margin:0}
+.gc-a2hs-p{margin:var(--s1) 0 var(--s2)}
+.gc-a2hs-ico{vertical-align:-3px;color:var(--accent)}
+.gc-a2hs-b{display:flex;flex-wrap:wrap;gap:var(--s2)}
+/* in-page jumps (How it's calculated, scrollIntoView) land below the sticky header, not under it */
+html{scroll-padding-top:60px}
+/* v11 email signup (gc-grow.js): footer form on every page, compact card after a result */
+.gc-nl-foot{max-width:28rem;margin:0 auto var(--s4);padding-top:var(--s5);border-top:1px solid var(--line);text-align:left}
+.gc-nl-t{font-size:var(--fs-md);color:var(--ink);margin-bottom:var(--s2)}
+.gc-nl-foot .gc-nl-t{font-size:var(--fs-sm);font-weight:400;color:var(--ink-2)}
+.gc-nl-p{font-size:var(--fs-sm);color:var(--muted);margin:calc(-1 * var(--s1)) 0 var(--s2)}
+.gc-nl-row{display:flex;gap:var(--s2)}
+.gc-nl-row .gc-input{flex:1;min-width:0}
+.gc-nl-row .gc-btn{flex:none;padding:0 var(--s4)}
+.gc-nl-consent{position:relative;display:flex;align-items:center;min-height:44px;margin-top:var(--s1);font-size:var(--fs-sm);color:var(--ink-2);cursor:pointer}
+.gc-nl-consent input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gc-nl-consent span{display:flex;align-items:center;gap:var(--s2)}
+.gc-nl-consent span::before{content:"";flex:none;width:24px;height:24px;border:2px solid #64748b;border-radius:6px;background:var(--card) center/16px 16px no-repeat}
+.gc-nl-consent input:checked+span::before{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.gc-nl-consent input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
+.gc-nl-err{font-size:var(--fs-sm);color:var(--danger)}
+.gc-nl-err:empty{display:none}
+.gc-nl-ok{font-weight:700;color:var(--accent);padding:var(--s2) 0}
+.gc-nl-ok:focus{outline:none}
+.gc-input[aria-invalid="true"]{border-color:var(--danger)}
+.gc-nl-card{position:relative;margin-top:var(--s3)}
+.gc-nl-card .gc-nl-t{padding-right:44px}
+.gc-nl-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;font-size:var(--fs-lg);line-height:1;color:var(--muted);cursor:pointer;border-radius:var(--r-sm)}
+.gc-nl-card[hidden],.gc-gear[hidden],.gc-nl-form[hidden]{display:none}
+.gc-footer-links{margin:0}
+.gc-footer-aff{font-size:12px;margin-top:var(--s1)}
+/* v11 Gear for this game (affiliates.json): plain text cards, no prices */
+.gc-gear{margin-top:var(--s4)}
+.gc-gear h2{margin-bottom:var(--s2)}
+.gc-gear-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.gc-gear-list a{display:block;min-height:var(--tap);padding:var(--s3) var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink)}
+.gc-gear-list strong{display:block;color:var(--accent)}
+.gc-gear-list span{display:block;font-size:var(--fs-sm);color:var(--muted)}
+.gc-gear-disc{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s2)}
+
+/* v15 item 6: desktop width. Header and calculator main go to 68rem like the home page; the hero and the first supporting card share a row.
+   Below 900px nothing changes. Forms and prose stay at a readable 44rem, centred. */
+@media (min-width:900px){
+.gc-header-in{max-width:68rem;padding:0 var(--s6)}
+.gc-main.gc-wide{max-width:68rem;padding-left:var(--s6);padding-right:var(--s6)}
+.gc-wide>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.gc-wide>.gc-r-grid{max-width:none}
+.gc-r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--s4);align-items:start}
+.gc-r-grid[hidden]{display:none}
+.gc-r-grid>*{grid-column:1/-1;min-width:0}
+.gc-r-grid>.gc-hero{grid-column:1;grid-row:1;margin-top:0}
+.gc-r-grid>.gc-share-row{grid-column:1;grid-row:2}
+.gc-r-grid>.gc-r-side{grid-column:2;grid-row:1/span 2;margin-top:0!important}
+.gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.gc-r-grid>.gc-r-side[hidden]{display:none}
+}
+</style>
+<style>
+  .tr-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+  .tr-title h1{margin:0}
+  #tr-example.tr-off{visibility:hidden}
+  .tr-quick{color:var(--ink);margin:0 0 var(--s4)}
+  .tr-tool{display:flex;flex-direction:column;gap:var(--s3)}
+  .tr-tool h2{margin:0 0 var(--s3)}
+  .tr-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+  .tr-head h2{margin:0}
+  .tr-head select{width:auto;min-width:118px}
+  select.gc-input{padding:0 var(--s2)}
+  .tr-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+  .tr-players li,.tr-row{display:flex;gap:var(--s2);align-items:center}
+  .tr-players .gc-input{flex:1;min-width:0}
+  .tr-x{min-width:48px;padding:0;font-size:22px;line-height:1;color:var(--muted)}
+  .tr-more{margin-top:var(--s2)}
+  .tr-f{margin-top:var(--s3)}
+  .tr-f:first-child{margin-top:0}
+  .tr-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2)}
+  .tr-2 .gc-label{white-space:nowrap}
+  .tr-split{border:0;margin:var(--s3) 0 0;padding:0;min-width:0}
+  .tr-split legend{padding:0;float:left;margin-right:var(--s2);font-size:var(--fs-sm);font-weight:700;color:var(--ink-2);line-height:44px}
+  .tr-split .tr-all{float:right;display:flex;gap:var(--s1)}
+  .tr-split .tr-all .gc-btn{min-height:44px;padding:0 var(--s3)}
+  .tr-checks{clear:both;display:flex;flex-wrap:wrap;gap:0 var(--s4)}
+  .tr-chk{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+  .tr-chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .tr-chk span{display:flex;align-items:center;gap:var(--s2)}
+  .tr-chk span::before{content:"";flex:none;width:24px;height:24px;border:2px solid #64748b;border-radius:6px;background:var(--card) center/16px 16px no-repeat}
+  .tr-chk input:checked+span::before{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .tr-chk input:focus-visible+span::before{outline:3px solid #2563eb;outline-offset:2px}
+  .tr-btns{display:flex;gap:var(--s2);margin-top:var(--s3)}
+  .tr-btns .gc-btn{flex:1}
+  .tr-err{color:var(--danger);font-size:var(--fs-sm);margin-top:var(--s2)}
+  .tr-err:empty{display:none}
+  .tr-msg{font-size:var(--fs-sm);color:var(--ink-2);margin-top:var(--s2)}
+  .tr-msg:empty{display:none}
+  .tr-list{list-style:none;margin:var(--s3) 0 0;padding:0;min-height:44px}
+  .tr-list li{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--line)}
+  .tr-list li.tr-empty{border-top:0;color:var(--muted);font-size:var(--fs-sm);min-height:44px;padding:0}
+  .tr-list .tr-what{flex:1;min-width:0;overflow-wrap:anywhere}
+  .tr-list .tr-what span{display:block;font-size:var(--fs-sm);color:var(--muted)}
+  .tr-list .gc-btn{min-height:44px;padding:0 var(--s3);flex:none}
+  .tr-bet{margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s2)}
+  .tr-bet summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent);cursor:pointer}
+  .tr-bet-row{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s2)}
+  .tr-bet-row .tr-n{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-sm);font-weight:700}
+  .tr-bet-row .tr-sign{width:84px;padding:0;flex:none}
+  .tr-bet-row .gc-input{width:96px;flex:none}
+  .tr-sign[aria-pressed="true"]{color:var(--danger)}
+  .tr-help{font-size:var(--fs-sm);color:var(--muted);margin:0}
+  .tr-hero{min-height:196px}
+  .tr-hero .gc-kicker{margin:0}
+  #tr-pays{list-style:none;margin:var(--s2) 0 0;padding:0;min-height:68px}
+  #tr-pays li{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--fs-md);font-weight:700;padding:var(--s1) 0;border-bottom:1px solid rgba(255,255,255,.3);overflow-wrap:anywhere}
+  #tr-pays li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+  #tr-pays li.tr-none{display:block;border:0;font-size:var(--fs-lg);line-height:1.3}
+  #tr-total{margin:var(--s3) 0 0;font-size:var(--fs-sm);opacity:.95}
+  #tr-bal{list-style:none;margin:0;padding:0;min-height:44px}
+  #tr-bal li{display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+  #tr-bal li:first-child{border-top:0}
+  #tr-bal li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+  #tr-bal .neg{color:var(--danger)}
+  #tr-bal li.tr-sum{font-size:var(--fs-sm);color:var(--muted)}
+  #tr-bal li.tr-sum span:last-child{font-weight:400}
+  #tr-bal li.tr-empty{border:0;color:var(--muted);font-size:var(--fs-sm)}
+  .tr-actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
+  .tr-imp{display:none;margin-bottom:var(--s3);min-height:96px;border-color:var(--accent-line);background:var(--accent-soft)}
+  .tr-imp-wait .tr-imp,.tr-imp.tr-on{display:block}
+  .tr-imp h2{margin:0 0 var(--s1)}
+  .tr-imp.tr-bad{background:var(--warn-soft);border-color:#fcd34d}
+  .tr-imp select{margin-top:var(--s1)}
+  .tr-shared{display:none;border-color:var(--accent-line);background:var(--accent-soft);margin-bottom:var(--s3)}
+  .gc-view .tr-shared{display:block}
+  .gc-view .tr-own{display:none!important}
+  .tr-view-only{display:none}
+  .gc-view:not(.gc-view-err) .tr-view-only{display:block}
+  .gc-view #tr-result{order:-1}
+  .gc-view-err .tr-shared{background:var(--warn-soft);border-color:#fcd34d}
+  .gc-view-err .tr-tool{display:none}
+  /* a shared #t= link is decoded asynchronously: the page stays invisible until it is drawn (3 s failsafe), so nothing shifts */
+  .gc-wait main{visibility:hidden;animation:tr-reveal 0s 3s forwards}
+  @keyframes tr-reveal{to{visibility:visible}}
+  main [hidden]{display:none!important}
+  .gc-toast{width:max-content;max-width:calc(100vw - 2 * var(--s4));text-align:center;border-radius:16px}
+  .gc-next[hidden]{display:none}
+  .gc-learn{margin-top:var(--s8);border-top:1px solid var(--line);padding-top:var(--s6);color:var(--ink-2)}
+  .gc-learn h2{font-size:var(--fs-lg);color:var(--ink);margin:var(--s6) 0 var(--s3)}
+  .gc-learn h2:first-child{margin-top:0}
+  .gc-learn h3{font-size:var(--fs-md);color:var(--ink);margin:var(--s5) 0 var(--s2)}
+  .gc-learn p,.gc-learn li{margin:0 0 var(--s3)}
+  .gc-learn-list{padding-left:var(--s5);margin:0 0 var(--s3)}
+  .gc-learn-result{font-weight:700;color:var(--ink)}
+  .gc-learn-src{font-size:var(--fs-sm);color:var(--muted)}
+  .gc-learn p a{padding:12px 0}
+  .gc-faq-item{border-top:1px solid var(--line);padding-top:var(--s3)}
+  @media (max-width:359px){.tr-bet-row .gc-input{width:84px}.tr-bet-row .tr-sign{width:76px}}
+</style>
+<!-- seo:jsonld:start -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://golfcalculators.com/golf-trip-settle-up#app",
+   "name": "Golf Trip Settle-Up",
+   "url": "https://golfcalculators.com/golf-trip-settle-up",
+   "description": "Split golf trip costs and settle your Skins, Nassau, Wolf and Las Vegas bets in one list of who pays who. Free, no login, one shareable link.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "AUD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Golf Calculators",
+    "url": "https://golfcalculators.com/"
+   },
+   "dateModified": "2026-12-10",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://golfcalculators.com/golf-trip-settle-up#faq",
+   "url": "https://golfcalculators.com/golf-trip-settle-up",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do you split golf trip costs fairly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Split each cost equally between the people who shared it, not the whole group: enter who paid and tick who it was for. Amounts are worked out in cents. When a bill doesn't divide evenly, the first players ticked pay one cent more, so $100.00 between three is $33.34, $33.33 and $33.33."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I include Skins, Nassau, Wolf and Las Vegas results?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. At the end of a round on our Skins, Nassau, Wolf, Las Vegas or Nines calculator, tap Add to Golf Trip Settle-Up and the result joins your trip, with players matched by name. For any other bet, enter what each player won or lost by hand; the results must add up to $0.00."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does it keep payments to a minimum?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It nets everything first, so each player's costs paid, shares and bet results become one number. Then it finds groups of players who already balance among themselves and settles each group on its own. That gives the fewest payments possible, and nobody pays someone they don't need to."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my trip stored anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on our server, and there is no login. The trip is saved in this browser on this device. A shared link holds the trip after the # in the address, which browsers don't send to a server, so only people you send the link to can see it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if someone didn't play or drink?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Untick them on that item. Each cost is split only between the players ticked under Split between, so a non-drinker pays nothing towards the bar tab and someone who skipped a round pays no green fee for it."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://golfcalculators.com/golf-trip-settle-up#breadcrumb",
+   "name": "Golf Trip Settle-Up breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://golfcalculators.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Golf Trip Settle-Up",
+     "item": "https://golfcalculators.com/golf-trip-settle-up"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:jsonld:end -->
+<!-- Analytics (v9 P6): verbatim copy of /gc-ga.js. Production hostnames only; see /privacy. tests/run fails if it drifts. -->
+<script data-src="/gc-ga.js">/* gc-ga.js: golfcalculators.com Google Analytics 4 (G-DH32H3GWKE), v9 P6, Nov 2026. Inlined verbatim into every page
+   as <script data-src="/gc-ga.js">; tests/run fails if a copy drifts from this file.
+   - Loads only on the production hostnames (golfcalculators.com, www.): previews, drafts and localhost send nothing.
+   - page_location is always origin + path + the utm_* parameters only: never the #fragment (shared result links
+     carry names and scores in #r=) and never other query values (such as a handicap passed back with ?dh=).
+   - Anonymous events, each with one parameter, the tool ("skins", "stableford", "handicap", "daily-handicap", or "site"
+     for a page that is not a calculator): round_settled, result_shared, shared_link_opened, start_own_from_viewer,
+     hi_calculate (v10: a Handicap Index was worked out; never the scores, differentials or the index itself),
+     dh_calculate (v11: a Daily Handicap was worked out; never the handicap, ratings or result), email_signup and
+     email_dismiss (v11: never the email address). affiliate_click (v11) adds one more parameter, item: the gear id
+     from affiliates.json (lowercase letters, digits and hyphens only), and (v12) store: "au" or "us", the Amazon store
+     the link went to. The tool may also be "scramble" (v12).
+     scramble_calculate (v12: a scramble or Ambrose team handicap was worked out) carries one parameter only, mode:
+     "usga", "ambrose" or "custom"; never the tool, names, handicaps or the team handicap.
+     v13: the tool may also be "matchplay" or "nassau". matchplay_calculate (match play strokes were worked out) carries
+     one parameter only, format: "singles", "fourball-match", "foursomes" or "fourball-stroke"; nassau_settle (a Nassau
+     was settled) carries one parameter only, format: "1v1" or "2v2". Never names, handicaps, scores or money.
+     v16: the tool may also be "wolf". wolf_settle (a Wolf round was settled; never the Load example) carries one
+     parameter only, players: "3", "4" or "5". Never names, handicaps, scores or money.
+     v17: dh_chart_generated (a Daily Handicap lookup chart was made by the user, tool "daily-handicap"; never from an
+     opened share link or the example) carries {tool} only, like every standard event. Never slope, ratings or handicaps.
+     v19: the tool may also be "vegas" or "nines". vegas_settle (a Las Vegas round was settled; never the Load example)
+     carries one parameter only, players: "4". nines_settle (a Nines or Split Sixes round was settled; never the Load
+     example) carries two parameters only, mode: "nines" or "split6", and players: "3" or "4" (Nines is 3 players only).
+     Never names, handicaps, scores or money.
+     v20: the tool may also be "fourbbb". fourbbb_calculate (4BBB allowances were worked out after a user edit; once per
+     page load; never the Load example, an opened share link or a restore with no edit) carries one parameter only,
+     players: "4". Never names, handicaps, ratings or the allowances.
+     v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
+     (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
+     shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     Anything else is dropped. */
+(function () {
+  var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+    FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
+    PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  function pageLocation() {
+    var keep = (location.search || '').replace(/^\?/, '').split('&').filter(function (kv) { return /^utm_(source|medium|campaign|term|content)=[A-Za-z0-9_.-]*$/.test(kv); });
+    return location.origin + location.pathname + (keep.length ? '?' + keep.join('&') : '');
+  }
+  if (ON) {
+    window.gtag = gtag;
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(tag);
+    gtag('js', new Date());
+    gtag('config', ID, { page_location: pageLocation() });
+    var reset = function () { gtag('set', { page_location: pageLocation() }); };
+    addEventListener('popstate', reset);
+    addEventListener('hashchange', reset);
+  }
+  window.gcTrack = function (name, tool, item, store) {
+    if (name === 'scramble_calculate') { // v12: {mode} only
+      if (!ON || (tool !== 'scramble' && tool !== 'ambrose') || MODES.indexOf(item) < 0) return false;
+      gtag('event', name, tool === 'ambrose' ? { mode: item, tool: 'ambrose' } : { mode: item }); // v21: the Ambrose page adds {tool} so the two pages can be told apart
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(FORMATS, name)) { // v13: {format} only
+      var F = FORMATS[name];
+      if (!ON || tool !== F[0] || typeof item !== 'string' || F[1].indexOf(item) < 0) return false;
+      gtag('event', name, { format: item });
+      return true;
+    }
+    if (Object.prototype.hasOwnProperty.call(PLAYERS, name)) { // v16: {players} only
+      var P = PLAYERS[name];
+      if (!ON || tool !== P[0] || typeof item !== 'string' || P[1].indexOf(item) < 0) return false;
+      gtag('event', name, { players: item });
+      return true;
+    }
+    if (name === 'nines_settle') { // v19: {mode, players} only; Nines is 3 players, Split Sixes 3 or 4
+      if (!ON || tool !== 'nines' || !((item === 'nines' && store === '3') || (item === 'split6' && (store === '3' || store === '4')))) return false;
+      gtag('event', name, { mode: item, players: store });
+      return true;
+    }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
+    if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
+    var p = { tool: tool };
+    if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
+    gtag('event', name, p);
+    return true;
+  };
+})();
+</script>
+<script>(function () { var h = location.hash, c = document.documentElement.classList; if (/^#t=/.test(h)) c.add('gc-view', 'gc-wait'); else if (/^#g=/.test(h)) c.add('tr-imp-wait'); })(); // a shared trip (#t=) shows read-only with nothing drawn late; a game result (#g=) shows its card at once</script>
+</head>
+<body data-gc="trip-v1">
+<header class="gc-header"><div class="gc-header-in">
+  <a class="gc-brand" href="/" aria-label="Golf Calculators home"><img src="/favicon.svg" alt="" width="28" height="28"><span class="gc-word">Golf <span>Calculators</span></span></a>
+  <nav class="gc-nav" aria-label="Calculators">
+    <a href="/skins">Skins</a>
+    <a href="/stableford">Stableford</a>
+    <a href="/daily-handicap">Daily Hcp</a>
+    <a href="/handicap-calculator">Handicap</a>
+  </nav>
+</div></header>
+<main class="gc-main gc-wide">
+<div class="gc-card tr-shared" id="gc-shared" role="status"><h2 id="gc-shared-t" style="margin:0">Shared trip settle-up</h2><p class="gc-muted" id="gc-shared-p">Read-only, as entered by the organiser.</p></div>
+<div class="tr-title"><h1>Golf trip settle-up</h1><button type="button" class="gc-btn gc-btn-ghost tr-own" id="tr-example">Load example</button></div>
+<p class="tr-quick tr-own" id="tr-quick">Add who paid for the Airbnb, green fees, carts and drinks, add your Skins, Nassau, Wolf or Las Vegas results, and get the fewest payments that settle the whole trip. Amounts are in dollars and cents; one link shares it.</p>
+<div class="gc-card tr-imp tr-own" id="tr-imp" role="status" aria-live="polite"><h2 id="tr-imp-t">Adding the game result…</h2><div id="tr-imp-b"><p class="gc-muted">One moment.</p></div></div>
+<div class="tr-tool" id="tr-tool">
+<section class="gc-card tr-own" id="tr-players-card" aria-labelledby="tr-players-h">
+  <div class="tr-head"><h2 id="tr-players-h">Players</h2><label class="sr-only" for="tr-cur">Currency</label><select class="gc-input" id="tr-cur"><option value="AUD" selected>A$ AUD</option><option value="NZD">NZ$ NZD</option><option value="USD">US$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div>
+  <ol class="tr-players" id="tr-players">
+    <li><label class="sr-only" for="tr-p0">Player 1 name</label><input class="gc-input" type="text" id="tr-p0" data-p="0" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 1"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="0" aria-label="Remove Player 1">×</button></li>
+    <li><label class="sr-only" for="tr-p1">Player 2 name</label><input class="gc-input" type="text" id="tr-p1" data-p="1" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 2"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="1" aria-label="Remove Player 2">×</button></li>
+    <li><label class="sr-only" for="tr-p2">Player 3 name</label><input class="gc-input" type="text" id="tr-p2" data-p="2" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 3"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="2" aria-label="Remove Player 3">×</button></li>
+    <li><label class="sr-only" for="tr-p3">Player 4 name</label><input class="gc-input" type="text" id="tr-p3" data-p="3" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 4"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="3" aria-label="Remove Player 4">×</button></li>
+  </ol>
+  <script>
+  /* Returning visitor: put the saved player rows in the list before first paint, so the list does not grow when the main script restores them later (layout shift). Mirrors renderPlayers() and the player checks in validState(); the main script still validates everything and re-renders the same rows. */
+  (function () {
+    try {
+      var o = JSON.parse(localStorage.getItem('gc_trip_v1') || 'null'), p = o && o.v === 1 && o.p;
+      if (!Array.isArray(p) || p.length < 1 || p.length > 20 || ['AUD', 'NZD', 'USD', 'GBP', 'EUR'].indexOf(o.c) < 0 || !Array.isArray(o.e) || !Array.isArray(o.g)) return;
+      var h = '', i, x, n = p.length;
+      for (i = 0; i < n; i++) { if (typeof p[i] !== 'string' || Array.from(p[i]).length > 64) return; }
+      var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+      for (i = 0; i < n; i++) {
+        x = p[i]; if (x.normalize) x = x.normalize('NFC');
+        x = Array.from(x.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim()).slice(0, 16).join('').trim();
+        h += '<li><label class="sr-only" for="tr-p' + i + '">Player ' + (i + 1) + ' name</label><input class="gc-input" type="text" id="tr-p' + i + '" data-p="' + i + '" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player ' + (i + 1) + '" value="' + esc(x) + '">'
+          + '<button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="' + i + '" aria-label="Remove ' + esc(x || 'Player ' + (i + 1)) + '"' + (n < 2 ? ' disabled' : '') + '>\u00d7</button></li>';
+      }
+      document.getElementById('tr-players').innerHTML = h;
+      document.getElementById('tr-cur').value = o.c;
+    } catch (e) {}
+  })();
+  </script>
+  <button type="button" class="gc-btn gc-btn-secondary gc-btn-block tr-more" id="tr-add-player">+ Add player</button>
+  <p class="tr-err" id="tr-p-msg" role="alert"></p>
+</section>
+<section class="gc-card" id="tr-ex-card" aria-labelledby="tr-ex-h">
+  <h2 id="tr-ex-h">Trip costs</h2>
+  <form class="tr-own" id="tr-ex-form" novalidate>
+    <div class="tr-f"><label class="gc-label" for="tr-ex-desc">What was it for?</label><input class="gc-input" type="text" id="tr-ex-desc" maxlength="40" autocomplete="off" placeholder="Airbnb, green fees, drinks"></div>
+    <div class="tr-f tr-2"><div><label class="gc-label" for="tr-ex-amt">Amount ($)</label><input class="gc-input" type="text" inputmode="decimal" id="tr-ex-amt" autocomplete="off" placeholder="0.00" aria-describedby="tr-ex-err"></div>
+      <div><label class="gc-label" for="tr-ex-payer">Paid by</label><select class="gc-input" id="tr-ex-payer"><option value="0">Player 1</option><option value="1">Player 2</option><option value="2">Player 3</option><option value="3">Player 4</option></select></div></div>
+    <div class="tr-f"><label class="gc-label" for="tr-ex-cat">Category</label><select class="gc-input" id="tr-ex-cat"><option value="0">Accommodation</option><option value="1">Green fees</option><option value="2">Carts</option><option value="3">Food &amp; drink</option><option value="4">Transport</option><option value="5" selected>Other</option></select></div>
+    <fieldset class="tr-split" id="tr-ex-split"><legend>Split between</legend><span class="tr-all"><button type="button" class="gc-btn gc-btn-ghost" id="tr-ex-all">All</button><button type="button" class="gc-btn gc-btn-ghost" id="tr-ex-none">None</button></span><div class="tr-checks" id="tr-ex-checks"><label class="tr-chk"><input type="checkbox" value="0" checked> <span>Player 1</span></label><label class="tr-chk"><input type="checkbox" value="1" checked> <span>Player 2</span></label><label class="tr-chk"><input type="checkbox" value="2" checked> <span>Player 3</span></label><label class="tr-chk"><input type="checkbox" value="3" checked> <span>Player 4</span></label></div></fieldset>
+    <p class="tr-err" id="tr-ex-err" role="alert"></p>
+    <div class="tr-btns"><button type="submit" class="gc-btn gc-btn-primary" id="tr-ex-add">Add cost</button><button type="button" class="gc-btn gc-btn-secondary" id="tr-ex-cancel" hidden>Cancel</button></div>
+  </form>
+  <ul class="tr-list" id="tr-ex-list" aria-label="Costs"><li class="tr-empty">No costs yet.</li></ul>
+</section>
+<section class="gc-card" id="tr-games-card" aria-labelledby="tr-games-h">
+  <h2 id="tr-games-h">Bets and games</h2>
+  <p class="tr-help tr-own">On the <a href="/skins">Skins</a>, <a href="/nassau-calculator">Nassau</a>, <a href="/wolf-golf-calculator">Wolf</a>, <a href="/las-vegas-golf-calculator">Las Vegas</a> or <a href="/nines-calculator">Nines</a> result, tap <strong>Add to Golf Trip Settle-Up</strong>. Or enter a result by hand.</p>
+  <ul class="tr-list" id="tr-games" aria-label="Bet results"><li class="tr-empty">No bet results yet.</li></ul>
+  <details class="tr-bet tr-own" id="tr-bet-box"><summary>Enter a bet result by hand</summary>
+  <form id="tr-bet-add" novalidate>
+    <div class="tr-f"><label class="gc-label" for="tr-bet-label">Name of the bet</label><input class="gc-input" type="text" id="tr-bet-label" maxlength="24" autocomplete="off" placeholder="Closest to the pin"></div>
+    <p class="tr-help" style="margin-top:var(--s2)">What each player won (+) or lost (−). The results must add up to $0.00.</p>
+    <div id="tr-bet-rows"><div class="tr-bet-row"><span class="tr-n" id="tr-bn0">Player 1</span><button type="button" class="gc-btn gc-btn-secondary tr-sign" data-sign="0" aria-pressed="false" aria-label="Player 1 wins this amount (tap to switch to pays)">+ wins</button><input class="gc-input" type="text" inputmode="decimal" id="tr-ba0" autocomplete="off" placeholder="0.00" aria-labelledby="tr-bn0"></div><div class="tr-bet-row"><span class="tr-n" id="tr-bn1">Player 2</span><button type="button" class="gc-btn gc-btn-secondary tr-sign" data-sign="1" aria-pressed="false" aria-label="Player 2 wins this amount (tap to switch to pays)">+ wins</button><input class="gc-input" type="text" inputmode="decimal" id="tr-ba1" autocomplete="off" placeholder="0.00" aria-labelledby="tr-bn1"></div><div class="tr-bet-row"><span class="tr-n" id="tr-bn2">Player 3</span><button type="button" class="gc-btn gc-btn-secondary tr-sign" data-sign="2" aria-pressed="false" aria-label="Player 3 wins this amount (tap to switch to pays)">+ wins</button><input class="gc-input" type="text" inputmode="decimal" id="tr-ba2" autocomplete="off" placeholder="0.00" aria-labelledby="tr-bn2"></div><div class="tr-bet-row"><span class="tr-n" id="tr-bn3">Player 4</span><button type="button" class="gc-btn gc-btn-secondary tr-sign" data-sign="3" aria-pressed="false" aria-label="Player 4 wins this amount (tap to switch to pays)">+ wins</button><input class="gc-input" type="text" inputmode="decimal" id="tr-ba3" autocomplete="off" placeholder="0.00" aria-labelledby="tr-bn3"></div></div>
+    <p class="tr-err" id="tr-bet-err" role="alert"></p>
+    <div class="tr-btns"><button type="submit" class="gc-btn gc-btn-primary" id="tr-bet-save">Add bet result</button></div>
+  </form></details>
+</section>
+<section id="tr-result" aria-labelledby="tr-result-h">
+  <div class="gc-hero tr-hero" id="tr-hero"><h2 class="gc-kicker" id="tr-result-h">Who pays who</h2><ol id="tr-pays"><li class="tr-none">Add an expense or a bet result to see who pays who.</li></ol><p id="tr-total">Trip costs $0.00</p></div>
+  <div class="tr-view-only" id="tr-view-actions"><button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="tr-edit-copy" style="margin-top:var(--s3)">Edit a copy</button></div>
+  <div class="tr-actions tr-own"><button type="button" class="gc-btn gc-btn-primary" id="tr-share">Share link</button><button type="button" class="gc-btn gc-btn-secondary" id="tr-copy">Copy summary</button></div>
+  <p class="tr-msg tr-own" id="tr-share-msg" role="status"></p>
+  <div class="gc-card" style="margin-top:var(--s3)"><h2>Each player</h2><ul id="tr-bal"><li class="tr-empty">Balances show here.</li></ul></div>
+  <div class="tr-own" style="margin-top:var(--s3)"><button type="button" class="gc-btn gc-btn-secondary gc-btn-block" id="tr-new">Start a new trip</button></div>
+  <p class="gc-muted tr-own" style="margin-top:var(--s3)">Your trip is saved on this device only. A shared link holds the trip after the # and is never sent to our server. <a href="#how-h">How it works</a></p>
+</section>
+</div>
+<script>
+/* Golf Trip Settle-Up (v22). Trip costs and bet results in integer cents, netted per player and settled in the true
+   minimum number of payments (the PO's v22-settle-ref.js engine, copied verbatim below). Rendered here, straight after
+   the containers, so a returning visitor's saved trip is drawn before the first paint (no layout shift).
+   State {v:1,c,p:[names],e:[[desc,cat,payer,cents,mask]],g:[[kind,label,[cents]]]} lives in localStorage gc_trip_v1
+   and, when shared, after the # (#t=), never in the query string or on a server. */
+(function () {
+  'use strict';
+  // ---- engine: v22-settle-ref.js (PO), verbatim ----
+  function shares(amount, mask, n) { // amount cents, mask = bitmask of players sharing, n players -> array of cents owed
+    var sel = []; for (var i = 0; i < n; i++) if (mask >> i & 1) sel.push(i);
+    var k = sel.length, base = Math.floor(amount / k), r = amount - base * k, out = new Array(n).fill(0);
+    sel.forEach(function (p, j) { out[p] = base + (j < r ? 1 : 0); }); // first r selected players (player order) pay +1 cent
+    return out;
+  }
+  function nets(n, expenses, games) { // expenses: [{payer, amount, mask}], games: [[cents per player]] -> cents per player
+    var b = new Array(n).fill(0);
+    expenses.forEach(function (e) { b[e.payer] += e.amount; shares(e.amount, e.mask, n).forEach(function (s, i) { b[i] -= s; }); });
+    games.forEach(function (g) { g.forEach(function (c, i) { b[i] += c; }); });
+    return b;
+  }
+  function greedy(ids, b) { // largest debtor pays largest creditor; ties by lower player index
+    var cr = ids.filter(function (i) { return b[i] > 0; }).map(function (i) { return { i: i, a: b[i] }; });
+    var dr = ids.filter(function (i) { return b[i] < 0; }).map(function (i) { return { i: i, a: -b[i] }; });
+    var cmp = function (p, q) { return q.a - p.a || p.i - q.i; }, out = [];
+    while (cr.length && dr.length) {
+      cr.sort(cmp); dr.sort(cmp);
+      var c = cr[0], d = dr[0], m = Math.min(c.a, d.a);
+      out.push({ from: d.i, to: c.i, amount: m }); c.a -= m; d.a -= m;
+      if (!c.a) cr.shift(); if (!d.a) dr.shift();
+    }
+    return out;
+  }
+  function settle(b) { // exact minimum number of transfers for <=20 non-zero players, else greedy
+    var ids = []; b.forEach(function (v, i) { if (v) ids.push(i); });
+    var m = ids.length; if (m === 0) return [];
+    if (m > 20) return greedy(ids, b);
+    var N = 1 << m, sum = new Int32Array(N), dp = new Int8Array(N), i, mask;
+    for (mask = 1; mask < N; mask++) { var low = 31 - Math.clz32(mask & -mask); sum[mask] = sum[mask & (mask - 1)] + b[ids[low]]; }
+    for (mask = 1; mask < N; mask++) { var best = 0; for (i = 0; i < m; i++) if (mask >> i & 1) { var v = dp[mask ^ (1 << i)]; if (v > best) best = v; } dp[mask] = best + (sum[mask] === 0 ? 1 : 0); }
+    // walk back from the full set removing the LOWEST index that keeps the optimum; zero-sum prefixes cut the groups
+    var groups = [], cur = [], mk = N - 1;
+    while (mk) {
+      var want = dp[mk] - (sum[mk] === 0 ? 1 : 0); if (sum[mk] === 0 && cur.length) { groups.push(cur); cur = []; }
+      for (i = 0; i < m; i++) if ((mk >> i & 1) && dp[mk ^ (1 << i)] === want) break;
+      cur.push(ids[i]); mk ^= 1 << i;
+    }
+    if (cur.length) groups.push(cur);
+    var out = []; groups.forEach(function (g) { out = out.concat(greedy(g.slice().sort(function (a, c) { return a - c; }), b)); });
+    return out.sort(function (a, c) { return a.from - c.from || a.to - c.to; }); // display order: payer index, then payee index
+  }
+  // ---- page ----
+  var KEY = 'gc_trip_v1', MAXP = 20, MAXE = 40, MAXG = 8, MAXC = 100000000, MAXLINK = 4096;
+  var CURS = { AUD: '$', NZD: '$', USD: '$', GBP: '\u00a3', EUR: '\u20ac' };
+  var CATS = ['Accommodation', 'Green fees', 'Carts', 'Food & drink', 'Transport', 'Other'];
+  var KINDS = { skins: 'Skins', nassau: 'Nassau', wolf: 'Wolf', vegas: 'Las Vegas', nines: 'Nines', manual: 'Bet' };
+  var URL0 = 'https://golfcalculators.com/golf-trip-settle-up';
+  var EXAMPLE = { v: 1, c: 'AUD', p: ['Alex', 'Blake', 'Casey', 'Drew'], e: [['Airbnb', 0, 2, 48000, 15], ['Drinks', 3, 3, 9300, 7]], g: [['skins', 'Skins', [-7500, -7500, -3500, 18500]]] };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function clean(s, max) { // = GCShare.cleanText (gc-share.js loads after this script)
+    if (typeof s !== 'string') return '';
+    if (s.normalize) s = s.normalize('NFC');
+    s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+    return Array.from(s).slice(0, max).join('').trim();
+  }
+  function blank() { return { v: 1, c: 'AUD', p: ['', '', '', ''], e: [], g: [] }; }
+  function copy(o) { return JSON.parse(JSON.stringify(o)); }
+  function isInt(x) { return typeof x === 'number' && isFinite(x) && Math.floor(x) === x; }
+  function own(o, k) { return o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; }
+  // Amount text -> integer cents, or null. Decimal-string parser: never parseFloat * 100.
+  function parseAmt(t) {
+    var s = String(t == null ? '' : t).replace(/[\s$,\u00a3\u20ac]/g, '').replace(/^(A|NZ|US)/i, '');
+    var m = /^(\d{0,7})(?:\.(\d{0,2}))?$/.exec(s);
+    if (!m || (!m[1] && !m[2])) return null;
+    return parseInt(m[1] || '0', 10) * 100 + parseInt(((m[2] || '') + '00').slice(0, 2), 10);
+  }
+  // A whole trip, from storage or a #t= link: hostile input, so only known fields with checked types are kept.
+  function validState(o) {
+    if (!o || typeof o !== 'object' || own(o, 'v') !== 1) return null;
+    var c = own(o, 'c'), p = own(o, 'p'), e = own(o, 'e'), g = own(o, 'g');
+    if (!Object.prototype.hasOwnProperty.call(CURS, c) || !Array.isArray(p) || !Array.isArray(e) || !Array.isArray(g)) return null;
+    var n = p.length; if (n < 1 || n > MAXP || e.length > MAXE || g.length > MAXG) return null;
+    if (!p.every(function (x) { return typeof x === 'string' && Array.from(x).length <= 64; })) return null;
+    var full = (1 << n) - 1, out = { v: 1, c: c, p: p.map(function (x) { return clean(x, 16); }), e: [], g: [] };
+    for (var i = 0; i < e.length; i++) {
+      var x = e[i]; if (!Array.isArray(x) || x.length !== 5) return null;
+      if (typeof x[0] !== 'string' || Array.from(x[0]).length > 64 || !isInt(x[1]) || x[1] < 0 || x[1] >= CATS.length || !isInt(x[2]) || x[2] < 0 || x[2] >= n
+        || !isInt(x[3]) || x[3] < 1 || x[3] > MAXC || !isInt(x[4]) || x[4] < 1 || x[4] > full) return null;
+      out.e.push([clean(x[0], 40), x[1], x[2], x[3], x[4]]);
+    }
+    for (i = 0; i < g.length; i++) {
+      var y = g[i]; if (!Array.isArray(y) || y.length !== 3) return null;
+      if (!Object.prototype.hasOwnProperty.call(KINDS, y[0]) || typeof y[1] !== 'string' || Array.from(y[1]).length > 64 || !Array.isArray(y[2]) || y[2].length !== n) return null;
+      if (!y[2].every(function (v) { return isInt(v) && Math.abs(v) <= MAXC; }) || y[2].reduce(function (a, v) { return a + v; }, 0) !== 0) return null;
+      out.g.push([y[0], clean(y[1], 24) || KINDS[y[0]], y[2].slice()]);
+    }
+    return out;
+  }
+  // A game result from a calculator page (#g=): {v:1,k,n:[names],c:[net cents]}; anything else is refused.
+  function validGame(o) {
+    if (!o || typeof o !== 'object' || own(o, 'v') !== 1) return null;
+    var k = own(o, 'k'), n = own(o, 'n'), c = own(o, 'c');
+    if (['skins', 'nassau', 'wolf', 'vegas', 'nines'].indexOf(k) < 0 || !Array.isArray(n) || !Array.isArray(c)) return null;
+    if (n.length < 2 || n.length > MAXP || c.length !== n.length) return null;
+    var names = [];
+    for (var i = 0; i < n.length; i++) { if (typeof n[i] !== 'string' || Array.from(n[i]).length > 32) return null; var t = clean(n[i], 99); if (!t || Array.from(t).length > 16) return null; names.push(t); }
+    if (!c.every(function (v) { return isInt(v) && Math.abs(v) <= MAXC; }) || c.reduce(function (a, v) { return a + v; }, 0) !== 0) return null;
+    return { k: k, n: names, c: c.slice() };
+  }
+  function load() { try { var s = validState(JSON.parse(localStorage.getItem(KEY) || 'null')); if (s) return s; } catch (e) {} return blank(); }
+  var S = load(), VIEW = false, EX = false, EDIT = -1, MASK = (1 << S.p.length) - 1, SIGN = [], SENT = {}, NEWARM = 0;
+  function save() { if (VIEW) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function hasData(s) { return s.e.length > 0 || s.g.length > 0; }
+  function sym() { return CURS[S.c] || '$'; }
+  function money(c, sy) { var a = Math.abs(c), d = String(Math.floor(a / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (c < 0 ? '\u2212' : '') + (sy || sym()) + d + '.' + String(a % 100 + 100).slice(1); }
+  function signed(c) { return (c > 0 ? '+' : '') + money(c); }
+  function names(s) { // display names: blank = "Player N"; case-insensitive duplicates get " (2)"
+    var seen = {};
+    return s.p.map(function (x, i) { var b = x || 'Player ' + (i + 1), k = b.toLowerCase(); seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? b + ' (' + seen[k] + ')' : b; });
+  }
+  function compute(s) {
+    var n = s.p.length, ex = s.e.map(function (x) { return { payer: x[2], amount: x[3], mask: x[4] }; });
+    var b = nets(n, ex, s.g.map(function (g) { return g[2]; }));
+    if (b.reduce(function (a, v) { return a + v; }, 0) !== 0) throw new Error('trip nets must sum to 0');
+    var t = n > 1 ? settle(b) : [], chk = b.slice();
+    t.forEach(function (x) { chk[x.from] += x.amount; chk[x.to] -= x.amount; });
+    if (chk.some(function (v) { return v; })) throw new Error('transfers must leave every net at 0');
+    return { nets: b, transfers: t, total: s.e.reduce(function (a, x) { return a + x[3]; }, 0), names: names(s) };
+  }
+  function bitCount(m) { var k = 0; while (m) { k += m & 1; m >>>= 1; } return k; }
+  function dropBit(m, i) { return (m & ((1 << i) - 1)) | ((m >>> (i + 1)) << i); }
+  function splitText(x, nm, n) {
+    var k = bitCount(x[4]);
+    if (x[4] === (1 << n) - 1) return k === 1 ? 'just ' + esc(nm[0]) : 'split ' + k + ' ways';
+    var who = []; nm.forEach(function (v, i) { if (x[4] >> i & 1) who.push(esc(v)); });
+    return k === 1 ? 'for ' + who[0] : 'split ' + who.join(', ');
+  }
+  function summary(r, link) { // <= 8 lines, plain text, link last
+    var n = S.p.length, games = S.g.length, L = ['Golf trip settle-up: ' + n + ' player' + (n === 1 ? '' : 's'), 'Costs ' + money(r.total) + (games ? ' + ' + games + ' game' + (games === 1 ? '' : 's') : '')];
+    var t = r.transfers, show = t.length > 5 ? 4 : t.length;
+    if (!t.length) L.push(hasData(S) && n > 1 ? 'Everyone is square. No payments.' : n < 2 && hasData(S) ? 'Add a second player to settle up.' : 'No costs or bets yet.');
+    for (var i = 0; i < show; i++) L.push(r.names[t[i].from] + ' pays ' + r.names[t[i].to] + ' ' + money(t[i].amount));
+    if (t.length > show) L.push('+ ' + (t.length - show) + ' more: see link');
+    if (link) L.push(link);
+    var txt = L.join('\n');
+    return window.GCShare ? GCShare.gsm(txt) : txt;
+  }
+  // ---- rendering ----
+  function renderPlayers() {
+    var n = S.p.length;
+    $('tr-players').innerHTML = S.p.map(function (x, i) {
+      return '<li><label class="sr-only" for="tr-p' + i + '">Player ' + (i + 1) + ' name</label><input class="gc-input" type="text" id="tr-p' + i + '" data-p="' + i + '" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player ' + (i + 1) + '" value="' + esc(x) + '">'
+        + '<button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="' + i + '" aria-label="Remove ' + esc(x || 'Player ' + (i + 1)) + '"' + (n < 2 ? ' disabled' : '') + '>\u00d7</button></li>';
+    }).join('');
+    $('tr-add-player').disabled = n >= MAXP;
+    $('tr-cur').value = S.c;
+  }
+  function renderForms(nm) {
+    var n = S.p.length, pv = +$('tr-ex-payer').value || 0;
+    $('tr-ex-payer').innerHTML = nm.map(function (x, i) { return '<option value="' + i + '">' + esc(x) + '</option>'; }).join('');
+    $('tr-ex-payer').value = String(Math.min(pv, n - 1));
+    $('tr-ex-checks').innerHTML = nm.map(function (x, i) { return '<label class="tr-chk"><input type="checkbox" value="' + i + '"' + (MASK >> i & 1 ? ' checked' : '') + '> <span>' + esc(x) + '</span></label>'; }).join('');
+    var keep = []; for (var i = 0; i < n; i++) { var el = $('tr-ba' + i); keep.push(el ? el.value : ''); }
+    $('tr-bet-rows').innerHTML = nm.map(function (x, i) {
+      var neg = SIGN[i] === -1;
+      return '<div class="tr-bet-row"><span class="tr-n" id="tr-bn' + i + '">' + esc(x) + '</span><button type="button" class="gc-btn gc-btn-secondary tr-sign" data-sign="' + i + '" aria-pressed="' + neg + '" aria-label="' + esc(x) + (neg ? ' pays this amount (tap to switch to wins)' : ' wins this amount (tap to switch to pays)') + '">' + (neg ? '\u2212 pays' : '+ wins') + '</button>'
+        + '<input class="gc-input" type="text" inputmode="decimal" id="tr-ba' + i + '" autocomplete="off" placeholder="0.00" aria-labelledby="tr-bn' + i + '" value="' + esc(keep[i] || '') + '"></div>';
+    }).join('');
+  }
+  function renderLists(nm) {
+    var n = S.p.length;
+    $('tr-ex-list').innerHTML = S.e.length ? S.e.map(function (x, i) {
+      return '<li><span class="tr-what"><b>' + esc(x[0] || CATS[x[1]]) + '</b> ' + money(x[3]) + ' <span>' + esc(CATS[x[1]]) + ' \u00b7 paid by ' + esc(nm[x[2]]) + ' \u00b7 ' + splitText(x, nm, n) + '</span></span> '
+        + (VIEW ? '' : '<button type="button" class="gc-btn gc-btn-ghost" data-edit="' + i + '" aria-label="Edit ' + esc(x[0] || CATS[x[1]]) + '">Edit</button><button type="button" class="gc-btn gc-btn-ghost" data-del="' + i + '" aria-label="Delete ' + esc(x[0] || CATS[x[1]]) + '">Delete</button>') + '</li>';
+    }).join('') : '<li class="tr-empty">No costs yet.</li>';
+    $('tr-games').innerHTML = S.g.length ? S.g.map(function (g, i) {
+      var parts = []; g[2].forEach(function (c, j) { if (c) parts.push(esc(nm[j]) + ' ' + signed(c)); });
+      return '<li><span class="tr-what"><b>' + esc(g[1]) + '</b> <span>' + (parts.join(' \u00b7 ') || 'All square') + '</span></span>'
+        + (VIEW ? '' : '<button type="button" class="gc-btn gc-btn-ghost" data-gdel="' + i + '" aria-label="Delete ' + esc(g[1]) + '">Delete</button>') + '</li>';
+    }).join('') : '<li class="tr-empty">No bet results yet.</li>';
+  }
+  function renderResult(r) {
+    var n = S.p.length, t = r.transfers, data = hasData(S);
+    var pays;
+    if (!data) pays = '<li class="tr-none">Add an expense or a bet result to see who pays who.</li>';
+    else if (n < 2) pays = '<li class="tr-none">Add a second player to settle up.</li>';
+    else if (!t.length) pays = '<li class="tr-none">Everyone is square. No payments.</li>';
+    else pays = t.map(function (x) { return '<li><span>' + esc(r.names[x.from]) + ' pays ' + esc(r.names[x.to]) + '</span> <span>' + money(x.amount) + '</span></li>'; }).join('');
+    $('tr-pays').innerHTML = pays;
+    $('tr-total').textContent = 'Trip costs ' + money(r.total) + (S.g.length ? ' \u00b7 ' + S.g.length + ' game' + (S.g.length === 1 ? '' : 's') : '') + (t.length ? ' \u00b7 ' + t.length + ' payment' + (t.length === 1 ? '' : 's') : '');
+    $('tr-bal').innerHTML = data ? r.nets.map(function (c, i) {
+      return '<li><span>' + esc(r.names[i]) + '</span> <span' + (c < 0 ? ' class="neg"' : '') + '>' + (c > 0 ? '+' + money(c) + ' receives' : c < 0 ? money(c) + ' pays' : money(0) + ' \u00b7 square') + '</span></li>';
+    }).join('') + '<li class="tr-sum"><span>Adds up to</span> <span>' + money(r.nets.reduce(function (a, c) { return a + c; }, 0)) + '</span></li>' : '<li class="tr-empty">Balances show here.</li>';
+    $('tr-share').disabled = $('tr-copy').disabled = !data;
+    $('tr-example').classList.toggle('tr-off', data || VIEW);
+  }
+  function render(act) {
+    var r = compute(S), nm = r.names;
+    if (!VIEW) renderForms(nm);
+    renderLists(nm); renderResult(r);
+    if (act && !VIEW && !EX && r.transfers.length) { // trip_settled: once per distinct trip (names aside); never the example or a viewer
+      var k = JSON.stringify([S.p.length, S.e, S.g]);
+      if (!SENT[k]) { SENT[k] = 1; track('trip_settled'); }
+    }
+    return r;
+  }
+  function track(name, item) { if (window.gcTrack) window.gcTrack(name, 'trip', item); }
+  function changed() { EX = false; $('tr-share-msg').textContent = ''; save(); render(true); }
+  render(false); renderPlayers();
+  // ---- the rest needs gc-share.js (inlined after the footer) ----
+  function toast(msg) { var t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function copyText(text, msg) {
+    var done = function () { toast(msg); }, fall = function () { var a = document.createElement('textarea'); a.value = text; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(done, fall);
+    fall(); return Promise.resolve();
+  }
+  function linkBase() { return /^https:\/\/(www\.)?golfcalculators\.com$/.test(location.origin) ? URL0 : location.origin + location.pathname; }
+  function makeLink() { // -> Promise of the share link, or null when the code is over the 4096-character cap
+    return GCShare.encode(S).then(function (code) { return code.length > MAXLINK ? null : linkBase() + '?utm_source=share&utm_medium=link&utm_campaign=trip#t=' + code; }, function () { return null; });
+  }
+  var TOOBIG = 'Too big for one link: remove a few items or use Copy summary';
+  function share() {
+    var r = compute(S);
+    return makeLink().then(function (link) {
+      if (!link) { $('tr-share-msg').textContent = TOOBIG; return; }
+      $('tr-share-msg').textContent = '';
+      track('trip_shared');
+      if (navigator.share) return navigator.share({ title: 'Golf trip settle-up', text: summary(r, ''), url: link }).catch(function () {});
+      return copyText(link, 'Link copied');
+    });
+  }
+  function copySummary() {
+    var r = compute(S);
+    return makeLink().then(function (link) { track('trip_shared'); return copyText(summary(r, link || ''), 'Summary copied'); });
+  }
+  function readPlayersFromInputs() { S.p = S.p.map(function (x, i) { var el = $('tr-p' + i); return el ? clean(el.value, 16) : x; }); }
+  function removePlayer(i) {
+    var nm = names(S), msg = '';
+    S.e.forEach(function (x) { if (!msg && x[2] === i) msg = nm[i] + ' paid for ' + (x[0] || CATS[x[1]]) + ', so they can\u2019t be removed. Change or delete that cost first.'; });
+    S.g.forEach(function (g) { if (!msg && g[2][i]) msg = nm[i] + ' has a result in ' + g[1] + ', so they can\u2019t be removed. Delete that result first.'; });
+    S.e.forEach(function (x) { if (!msg && x[4] === 1 << i) msg = nm[i] + ' is the only one sharing ' + (x[0] || CATS[x[1]]) + '. Change or delete that cost first.'; });
+    if (!msg && S.p.length < 2) msg = 'A trip needs at least one player.';
+    $('tr-p-msg').textContent = msg;
+    if (msg) return;
+    S.p.splice(i, 1);
+    S.e.forEach(function (x) { x[4] = dropBit(x[4], i); if (x[2] > i) x[2]--; });
+    S.g.forEach(function (g) { g[2].splice(i, 1); });
+    MASK = dropBit(MASK, i); SIGN.splice(i, 1);
+    if (!MASK) MASK = (1 << S.p.length) - 1;
+    if (EDIT >= 0) cancelEdit();
+    renderPlayers(); changed();
+    var f = $('tr-p' + Math.min(i, S.p.length - 1)); if (f) f.focus();
+  }
+  function addPlayer() {
+    if (S.p.length >= MAXP) { $('tr-p-msg').textContent = 'A trip can have up to 20 players.'; return; }
+    S.p.push(''); MASK |= 1 << (S.p.length - 1); $('tr-p-msg').textContent = '';
+    renderPlayers(); changed(); $('tr-p' + (S.p.length - 1)).focus();
+  }
+  function readMask() { var m = 0; [].forEach.call($('tr-ex-checks').querySelectorAll('input'), function (c) { if (c.checked) m |= 1 << +c.value; }); return m; }
+  function cancelEdit() { EDIT = -1; $('tr-ex-add').textContent = 'Add cost'; $('tr-ex-cancel').hidden = true; $('tr-ex-desc').value = ''; $('tr-ex-amt').value = ''; $('tr-ex-err').textContent = ''; $('tr-ex-amt').removeAttribute('aria-invalid'); }
+  function addCost() {
+    var err = '', amt = parseAmt($('tr-ex-amt').value), m = readMask(), payer = +$('tr-ex-payer').value, cat = +$('tr-ex-cat').value;
+    if (amt == null || amt < 1) err = 'Enter an amount above $0.00, with up to 2 decimal places.';
+    else if (amt > MAXC) err = 'Enter an amount up to $1,000,000.00.';
+    else if (!m) err = 'Tick at least one player to split it between.';
+    else if (EDIT < 0 && S.e.length >= MAXE) err = 'A trip can have up to 40 costs.';
+    $('tr-ex-err').textContent = err;
+    if (amt == null || amt < 1 || amt > MAXC) $('tr-ex-amt').setAttribute('aria-invalid', 'true'); else $('tr-ex-amt').removeAttribute('aria-invalid');
+    if (err) return false;
+    var row = [clean($('tr-ex-desc').value, 40), cat >= 0 && cat < CATS.length ? cat : 5, payer >= 0 && payer < S.p.length ? payer : 0, amt, m];
+    if (EDIT >= 0) S.e[EDIT] = row; else S.e.push(row);
+    MASK = (1 << S.p.length) - 1; cancelEdit(); changed();
+    $('tr-ex-desc').focus();
+    return true;
+  }
+  function editCost(i) {
+    var x = S.e[i]; if (!x) return;
+    EDIT = i; MASK = x[4]; render(false);
+    $('tr-ex-desc').value = x[0]; $('tr-ex-amt').value = (x[3] / 100).toFixed(2); $('tr-ex-payer').value = String(x[2]); $('tr-ex-cat').value = String(x[1]);
+    $('tr-ex-add').textContent = 'Save cost'; $('tr-ex-cancel').hidden = false; $('tr-ex-desc').focus();
+  }
+  function addBet() {
+    var n = S.p.length, c = [], bad = false, any = false;
+    for (var i = 0; i < n; i++) {
+      var raw = String($('tr-ba' + i).value || '').trim(), neg = /^[-\u2212]/.test(raw), v = raw === '' ? 0 : parseAmt(raw.replace(/^[-\u2212+]/, ''));
+      if (v == null || v > MAXC) { bad = true; v = 0; }
+      if (neg) { SIGN[i] = -1; }
+      var s = (SIGN[i] === -1 ? -1 : 1) * v; if (v) any = true; c.push(s);
+    }
+    var sum = c.reduce(function (a, v) { return a + v; }, 0), err = '';
+    if (bad) err = 'Enter each amount in dollars and cents, like 12.50.';
+    else if (!any) err = 'Enter what at least two players won or lost.';
+    else if (sum !== 0) err = 'Bet results must add up to ' + money(0) + ' (currently ' + (sum > 0 ? '+' : '') + money(sum) + ')';
+    else if (S.g.length >= MAXG) err = 'A trip can have up to 8 games. Delete one to add this.';
+    $('tr-bet-err').textContent = err;
+    if (err) { renderForms(names(S)); return false; }
+    var label = clean($('tr-bet-label').value, 24) || 'Bet ' + (S.g.length + 1);
+    S.g.push(['manual', label, c]); SIGN = [];
+    for (i = 0; i < n; i++) $('tr-ba' + i).value = '';
+    $('tr-bet-label').value = '';
+    track('trip_game_added', 'manual'); changed();
+    return true;
+  }
+  // ---- import a game result (#g=) ----
+  function impCard(title, html, bad) {
+    var c = $('tr-imp'); $('tr-imp-t').textContent = title; $('tr-imp-b').innerHTML = html;
+    c.classList.add('tr-on'); c.classList.toggle('tr-bad', !!bad); document.documentElement.classList.remove('tr-imp-wait');
+  }
+  function impDone(msg) { impCard(msg[0], '<p class="gc-muted">' + esc(msg[1]) + '</p>'); }
+  function importGame(G, map) { // map[j] = trip player index for imported name j, or -1 = add as a new player; returns [title, line]
+    var label = KINDS[G.k], same = S.g.filter(function (g) { return g[0] === G.k; }).length;
+    var T = copy(S), col = map.slice();
+    col.forEach(function (to, j) {
+      if (to >= 0) return;
+      var slot = -1; // reuse an unnamed row nobody has paid from or bet with, else add a player
+      for (var i = 0; i < T.p.length && slot < 0; i++) if (!T.p[i] && col.indexOf(i) < 0 && !T.e.some(function (x) { return x[2] === i; }) && !T.g.some(function (g) { return g[2][i]; })) slot = i;
+      if (slot < 0) { if (T.p.length >= MAXP) { slot = -2; } else { T.p.push(''); T.g.forEach(function (g) { g[2].push(0); }); slot = T.p.length - 1; } }
+      if (slot === -2) { col = null; return; }
+      if (col) { T.p[slot] = G.n[j]; col[j] = slot; }
+    });
+    if (!col) return ['This game result can\u2019t be added', 'A trip can have up to 20 players.'];
+    var v = new Array(T.p.length).fill(0); G.c.forEach(function (c, j) { v[col[j]] += c; });
+    if (S.g.some(function (g) { return g[0] === G.k && g[2].length <= v.length && v.every(function (c, i) { return (g[2][i] || 0) === c; }); })) return ['Already added', 'This ' + label + ' result is already in your trip.'];
+    if (T.g.length >= MAXG) return ['This game result can\u2019t be added', 'A trip can have up to 8 games. Delete one, then open the link again.'];
+    T.g.push([G.k, same ? label + ' ' + (same + 1) : label, v]);
+    S = T; MASK = (1 << S.p.length) - 1; SIGN = [];
+    renderPlayers(); track('trip_game_added', G.k); changed();
+    return [label + ' result added', G.n.length + ' players \u00b7 see who pays who below.'];
+  }
+  function matchNames(G) { // trim + case-insensitive; each trip player is used once
+    var used = {}, map = G.n.map(function (nm) {
+      var k = nm.toLowerCase();
+      for (var i = 0; i < S.p.length; i++) if (!used[i] && S.p[i] && S.p[i].toLowerCase() === k) { used[i] = 1; return i; }
+      return -1;
+    });
+    return map;
+  }
+  function startImport(G) {
+    var empty = !hasData(S) && S.p.every(function (x) { return !x; });
+    if (empty) { // the imported names become the players
+      S = { v: 1, c: S.c, p: G.n.slice(), e: [], g: [[G.k, KINDS[G.k], G.c.slice()]] }; MASK = (1 << S.p.length) - 1; SIGN = [];
+      renderPlayers(); track('trip_game_added', G.k); changed();
+      return impDone([KINDS[G.k] + ' result added', G.n.length + ' players \u00b7 add the trip costs below.']);
+    }
+    var map = matchNames(G), named = S.p.filter(function (x) { return x; }).length;
+    if (map.indexOf(-1) < 0 || named < 2) return impDone(importGame(G, map));
+    // match step: pick the trip player for each name we could not match
+    var nm = names(S), free = nm.map(function (x, i) { return i; }).filter(function (i) { return map.indexOf(i) < 0; });
+    impCard('Match the ' + KINDS[G.k] + ' players', '<p class="gc-muted">Pick who each player is on this trip.</p>' + G.n.map(function (x, j) {
+      if (map[j] >= 0) return '';
+      return '<div class="tr-f"><label class="gc-label" for="tr-m' + j + '">' + esc(x) + '</label><select class="gc-input" id="tr-m' + j + '"><option value="-1">Add as a new player</option>' + free.map(function (i) { return '<option value="' + i + '">' + esc(nm[i]) + '</option>'; }).join('') + '</select></div>';
+    }).join('') + '<p class="tr-err" id="tr-m-err" role="alert"></p><div class="tr-btns"><button type="button" class="gc-btn gc-btn-primary" id="tr-m-ok">Add game</button><button type="button" class="gc-btn gc-btn-secondary" id="tr-m-no">Cancel</button></div>');
+    $('tr-m-ok').onclick = function () {
+      var m = map.slice(), seen = {}, dup = false;
+      G.n.forEach(function (x, j) { if (m[j] < 0) { var el = $('tr-m' + j); m[j] = el ? +el.value : -1; if (m[j] >= 0) { if (seen[m[j]]) dup = true; seen[m[j]] = 1; } } });
+      if (dup) { $('tr-m-err').textContent = 'Pick a different trip player for each name.'; return; }
+      impDone(importGame(G, m));
+    };
+    $('tr-m-no').onclick = function () { $('tr-imp').classList.remove('tr-on'); };
+    var f = $('tr-imp').querySelector('select'); if (f) f.focus();
+  }
+  var BADG = ['This game result can\u2019t be added', 'The link is incomplete or from a newer version of the calculator.'];
+  function badImport(code) {
+    var x = code === 'browser' ? ['This link needs a newer browser', 'Update your browser to add this game, or enter the result by hand.'] : BADG;
+    impCard(x[0], '<p class="gc-muted">' + esc(x[1]) + ' <a href="/golf-trip-settle-up">Start your own trip settle-up</a></p>', true);
+  }
+  // ---- read-only viewer (#t=) ----
+  function view(T) {
+    VIEW = true; S = T;
+    var h = document.documentElement.classList; h.add('gc-view'); h.remove('gc-wait', 'gc-view-err');
+    $('gc-shared-t').textContent = 'Shared trip settle-up'; $('gc-shared-p').textContent = 'Read-only, as entered by the organiser.';
+    render(false);
+  }
+  function viewBad(code) {
+    var h = document.documentElement.classList; h.add('gc-view', 'gc-view-err'); h.remove('gc-wait');
+    $('gc-shared-t').textContent = code === 'browser' ? 'This link needs a newer browser' : 'This trip link can\u2019t be opened';
+    $('gc-shared-p').innerHTML = esc(code === 'browser' ? 'Update your browser to see this trip.' : 'It is incomplete or from a newer version of the calculator.') + ' <a href="/golf-trip-settle-up" id="tr-own-link">Start your own trip settle-up</a>';
+  }
+  function editCopy() {
+    GCShare.clearHash();
+    VIEW = false; document.documentElement.classList.remove('gc-view', 'gc-wait', 'gc-view-err');
+    MASK = (1 << S.p.length) - 1; SIGN = []; EX = false;
+    save(); renderPlayers(); render(false);
+    toast('Copied to this device. Edit away.');
+    window.scrollTo(0, 0);
+  }
+  function boot() {
+    var m = /^#([tg])=([^&#]*)$/.exec(location.hash || '');
+    if (!m) { document.documentElement.classList.remove('gc-view', 'gc-wait', 'tr-imp-wait'); return; }
+    if (!window.GCShare) return;
+    if (m[1] === 't') {
+      GCShare.decode(m[2]).then(function (o) { var T = validState(o); if (T) view(T); else viewBad('bad'); }, function (e) { viewBad(e && e.code); });
+      return;
+    }
+    GCShare.clearHash(); // the #g= fragment goes first, before anything else runs
+    GCShare.decode(m[2]).then(function (o) { var G = validGame(o); if (G) startImport(G); else badImport('bad'); }, function (e) { badImport(e && e.code); });
+  }
+  // ---- events ----
+  $('tr-players').addEventListener('input', function (e) { if (e.target.hasAttribute('data-p')) { readPlayersFromInputs(); save(); render(false); var b = e.target.nextElementSibling; if (b) b.setAttribute('aria-label', 'Remove ' + names(S)[+e.target.getAttribute('data-p')]); } });
+  $('tr-players').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (b) removePlayer(+b.getAttribute('data-rm')); });
+  $('tr-add-player').addEventListener('click', addPlayer);
+  $('tr-cur').addEventListener('change', function () { if (CURS[this.value]) { S.c = this.value; save(); render(false); } });
+  $('tr-ex-form').addEventListener('submit', function (e) { e.preventDefault(); addCost(); });
+  $('tr-ex-cancel').addEventListener('click', function () { cancelEdit(); MASK = (1 << S.p.length) - 1; render(false); });
+  $('tr-ex-checks').addEventListener('change', function () { MASK = readMask(); });
+  $('tr-ex-all').addEventListener('click', function () { MASK = (1 << S.p.length) - 1; render(false); });
+  $('tr-ex-none').addEventListener('click', function () { MASK = 0; render(false); });
+  $('tr-ex-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-edit],[data-del]'); if (!b || VIEW) return;
+    if (b.hasAttribute('data-edit')) return editCost(+b.getAttribute('data-edit'));
+    var i = +b.getAttribute('data-del'); S.e.splice(i, 1); if (EDIT === i) cancelEdit(); else if (EDIT > i) EDIT--; changed();
+    var nx = $('tr-ex-list').querySelector('[data-del="' + Math.min(i, S.e.length - 1) + '"]'); (nx || $('tr-ex-desc')).focus();
+  });
+  $('tr-games').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gdel]'); if (!b || VIEW) return;
+    var i = +b.getAttribute('data-gdel'); S.g.splice(i, 1); changed();
+    var nx = $('tr-games').querySelector('[data-gdel="' + Math.min(i, S.g.length - 1) + '"]'); (nx || $('tr-bet-box').querySelector('summary')).focus();
+  });
+  $('tr-bet-add').addEventListener('submit', function (e) { e.preventDefault(); addBet(); });
+  $('tr-bet-rows').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sign]'); if (!b) return;
+    var i = +b.getAttribute('data-sign'); SIGN[i] = SIGN[i] === -1 ? 1 : -1; renderForms(names(S)); $('tr-bet-rows').querySelector('[data-sign="' + i + '"]').focus();
+  });
+  $('tr-share').addEventListener('click', share);
+  $('tr-copy').addEventListener('click', copySummary);
+  $('tr-edit-copy').addEventListener('click', editCopy);
+  $('tr-example').addEventListener('click', function () {
+    if (hasData(S)) return;
+    S = copy(EXAMPLE); MASK = 15; SIGN = []; save(); renderPlayers(); render(false); EX = true;
+    $('tr-pays').scrollIntoView && $('tr-hero').scrollIntoView({ block: 'nearest' });
+  });
+  $('tr-new').addEventListener('click', function () {
+    var b = this;
+    if (!NEWARM) { NEWARM = 1; b.textContent = 'Tap again to clear this trip'; setTimeout(function () { NEWARM = 0; b.textContent = 'Start a new trip'; }, 4000); return; }
+    NEWARM = 0; b.textContent = 'Start a new trip';
+    S = blank(); MASK = 15; SIGN = []; EX = false; cancelEdit(); save(); renderPlayers(); render(false); $('tr-p0').focus();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  addEventListener('hashchange', function () { if (/^#[tg]=/.test(location.hash)) { if (/^#t=/.test(location.hash)) document.documentElement.classList.add('gc-view', 'gc-wait'); boot(); } }); // a link opened while the page is already showing
+  window.GCTrip = { shares: shares, nets: nets, settle: settle, greedy: greedy, parseAmt: parseAmt, validState: validState, validGame: validGame, money: money,
+    compute: compute, summary: summary, names: names, EXAMPLE: EXAMPLE, state: function () { return S; }, isView: function () { return VIEW; }, MAXLINK: MAXLINK, TOOBIG: TOOBIG, KEY: KEY };
+})();
+</script>
+<h2 style="margin:var(--s6) 0 var(--s3)">Related calculators</h2>
+<div class="gc-next">
+  <a href="/skins"><strong>Skins →</strong><span>Hole-by-hole skins with carryovers. Add the result to your trip.</span></a>
+  <a href="/nassau-calculator"><strong>Nassau →</strong><span>Front, back and overall bets with presses, settled the same way.</span></a>
+  <a href="/wolf-golf-calculator"><strong>Wolf →</strong><span>Partner, Lone Wolf or Blind Wolf for 3 to 5 players.</span></a>
+  <a href="/las-vegas-golf-calculator"><strong>Las Vegas →</strong><span>Four players, two teams and the birdie flip.</span></a>
+  <a href="/nines-calculator"><strong>Nines →</strong><span>5-3-1 or Split Sixes 4-2-0 for 3 or 4 players.</span></a>
+</div>
+
+<section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
+  <h2 id="how-h">How it works</h2>
+  <p>Each cost is split equally between the players who shared it, in whole cents. When a bill doesn't divide exactly, the first players ticked pay one cent more, so the shares always add up to the bill: $100.00 between three is $33.34, $33.33 and $33.33. Bet results from the game calculators, or entered by hand, go on top: what a player won is money they are owed.</p>
+  <p>Each player's net is what they paid, minus their shares, plus their bet results, and the nets always add up to $0.00. Then the calculator finds the fewest payments that settle everyone. It looks for groups of players who already balance between themselves and settles each group on its own, so nobody pays someone they don't need to.</p>
+  <h2 id="tr-ex-h">Golf trip expense splitter: a worked example</h2>
+  <p>Alex, Blake, Casey and Drew go away for a weekend.</p>
+  <ul class="gc-learn-list">
+    <li>Casey paid the Airbnb, <span data-ex="air">$480.00</span>, shared by all four: <span data-ex="air-share">$120.00</span> each.</li>
+    <li>Drew paid for the drinks, <span data-ex="drinks">$93.00</span>, shared by Alex, Blake and Casey (Drew doesn't drink): <span data-ex="drinks-share">$31.00</span> each.</li>
+    <li>Skins on day one, added from the <a href="/skins">Skins calculator</a>: Alex <span data-ex="sk-0">−$75.00</span>, Blake <span data-ex="sk-1">−$75.00</span>, Casey <span data-ex="sk-2">−$35.00</span>, Drew <span data-ex="sk-3">+$185.00</span>.</li>
+    <li>Nets (paid − shares + Skins): Alex <span data-ex="net-0">−$226.00</span>, Blake <span data-ex="net-1">−$226.00</span>, Casey <span data-ex="net-2">+$294.00</span>, Drew <span data-ex="net-3">+$158.00</span>. They add up to $0.00.</li>
+  </ul>
+  <p class="gc-learn-result">Alex pays Casey <span data-ex="pay-0">$226.00</span>, Blake pays Casey <span data-ex="pay-1">$68.00</span> and Blake pays Drew <span data-ex="pay-2">$158.00</span>: <span data-ex="count">3</span> payments settle trip costs of <span data-ex="total">$573.00</span> and the Skins.</p>
+  <p>Tap <strong>Load example</strong> at the top to see this trip.</p>
+  <p>Games that end in "who pays whom" can be added straight from the result: <a href="/skins">Skins</a>, <a href="/nassau-calculator">Nassau</a>, <a href="/wolf-golf-calculator">Wolf</a>, <a href="/las-vegas-golf-calculator">Las Vegas</a> and <a href="/nines-calculator">Nines</a>. Need strokes first? <a href="/daily-handicap">Work out each player's Daily Handicap</a>.</p>
+
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="gc-faq-item"><h3>How do you split golf trip costs fairly?</h3><p>Split each cost equally between the people who shared it, not the whole group: enter who paid and tick who it was for. Amounts are worked out in cents. When a bill doesn't divide evenly, the first players ticked pay one cent more, so $100.00 between three is $33.34, $33.33 and $33.33.</p></div>
+  <div class="gc-faq-item"><h3>Can I include Skins, Nassau, Wolf and Las Vegas results?</h3><p>Yes. At the end of a round on our Skins, Nassau, Wolf, Las Vegas or Nines calculator, tap Add to Golf Trip Settle-Up and the result joins your trip, with players matched by name. For any other bet, enter what each player won or lost by hand; the results must add up to $0.00.</p></div>
+  <div class="gc-faq-item"><h3>How does it keep payments to a minimum?</h3><p>It nets everything first, so each player's costs paid, shares and bet results become one number. Then it finds groups of players who already balance among themselves and settles each group on its own. That gives the fewest payments possible, and nobody pays someone they don't need to.</p></div>
+  <div class="gc-faq-item"><h3>Is my trip stored anywhere?</h3><p>Not on our server, and there is no login. The trip is saved in this browser on this device. A shared link holds the trip after the # in the address, which browsers don't send to a server, so only people you send the link to can see it.</p></div>
+  <div class="gc-faq-item"><h3>What if someone didn't play or drink?</h3><p>Untick them on that item. Each cost is split only between the players ticked under Split between, so a non-drinker pays nothing towards the bar tab and someone who skipped a round pays no green fee for it.</p></div>
+<!-- seo:content:end --></section>
+</main>
+<div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="gc-footer">
+<div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="site"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links"><a href="/feedback?from=golf-trip-settle-up">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
+<p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
+<p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
+</footer>
+<script data-src="/gc-share.js">/* gc-share.js: golfcalculators.com shared result links (v1, Nov 2026). Inlined verbatim into each calculator
+   page as <script data-src="/gc-share.js"> (like gc.css); tests/run fails if a copy drifts from this file.
+   A result link is https://golfcalculators.com/<tool>#r=<tag>.<payload>. The data sits in the #fragment, which
+   browsers never send to the server, so names and scores never reach Netlify, a CDN, a Referer or a preview
+   crawler. Tags: "1z." = v1, deflate-raw then base64url; "1." = v1, plain base64url (no CompressionStream).
+   Everything decoded is treated as hostile: size caps, strict base64url, fatal UTF-8, JSON.parse only; each
+   page then rebuilds its state field by field from a whitelist (never Object.assign). */
+(function () {
+  var MAX = 4096, CAP = 16384;
+  function err(code) { var e = new Error(code); e.code = code; return e; }
+  function b64u(bytes) {
+    var s = '', i;
+    for (i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, Array.prototype.slice.call(bytes, i, i + 0x8000));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64u(str) {
+    if (!/^[A-Za-z0-9_-]+$/.test(str) || str.length % 4 === 1) return null;
+    var b = str.replace(/-/g, '+').replace(/_/g, '/'), s, u, i;
+    while (b.length % 4) b += '=';
+    try { s = atob(b); } catch (e) { return null; }
+    u = new Uint8Array(s.length);
+    for (i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  function pump(bytes, stream, cap) { // write all bytes through a (De)CompressionStream; stop past cap bytes out
+    var w = stream.writable.getWriter(), r = stream.readable.getReader(), parts = [], n = 0;
+    w.write(bytes).catch(function () {}); w.close().catch(function () {});
+    return new Promise(function (res, rej) {
+      (function next() {
+        r.read().then(function (x) {
+          if (x.done) { var out = new Uint8Array(n), o = 0; parts.forEach(function (p) { out.set(p, o); o += p.length; }); return res(out); }
+          n += x.value.length;
+          if (n > cap) { r.cancel().catch(function () {}); return rej(err('bad')); }
+          parts.push(x.value); next();
+        }, function () { rej(err('bad')); });
+      })();
+    });
+  }
+  function canZip() { return typeof CompressionStream === 'function'; }
+  function encode(obj, plain) { // -> Promise of "1z.<payload>" (or "1.<payload>")
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (!plain && canZip()) return pump(bytes, new CompressionStream('deflate-raw'), Infinity).then(function (z) { return '1z.' + b64u(z); });
+    return Promise.resolve('1.' + b64u(bytes));
+  }
+  function decode(raw) { // -> Promise of the parsed JSON object; rejects with code 'bad' or 'browser'
+    return new Promise(function (res, rej) {
+      if (typeof raw !== 'string' || raw.length > MAX) return rej(err('bad'));
+      var m = /^(1z?)\.([A-Za-z0-9_-]+)$/.exec(raw);
+      if (!m) return rej(err('bad'));
+      var bytes = unb64u(m[2]);
+      if (!bytes) return rej(err('bad'));
+      var zipped = m[1] === '1z';
+      if (zipped && typeof DecompressionStream !== 'function') return rej(err('browser'));
+      if (!zipped && bytes.length > CAP) return rej(err('bad'));
+      (zipped ? pump(bytes, new DecompressionStream('deflate-raw'), CAP) : Promise.resolve(bytes)).then(function (b) {
+        var o;
+        try { o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b)); } catch (e) { return rej(err('bad')); }
+        if (!o || typeof o !== 'object' || Array.isArray(o)) return rej(err('bad'));
+        res(o);
+      }, rej);
+    });
+  }
+  function fromHash(hash) { var m = /^#r=([^&#]*)$/.exec(hash || ''); return m ? m[1] : null; } // r= is the only key
+  function get(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; } // own keys only
+  function cleanText(s, max) { // NFC, no C0/C1 or bidi controls, trimmed, at most max code points
+    if (typeof s !== 'string') return '';
+    if (s.normalize) s = s.normalize('NFC');
+    s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+    return Array.from(s).slice(0, max).join('').trim();
+  }
+  function gsm(text) { // share text in plain ASCII where we wrote it, so SMS stays GSM-7 (PO, 12 Nov)
+    return String(text).replace(/\s*\u00B7\s*/g, ' - ').replace(/[\u2013\u2014\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"')
+      .replace(/\u2192/g, '->').replace(/\u2026/g, '...').replace(/\u00D7/g, 'x').replace(/\u00A0/g, ' ');
+  }
+  var TEXT = { title: 'Shared result', line: 'Read-only, as entered by the scorer.',
+    bad: ['This result link can\u2019t be opened', 'It is incomplete or from a newer version of the calculator.'],
+    browser: ['This link needs a newer browser', 'Update your browser to see this result, or start your own round.'] };
+  function banner(mode) { // mode: 'ok' | 'bad' | 'browser'; the banner is pre-rendered in the page (no layout shift)
+    var t = document.getElementById('gc-shared-t'), p = document.getElementById('gc-shared-p'), x = mode === 'ok' ? [TEXT.title, TEXT.line] : TEXT[mode] || TEXT.bad;
+    if (t) t.textContent = x[0];
+    if (p) p.textContent = x[1];
+    // "Start your own round" (primary) sits directly under the result (#hero), so it is on the first screen; on the
+    // error card, directly under the banner. Share result and Copy link are secondary links under it (PO, 12 Nov).
+    var a = document.getElementById('view-actions'), at = document.getElementById(mode === 'ok' ? 'hero' : 'gc-shared');
+    if (a && at && at.nextElementSibling !== a) at.parentNode.insertBefore(a, at.nextSibling);
+    var h = document.documentElement.classList;
+    h.add('gc-view'); h.remove('gc-wait'); h.toggle('gc-view-err', mode !== 'ok');
+  }
+  function leave() { var h = document.documentElement.classList; h.remove('gc-view', 'gc-wait', 'gc-view-err'); }
+  // Start your own round, step 1 of 1 for the URL: drop the #r= fragment BEFORE anything else runs. This is the only
+  // history call in viewer mode (pages never push or replace state while #r= is in the URL), so GA's history
+  // listener never sees a URL holding names (PO, 12 Nov).
+  function clearHash() { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]utm_[a-z]+=[^&]*/g, '').replace(/^&/, '?')); } // v9 P6: the share link's utm_* tags go too
+  window.GCShare = { encode: encode, decode: decode, fromHash: fromHash, get: get, cleanText: cleanText, gsm: gsm, banner: banner, leave: leave, clearHash: clearHash,
+    TEXT: TEXT, MAX: MAX, CAP: CAP, b64u: b64u, unb64u: unb64u };
+})();
+</script>
+
+
+<script type="application/json" data-src="/affiliates.json">{
+ "note": "v11 Gear for this game. One entry per item: id (lowercase, used as the GA affiliate_click item), label, note, url per store (us: amazon.com, tag golfcalc-20; au: amazon.com.au, tag golfcalc-22). A tool shows its listed items that have a url for the region; with no urls the block renders nothing. Inlined verbatim into the calculator pages (a JSON script tag with data-src /affiliates.json); tests/run fails if a copy drifts. v12: AU visitors (navigator.language en-AU or an Australia/* time zone) get the au url, everyone else the default region (us).",
+ "region": "us",
+ "tag": "golfcalc-20",
+ "tags": {"us": "golfcalc-20", "au": "golfcalc-22"},
+ "disclosure": "We may earn a commission from links on this page.",
+ "items": [
+  {"id": "rangefinder", "label": "Golf rangefinder", "note": "Exact yardage to the pin", "url": {"us": "https://www.amazon.com/s?k=golf+rangefinder&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+rangefinder&tag=golfcalc-22"}},
+  {"id": "golf-balls", "label": "Golf balls", "note": "Dozen packs for the next round", "url": {"us": "https://www.amazon.com/s?k=golf+balls&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+balls&tag=golfcalc-22"}},
+  {"id": "scorecard-holder", "label": "Scorecard holder", "note": "Keeps the card dry, with a pencil", "url": {"us": "https://www.amazon.com/s?k=golf+scorecard+holder&tag=golfcalc-20", "au": "https://www.amazon.com.au/s?k=golf+scorecard+holder&tag=golfcalc-22"}}
+ ],
+ "tools": {
+  "skins": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "stableford": ["scorecard-holder", "rangefinder", "golf-balls"],
+  "daily-handicap": ["rangefinder", "scorecard-holder"],
+  "handicap": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "scramble": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "ambrose": ["rangefinder", "golf-balls", "scorecard-holder"],
+  "matchplay": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "nassau": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+ }
+}
+</script>
+<script data-src="/gc-grow.js">/* gc-grow.js: golfcalculators.com email signup + "Gear for this game" (v11, Nov 2026). Inlined verbatim into every page as
+   <script data-src="/gc-grow.js">; tests/run fails if a copy drifts from this file.
+   - Newsletter forms (footer on every page, and the card after a result on the four calculators) post to Netlify Forms
+     ("newsletter", honeypot bot-field) with fetch: inline "You're in", inline errors, no page jump. The address goes only
+     in the POST body to this site; never into a URL, storage or analytics.
+   - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
+     signup (localStorage keeps only a date or a flag).
+   - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
+     Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
+     Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
+     a click sends affiliate_click {tool, item id, store} and nothing else. */
+(function () {
+  var DISMISS = 'gc_nl_dismissed_v1', DONE = 'gc_nl_done_v1', SESSION = 'gc_nl_shown_v1', DAYS30 = 30 * 864e5, shownHere = false;
+  function get(st, k) { try { return window[st].getItem(k); } catch (e) { return null; } }
+  function put(st, k, v) { try { window[st].setItem(k, v); } catch (e) {} }
+  function track(name, tool, item, store) { if (window.gcTrack) window.gcTrack(name, tool, item, store); }
+  function storeFor(lang, tz) { return /^en-AU$/i.test(String(lang || '')) || /^Australia\//.test(String(tz || '')) ? 'au' : 'us'; }
+  function store() {
+    var tz = ''; try { tz = window.Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    return storeFor(navigator.language, tz);
+  }
+  function toolOf(form) { var t = form.querySelector('input[name="tool"]'); return t ? t.value : 'site'; }
+  function body(form) {
+    var out = [];
+    for (var i = 0; i < form.elements.length; i++) {
+      var el = form.elements[i];
+      if (!el.name || el.disabled || (el.type === 'checkbox' && !el.checked) || el.type === 'submit') continue;
+      out.push(encodeURIComponent(el.name) + '=' + encodeURIComponent(el.value));
+    }
+    return out.join('&');
+  }
+  function say(form, msg) {
+    var err = form.querySelector('.gc-nl-err'), em = form.querySelector('input[type="email"]');
+    err.textContent = msg;
+    if (msg) em.setAttribute('aria-invalid', 'true'); else em.removeAttribute('aria-invalid');
+  }
+  function done(form) {
+    put('localStorage', DONE, '1');
+    var ok = document.createElement('p');
+    ok.className = 'gc-nl-ok'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
+    ok.textContent = 'You\u2019re in. Watch for one email a month, at most.';
+    form.hidden = true; form.parentNode.insertBefore(ok, form.nextSibling);
+    try { ok.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function submit(e) {
+    var form = e.target;
+    if (!form.matches || !form.matches('form.gc-nl-form')) return;
+    e.preventDefault();
+    var em = form.querySelector('input[type="email"]'), consent = form.querySelector('input[name="consent"]'), btn = form.querySelector('button[type="submit"]');
+    var v = (em.value || '').trim();
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v)) { say(form, 'Enter an email address like name@example.com.'); em.focus(); return; }
+    if (consent && !consent.checked) { say(form, 'Tick the box to say we can email you.'); consent.focus(); return; }
+    say(form, '');
+    var hp = form.querySelector('input[name="bot-field"]');
+    if (hp && hp.value) { done(form); return; } // a bot filled the hidden field: look done, send nothing
+    btn.disabled = true;
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body(form) })
+      .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); done(form); track('email_signup', toolOf(form)); })
+      .catch(function () { btn.disabled = false; say(form, 'That didn\u2019t go through. Check your connection and try again.'); });
+  }
+  document.addEventListener('submit', submit);
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.gc-nl-x');
+    if (x) {
+      var card = x.closest('.gc-nl-card'); card.hidden = true;
+      put('localStorage', DISMISS, String(Date.now()));
+      track('email_dismiss', toolOf(card.querySelector('form')));
+      return;
+    }
+    var a = e.target.closest && e.target.closest('a[data-aff]');
+    if (a) track('affiliate_click', a.getAttribute('data-tool'), a.getAttribute('data-aff'), a.getAttribute('data-store'));
+  });
+  function cardAllowed() {
+    if (get('localStorage', DONE)) return false;
+    var d = +get('localStorage', DISMISS);
+    if (d && Date.now() - d < DAYS30) return false;
+    return shownHere || !get('sessionStorage', SESSION);
+  }
+  function gear(tool) {
+    var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
+    if (!box || box.childNodes.length) return;
+    try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
+    var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
+    var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
+    var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
+      var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
+    }).slice(0, 3);
+    if (!list.length) return; // nothing to show: no heading, no disclosure, no box
+    var h = document.createElement('h2'); h.textContent = 'Gear for this game'; box.appendChild(h);
+    var ul = document.createElement('ul'); ul.className = 'gc-gear-list';
+    list.forEach(function (it) {
+      var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('strong'), s = document.createElement('span');
+      var k = pick(it);
+      a.href = it.url[k]; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
+      a.setAttribute('data-aff', it.id); a.setAttribute('data-tool', tool); a.setAttribute('data-store', k);
+      b.textContent = it.label + ' \u2197'; s.textContent = it.note || '';
+      a.appendChild(b); a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var p = document.createElement('p'); p.className = 'gc-gear-disc'; p.textContent = cfg.disclosure || 'We may earn a commission from links on this page.';
+    box.appendChild(p);
+    box.hidden = false;
+  }
+  window.GCGrow = {
+    // call when a calculator shows the user's own result
+    result: function (tool) {
+      var card = document.getElementById('gc-nl-card');
+      if (card && cardAllowed()) { card.hidden = false; shownHere = true; put('sessionStorage', SESSION, '1'); }
+      gear(tool);
+    },
+    gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
+  };
+})();
+</script>
+</body>
+</html>

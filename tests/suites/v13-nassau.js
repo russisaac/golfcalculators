@@ -72,7 +72,7 @@ ok('fewest payments code is the Skins page\'s, line for line',(()=>{const k=rd('
  ok('share text: ≤ 6 lines, bets and presses, the payment, the link last (ASCII)',lines.length<=6&&lines[0]==='Nassau $5.00: Alex v Blake (gross, match play, 2-down presses)'&&/^Front Alex 3 up; Press \(3-9\) Alex 1 up; Press \(5-9\) Blake 1 up; Press \(7-9\) Alex 1 up$/.test(lines[1])&&lines[4]==='Blake pays Alex $10.00'&&/^https:\/\/golfcalculators\.com\/nassau-calculator/.test(lines[5])&&!/[^\x00-\x7f]/.test(t),t);}
 {const h=mk();h.$('btn-start').click();h.$('btn-next').click();h.$('btn-next').click();h.$('btn-prev').click();h.$('btn-prev').click();h.$('btn-prev').click();
  radio(h,'fmt','2v2');ok('changing 1v1 → 2v2 with scores asks first and clears them only on OK',h.w.GCNassauUI.state().fmt==='2v2'&&!Object.keys(h.w.GCNassauUI.state().scores).length);}
-{const h=mk(URLP,{confirm:false});h.$('btn-start').click();h.$('btn-next').click();h.$('btn-prev').click();h.$('btn-prev').click();radio(h,'fmt','2v2');
+{const h=mk(URLP,{confirm:false});h.$('btn-start').click();[0,1].forEach(i=>h.d.querySelector(`#scores button[data-sc="1"][data-i="${i}"]`).click());h.$('btn-next').click();h.$('btn-prev').click();h.$('btn-prev').click();radio(h,'fmt','2v2');
  ok('"Cancel" keeps the format and the scores',h.w.GCNassauUI.state().fmt==='1v1'&&Object.keys(h.w.GCNassauUI.state().scores).length===1);}
 {const h=mk();radio(h,'fmt','2v2');['Alex','Ben','Chris','Dana'].forEach((v,i)=>h.set('pn'+i,v));h.set('stake','10');h.$('btn-start').click();
  const F9=[[4,5],[5,5],[4,5],[5,4],[4,5],[5,4],[4,5],[5,4],[4,5]],B9=[[5,4],[5,4],[4,5],[5,4],[5,4],[4,5],[5,4],[4,5],[5,4]];
@@ -84,7 +84,7 @@ ok('fewest payments code is the Skins page\'s, line for line',(()=>{const k=rd('
 {const h=mk();h.$('btn-start').click();['5','4'].forEach((v,i)=>{h.$('sc'+i).value=v;});h.$('btn-next').click();
  ok('manual press button: shows when someone is down in a live bet, "Press from hole 2 to 9"',!h.$('btn-press').hidden&&txt(h.$('btn-press'))==='Press from hole 2 to 9');
  h.$('btn-press').click();ok('pressing adds a manual press from hole 2; the button now cancels it',h.w.GCNassauUI.state().manual.join()==='2'&&/Cancel the press from hole 2/.test(txt(h.$('btn-press'))));
- h.$('btn-next').click();ok('the manual press appears in the strip once its first hole is scored',/Press \(2–9\): all square/.test(txt(h.$('ns-bets'))),txt(h.$('ns-bets')));}
+ [0,1].forEach(i=>h.d.querySelector(`#scores button[data-sc="1"][data-i="${i}"]`).click());h.$('btn-next').click();ok('the manual press appears in the strip once its first hole is scored',/Press \(2–9\): all square/.test(txt(h.$('ns-bets'))),txt(h.$('ns-bets')));}
 // ---- 4. example, share link, viewer, hostile links ----
 {const h=mk();h.$('btn-example').click();await tick();
  ok('one-tap example = E1: settle shows "Blake pays Alex $5.00"',!h.$('result').hidden&&txt(h.$('ns-pays'))==='Blake pays Alex $5.00');
@@ -152,7 +152,7 @@ for(const [label,obj] of [['bad format',{v:1,f:'3v3',n:['a','b'],st:5,net:0,g:'m
 // ---- 8. should-fix items ----
 {const h=mk();ok('AU note beside the Net handicap entry: hidden for Gross, shown for Net: "In Australia, enter your Daily Handicap."',h.$('hc-help').hidden===true&&(radio(h,'net','1'),h.$('hc-help').hidden===false&&/In Australia, enter your Daily Handicap\./.test(txt(h.$('hc-help')))));
  ok('aggregate help: "2 down" means 2 strokes behind, shown only for Aggregate',h.$('ap-agg').hidden===true&&(radio(h,'game','agg'),!h.$('ap-agg').hidden&&txt(h.$('ap-agg'))==='In aggregate, “2 down” means 2 strokes behind.'));
- h.$('btn-start').click();ok('an untouched hole shows "default 4" for each player; touching a score clears it; the next hole shows it again',(h.$('scores').textContent.match(/default 4/g)||[]).length===2&&(h.d.querySelector('#scores button[data-sc="1"]').click(),!/default 4/.test(h.$('scores').textContent))&&(h.$('btn-next').click(),(h.$('scores').textContent.match(/default 4/g)||[]).length===2));
+ h.$('btn-start').click();ok('an untouched hole opens blank (v22; was: shows "default 4"); first + tap gives 4; the next hole opens blank again',!/default 4/.test(h.$('scores').textContent)&&[0,1].every(i=>h.$('sc'+i).value===''&&h.$('sc'+i).placeholder==='\u2013')&&(h.d.querySelector('#scores button[data-sc="1"]').click(),h.$('sc0').value==='4')&&(h.$('btn-next').click(),[0,1].every(i=>h.$('sc'+i).value==='')));
  ok('the sticky strip is capped (max-height 40vh, scrolls inside, keyboard-focusable and labelled) so a press chain never covers the score steppers',/\.ns-strip\{position:sticky;top:49px;[^}]*max-height:40vh;overflow-y:auto/.test(src)&&d0.getElementById('ns-strip').getAttribute('tabindex')==='0'&&d0.getElementById('ns-strip').getAttribute('aria-label')==='Live bets');
  const r=N.nassau(g({auto:true,scores:sc('AAAABBBAA'+'BBHHHHHHH')}));
  ok('the strip lists Front, Back and Overall before any press (so they are never scrolled out of view)',(()=>{const hh=mk();hh.set('pn0','Alex');hh.set('pn2','Blake');hh.$('btn-start').click();for(const c of 'AAAABB'){hh.$('sc0').value=c==='A'?'4':'5';hh.$('sc1').value=c==='A'?'5':'4';hh.$('btn-next').click();}const li=[...hh.$('ns-bets').querySelectorAll('li')].map(e=>txt(e.querySelector('b')));return li.slice(0,3).join()==='Front:,Back:,Overall:'&&li.slice(3).every(x=>/^Press/.test(x))&&li.length>3;})());}

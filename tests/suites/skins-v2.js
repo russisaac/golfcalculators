@@ -58,19 +58,23 @@ const U='https://golfcalculators.com/skins';
   ok('handicap stepper +2',w.GCSkinsUI.state().players[3].hcp===2);
   $('btn-start').click();
   ok('Start → hole 1 screen, one hole per screen',!$('scr-hole').hidden&&$('hole-h').textContent==='Hole 1'&&d.querySelectorAll('#scores .sk-score').length===4);
-  ok('scores default to par (hole 1 par 4)',[0,1,2,3].every(i=>$('sc'+i).value==='4'));
+  ok('scores open blank (v22; was: default to par)',[0,1,2,3].every(i=>$('sc'+i).value===''&&$('sc'+i).placeholder==='\u2013'));
   ok('user names escaped (no injected element, text intact)',!d.querySelector('#scores img')&&!w.pwned&&/<img src=x/.test(d.querySelector('#row1 b').textContent));
-  ok('strip shows halved + carry with all on par',/Halved: carry 1 to hole 2/.test($('strip').textContent),$('strip').textContent);
+  ok('blank hole: strip shows only the carry line (v22)',/^No carry-over · this hole is worth 1 skin/.test($('strip').textContent)&&!/Skin to/.test($('strip').textContent),$('strip').textContent);
+  [1,2,3].forEach(i=>d.querySelector(`button[data-sc="1"][data-i="${i}"]`).click());d.querySelector('button[data-sc="-1"][data-i="0"]').click();
+  ok('strip shows halved + carry with all on par (first tap on a blank = par)',/Halved: carry 1 to hole 2/.test($('strip').textContent),$('strip').textContent);
   d.querySelector('button[data-sc="-1"][data-i="0"]').click();
   ok('− stepper: Ann 3, strip updates live to "Skin to Ann"',$('sc0').value==='3'&&/Skin to Ann \(3 net\)/.test($('strip').textContent),$('strip').textContent);
   $('btn-next').click();
   ok('Next → hole 2, hole 1 recorded',$('hole-h').textContent==='Hole 2'&&w.GCSkinsUI.state().scores[1].join()==='3,4,4,4');
   // par change before touching hole 2 moves defaults
   const p5=d.querySelector('input[name=par][value="5"]');p5.checked=true;h.fire(p5,'change');
-  ok('changing par to 5 moves untouched scores to 5',[0,1,2,3].every(i=>$('sc'+i).value==='5'));
+  ok('changing par to 5 leaves blank scores blank (v22; was: moves untouched scores to 5)',[0,1,2,3].every(i=>$('sc'+i).value===''));
+  [0,2,3].forEach(i=>d.querySelector(`button[data-sc="1"][data-i="${i}"]`).click());
+  ok('first + tap after the par change gives par 5',[0,2,3].every(i=>$('sc'+i).value==='5'));
   $('sc1').value='4';h.fire($('sc1'));
   ok('typed score works (Bob 4 on par 5) and strip says skin + carry',/Skin to/.test($('strip').textContent),$('strip').textContent);
-  $('btn-next').click();$('btn-next').click(); // holes 3 (par) recorded
+  $('btn-next').click();[0,1,2,3].forEach(i=>d.querySelector(`button[data-sc="1"][data-i="${i}"]`).click());$('btn-next').click(); // hole 3 all par (entered), recorded
   ok('strip carries: hole 3 all par → carry 1',/Skins so far: Ann 1/.test($('strip').textContent),$('strip').textContent);
   // persistence: reload
   const st=w.localStorage.getItem('gc_skins_v2');const h2=boot(file,{url:U,storage:{gc_skins_v2:st}});

@@ -60,11 +60,15 @@
      v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
      (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
      shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -108,6 +112,12 @@
       gtag('event', name, { mode: item, players: store });
       return true;
     }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
     if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
@@ -185,7 +195,7 @@ a{color:var(--accent)}
 .gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
-.gc-stepper.is-default input{color:var(--muted)}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
 
 /* Segmented control (radio group) */
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
@@ -331,6 +341,7 @@ html{scroll-padding-top:60px}
   .sk-strip{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:var(--s3) var(--s4)}
   .sk-strip strong{display:block;font-size:var(--fs-md)}
   .sk-strip span{font-size:var(--fs-sm);color:var(--ink-2)}
+  #strip{min-height:146px} /* v22 R6: tallest strip state at 320 (4 players’ hole points + leader line), so blank → partial → complete never moves the scores */
   .sk-score{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0}
   .sk-score+.sk-score{border-top:1px solid var(--line)}
   .sk-who{flex:1;min-width:0}
@@ -479,7 +490,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-10",
    "inLanguage": "en"
   },
   {
@@ -788,7 +799,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="stableford"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
-<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a> · <a href="/golf-trip-settle-up">Golf trip settle-up</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=stableford">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
@@ -1096,8 +1107,9 @@ function compute(st) {
     order.forEach(function (h) {
       var t = teeOf(st, p), cd = cardOf(st, t), rr = t ? rk2 : rk;
       var par = +cd.par[h - 1], si = +cd.si[h - 1], s = strokesOn(hcp, rr[h], n);
-      var g = (st.scores[h] || [])[i], e = { hole: h, par: par, si: si, rank: rr[h], strokes: s, played: isScore(g) };
-      if (g === 'P') { e.pickup = true; e.pts = 0; e.label = 'pickup'; }
+      var row = st.scores[h] || [], full = st.players.every(function (q, j) { return isScore(row[j]); }); // v22 R3: partial holes never count
+      var g = row[i], e = { hole: h, par: par, si: si, rank: rr[h], strokes: s, played: full && isScore(g) };
+      if (e.played && g === 'P') { e.pickup = true; e.pts = 0; e.label = 'pickup'; }
       else if (e.played) { e.gross = +g; e.net = e.gross - s; e.pts = points(par, e.net); e.label = netLabel(par, e.net); }
       else e.pts = 0;
       if (e.played) { thru++; total += e.pts; }
@@ -1156,7 +1168,7 @@ function toPayload(st) {
     par: st.course.par.join(''), si: st.course.si.map(function (x) { return (+x).toString(36); }).join(''),
     pl: st.players.map(function (p, i) {
       var sc = '';
-      for (var h = 1; h <= H; h++) { var v = inPlay[h] ? (st.scores[h] || [])[i] : null; sc += v === 'P' ? 'p' : v >= 1 && v <= 20 ? (+v).toString(36) : '-'; }
+      for (var h = 1; h <= H; h++) { var row = st.scores[h] || [], full = st.players.every(function (q, j) { return isScore(row[j]); }), v = inPlay[h] && full ? row[i] : null; /* v22 R3: a partial hole is never in the link */ sc += v === 'P' ? 'p' : v >= 1 && v <= 20 ? (+v).toString(36) : '-'; }
       var row = [String(p.name || '').trim(), hcpFor(st, p), sc];
       if (mixed) row.push(teeOf(st, p)); // v9 P3: 4th field = tee (0 first, 1 second) only on mixed-tee links
       return row;
@@ -1304,8 +1316,10 @@ function renderCourseAsk(r) {
 function order() { return holesInPlay(S); }
 function recorded(h) { var sc = S.scores[h]; return !!(sc && sc.length === S.players.length && sc.every(isScore)); }
 function thru() { return order().filter(recorded).length; }
-function shown(h) { var sc = S.scores[h] || []; return S.players.map(function (p, i) { return isScore(sc[i]) ? sc[i] : +cardOf(S, teeOf(S, p)).par[h - 1]; }); }
-function record(h) { if (!recorded(h)) S.scores[h] = shown(h); }
+function shown(h) { var sc = S.scores[h] || []; return S.players.map(function (p, i) { return isScore(sc[i]) ? sc[i] : null; }); } // v22 R1: blank, never par
+function entered(h) { return shown(h).filter(function (v) { return v != null; }).length; }
+function slot(h) { var a = shown(h); S.scores[h] = a; return a; } // v22: written only when a score is set
+function cardPar(i, h) { return +cardOf(S, teeOf(S, S.players[i])).par[h - 1]; }
 function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
 function setRadio(name, v) { var els = document.querySelectorAll('input[name="' + name + '"]'); for (var i = 0; i < els.length; i++) els[i].checked = els[i].value === String(v); }
 
@@ -1469,6 +1483,12 @@ function setCourseHoles(n) {
 
 /* Hole */
 function stripHtml(h) {
+  var k = entered(h), np = S.players.length;
+  if (k < np) { // v22 R5: no hole result until every score is in; standing so far (fully scored holes only)
+    var r0 = compute(S), l0 = r0.board[0], tie0 = r0.board[1] && r0.board[1].total === l0.total, t0 = thru();
+    var st0 = !t0 ? 'No holes scored yet' : np > 1 ? (tie0 ? 'Level on ' + l0.total + ' pts' : 'Leader: ' + esc(l0.name) + ' ' + l0.total + ' pts') + ' thru ' + t0 : 'Total ' + l0.total + ' pts thru ' + t0;
+    return '<strong>H' + h + ': enter all ' + np + ' score' + (np === 1 ? '' : 's') + '</strong><span>' + st0 + (k ? ' \u00b7 ' + k + ' of ' + np + ' scores in' : '') + '</span>';
+  }
   var tmp = JSON.parse(JSON.stringify(S)); tmp.scores[h] = shown(h);
   var r = compute(tmp), parts = r.rows.map(function (row) { var e = row.byHole[h]; return esc(row.name) + ' ' + e.pts + ' pt' + (e.pts === 1 ? '' : 's') + ' (' + e.label + ')'; });
   var lead = r.board[0], tie = r.board[1] && r.board[1].total === lead.total;
@@ -1497,14 +1517,14 @@ function renderHole() {
   $('par-l').textContent = mx ? 'Par \u00b7 ' + teeName(S, 0) : 'Par'; $('si-l').textContent = mx ? 'Stroke index \u00b7 ' + teeName(S, 0) : 'Stroke index';
   if (mx) { setRadio('par2', S.course2.par[h - 1]); $('si2').value = S.course2.si[h - 1]; $('par2-l').textContent = 'Par \u00b7 ' + teeName(S, 1); $('si2-l').textContent = 'Stroke index \u00b7 ' + teeName(S, 1); }
   $('progress').innerHTML = o.map(function (x) { return '<i class="' + (x === h ? 'cur' : recorded(x) ? 'done' : '') + '"></i>'; }).join('');
-  var r = compute(S), vals = shown(h), def = !recorded(h);
+  var r = compute(S), vals = shown(h);
   $('scores').innerHTML = '<h2 class="sr-only">Scores for hole ' + h + '</h2>' + S.players.map(function (p, i) {
     var nm = esc(nameOf(p, i)), e = r.rows[i].byHole[h], pu = vals[i] === 'P';
     return '<div class="sf-row' + (pu ? ' is-pu' : '') + '" id="row' + i + '"><div class="sf-row1"><b>' + nm + '</b> <span id="tot' + i + '"></span></div>' +
       '<div class="sf-row2"><small>' + strokesNote(e.strokes) + '</small>' +
       '<button type="button" class="sf-pu" data-pu="' + i + '" aria-pressed="' + pu + '" aria-label="Pickup for ' + nm + ' (0 points)">Pickup</button>' +
-      '<span class="gc-stepper' + (def ? ' is-default' : '') + '"><button type="button" data-sc="-1" data-i="' + i + '" aria-label="One less for ' + nm + '">−</button>' +
-      '<input id="sc' + i + '" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" aria-label="' + nm + ' score, hole ' + h + '" value="' + (pu ? 'P' : vals[i]) + '">' +
+      '<span class="gc-stepper"><button type="button" data-sc="-1" data-i="' + i + '" aria-label="One less for ' + nm + '">−</button>' +
+      '<input id="sc' + i + '" data-i="' + i + '" type="text" inputmode="numeric" autocomplete="off" placeholder="\u2013" aria-label="' + nm + ' score, hole ' + h + (vals[i] == null ? ', not entered' : '') + '" value="' + (pu ? 'P' : vals[i] == null ? '' : vals[i]) + '">' +
       '<button type="button" data-sc="1" data-i="' + i + '" aria-label="One more for ' + nm + '">+</button></span></div></div>';
   }).join('');
   $('btn-prev').textContent = idx === 0 ? '← Setup' : '← Hole ' + o[idx - 1];
@@ -1513,20 +1533,21 @@ function renderHole() {
 }
 function updateStrip() {
   var h = S.hole; $('strip').innerHTML = stripHtml(h);
-  var tmp = JSON.parse(JSON.stringify(S)); tmp.scores[h] = shown(h);
-  var r = compute(tmp);
+  var r = compute(S); // v22: totals from fully scored holes only
   r.rows.forEach(function (row, i) { var el = $('tot' + i); if (el) el.textContent = row.total + ' pts'; var rw = $('row' + i); if (rw) rw.classList.toggle('is-pu', shown(h)[i] === 'P'); });
 }
 function setScore(i, v) {
-  var h = S.hole; record(h);
-  S.scores[h][i] = v === 'P' ? 'P' : Math.max(1, Math.min(20, v));
-  var inp = $('sc' + i); if (inp && document.activeElement !== inp) inp.value = S.scores[h][i];
-  var pu = document.querySelector('button[data-pu="' + i + '"]'); if (pu) pu.setAttribute('aria-pressed', String(S.scores[h][i] === 'P'));
-  var steppers = $('scores').querySelectorAll('.gc-stepper'); for (var k = 0; k < steppers.length; k++) steppers[k].classList.remove('is-default');
-  save(); updateStrip();
+  var h = S.hole, a = slot(h);
+  a[i] = v == null ? null : v === 'P' ? 'P' : Math.max(1, Math.min(20, v));
+  var inp = $('sc' + i); if (inp && document.activeElement !== inp) inp.value = a[i] == null ? '' : a[i];
+  if (inp) inp.setAttribute('aria-label', nameOf(S.players[i], i) + ' score, hole ' + h + (a[i] == null ? ', not entered' : ''));
+  var pu = document.querySelector('button[data-pu="' + i + '"]'); if (pu) pu.setAttribute('aria-pressed', String(a[i] === 'P'));
+  renderMeta(); save(); updateStrip();
 }
+function renderMeta() { var o = order(), h = S.hole; $('hole-of').textContent = (o.indexOf(h) + 1) + ' of ' + o.length + ' · thru ' + thru();
+  $('progress').innerHTML = o.map(function (x) { return '<i class="' + (x === h ? 'cur' : recorded(x) ? 'done' : '') + '"></i>'; }).join(''); }
 function go(delta) {
-  var o = order(); record(S.hole); save();
+  var o = order(); save(); // v22: moving on never fills a hole
   var k = o.indexOf(S.hole) + delta;
   if (k >= o.length) return show('result', true);
   if (k < 0) return show('setup', true);
@@ -1614,8 +1635,8 @@ function newRound() {
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('button'); if (!b) return;
   var i = +b.getAttribute('data-i');
-  if (b.hasAttribute('data-sc')) { var cur = shown(S.hole)[i]; var base = cur === 'P' ? +cardOf(S, teeOf(S, S.players[i])).par[S.hole - 1] : cur; setScore(i, cur === 'P' ? base : base + +b.getAttribute('data-sc')); $('sc' + i).value = S.scores[S.hole][i]; return; }
-  if (b.hasAttribute('data-pu')) { var j = +b.getAttribute('data-pu'), now = shown(S.hole)[j]; setScore(j, now === 'P' ? +cardOf(S, teeOf(S, S.players[j])).par[S.hole - 1] : 'P'); $('sc' + j).value = S.scores[S.hole][j]; return; }
+  if (b.hasAttribute('data-sc')) { var cur = shown(S.hole)[i]; setScore(i, cur == null || cur === 'P' ? cardPar(i, S.hole) : cur + +b.getAttribute('data-sc')); $('sc' + i).value = S.scores[S.hole][i]; return; }
+  if (b.hasAttribute('data-pu')) { var j = +b.getAttribute('data-pu'), now = shown(S.hole)[j]; setScore(j, now === 'P' ? cardPar(j, S.hole) : 'P'); $('sc' + j).value = S.scores[S.hole][j]; return; }
   if (b.hasAttribute('data-h') && b.hasAttribute('data-i')) { setHcp(i, roundHcp(hcpFor(S, S.players[i])) + +b.getAttribute('data-h')); $('ph' + i).value = fmtHcp(hcpFor(S, S.players[i])); return; }
   if (b.hasAttribute('data-dh')) { var w = b.getAttribute('data-dh'); if (w === 'x') { dhDone(); renderSetup(); } else { pendingDH.p = +w; if (pendingDH.nine && !nineHole(S) && !pendingDH.asked) { renderSetup(); focusPrompt(); } else dhApply(); } return; }
   if (b.hasAttribute('data-dhr')) { dhRound(b.getAttribute('data-dhr')); return; }
@@ -1650,8 +1671,8 @@ document.addEventListener('click', function (ev) {
     case 'cask-no': S.courseAsk = $('course-ask').getAttribute('data-sig'); save(); renderCourseAsk(compute(S)); $('btn-share').focus(); break;
     case 'btn-next': go(1); break;
     case 'btn-prev': go(-1); break;
-    case 'btn-setup': record(S.hole); show('setup', true); break;
-    case 'btn-board': record(S.hole); show('result', true); break;
+    case 'btn-setup': show('setup', true); break;
+    case 'btn-board': show('result', true); break;
     case 'btn-share': share(); break;
     case 'btn-copy': copyLink(); break;
     case 'btn-edit': var oo = order(), last = oo[0]; oo.forEach(function (x) { if (recorded(x)) last = x; }); S.hole = last; show('hole', true); break;
@@ -1662,7 +1683,7 @@ document.addEventListener('input', function (ev) {
   var t = ev.target, i = +t.getAttribute('data-i');
   if (/^pn\d/.test(t.id)) { S.players[i].name = t.value.slice(0, 24); save(); }
   else if (/^ph\d/.test(t.id)) { var v = t.value.trim().replace(/\u2212/g, '-'); if (/^[+-]?\d{1,2}(\.\d)?$/.test(v)) setHcp(i, parseHcp(v)); else if (!v) setHcp(i, 0); else setNote(i); }
-  else if (/^sc\d/.test(t.id)) { var x = t.value.trim(); if (/^p$/i.test(x)) setScore(i, 'P'); else { var n = parseInt(x, 10); if (n >= 1 && n <= 20) setScore(i, n); } }
+  else if (/^sc\d/.test(t.id)) { var x = t.value.trim(); if (/^p$/i.test(x)) setScore(i, 'P'); else { var n = parseInt(x, 10); if (n >= 1 && n <= 20) setScore(i, n); else if (x === '') setScore(i, null); } }
   else if (t.id === 'si') { var s = parseInt(t.value, 10); if (s >= 1 && s <= +S.course.holes) { S.course.si[S.hole - 1] = s; save(); siWarn(); } }
   else if (t.id === 'cname') { S.course.name = t.value.slice(0, 40); save(); }
   else if (t.id === 'ctee') { CC().tee = t.value.slice(0, 20); save(); if (isMixed(S)) { $('ctab0').textContent = teeName(S, 0); $('ctab1').textContent = teeName(S, 1); } }
@@ -1678,13 +1699,13 @@ document.addEventListener('change', function (ev) {
   else if (t.id === 'mixed') setMixed(t.checked);
   else if (t.name === 'ctab') { ctab = +t.value; renderCourse(); }
   else if (/^pt\d/.test(t.name)) { var pi = +t.getAttribute('data-i'); if (+t.value === 1) S.players[pi].tee = 1; else delete S.players[pi].tee; save(); }
-  else if (t.name === 'par' || t.name === 'par2') { var h = S.hole; (t.name === 'par2' ? S.course2 : S.course).par[h - 1] = +t.value; if (!recorded(h)) { var dv = shown(h); S.players.forEach(function (p, i) { var el = $('sc' + i); if (el) el.value = dv[i]; }); } save(); updateStrip(); }
+  else if (t.name === 'par' || t.name === 'par2') { var h = S.hole; (t.name === 'par2' ? S.course2 : S.course).par[h - 1] = +t.value; save(); updateStrip(); }
   else if (t.id === 'si') renderHole();
 });
 document.addEventListener('focusout', function (ev) {
   var t = ev.target, i = +t.getAttribute('data-i');
   if (/^ph\d/.test(t.id)) { t.value = fmtHcp(hcpFor(S, S.players[i])); setNote(i); }
-  else if (/^sc\d/.test(t.id)) t.value = shown(S.hole)[i];
+  else if (/^sc\d/.test(t.id)) { var fv = shown(S.hole)[i]; t.value = fv == null ? '' : fv; }
   else if (t.id === 'si') t.value = S.course.si[S.hole - 1];
   else if (/^cp\d/.test(t.id)) t.value = CC().par[+t.getAttribute('data-h') - 1];
   else if (/^cs\d/.test(t.id)) t.value = CC().si[+t.getAttribute('data-h') - 1];

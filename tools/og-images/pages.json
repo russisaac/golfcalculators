@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Twelve calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
+    "value": "Thirteen calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: twelve golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
+    "ogDescription": "Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.",
+    "alt": "Golf Calculators: thirteen golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -189,6 +189,18 @@
     "ogTitle": "Ambrose Handicap Calculator | 2, 3 & 4 Person Teams (AU)",
     "ogDescription": "Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.",
     "alt": "Ambrose Handicap: Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "golf-trip-settle-up",
+    "file": "golf-trip-settle-up.html",
+    "url": "https://golfcalculators.com/golf-trip-settle-up",
+    "kicker": "Free golf calculator",
+    "title": "Golf Trip Settle-Up",
+    "value": "Trip costs and bets in one list of who pays who.",
+    "ogTitle": "Golf Trip Expense Splitter & Bet Settle-Up | Free",
+    "ogDescription": "Split golf trip costs and settle your Skins, Nassau, Wolf and Las Vegas bets in one list of who pays who. Free, no login, one shareable link.",
+    "alt": "Golf Trip Settle-Up: Trip costs and bets in one list of who pays who. golfcalculators.com",
     "tagline": "Free · No sign-up"
   }
 ]

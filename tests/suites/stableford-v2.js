@@ -71,12 +71,12 @@ const click=(h,sel)=>{const b=h.d.querySelector(sel);if(!b)throw new Error('no '
  click(h,'#btn-start');ok('Start round opens hole 1',!h.$('scr-hole').hidden&&txt(h.$('hole-h'))==='Hole 1');
  let stripOk=true,defOk=true,stripBad='';
  for(let k=0;k<18;k++){const hole=k+1;
-  defOk=defOk&&[0,1,2,3].every(i=>h.$('sc'+i).value===String(PAR[k]));
-  GROSS[k].forEach((g,i)=>{const dlt=g-PAR[k];for(let c=0;c<Math.abs(dlt);c++)click(h,`button[data-sc="${dlt>0?1:-1}"][data-i="${i}"]`);});
+  defOk=defOk&&[0,1,2,3].every(i=>h.$('sc'+i).value===''&&h.$('sc'+i).placeholder==='\u2013');
+  GROSS[k].forEach((g,i)=>{click(h,`button[data-sc="1"][data-i="${i}"]`);const dlt=g-PAR[k];for(let c=0;c<Math.abs(dlt);c++)click(h,`button[data-sc="${dlt>0?1:-1}"][data-i="${i}"]`);});
   const s=txt(h.$('strip'));const want='H'+hole+': '+['Mel','Sam','Jo','Al'].map((n,i)=>n+' '+HAND[k][i]+' pt'+(HAND[k][i]===1?'':'s')).join(' ');
   const got=s.replace(/ \([^)]*\)/g,'').replace(/ ·/g,'');if(!got.startsWith(want)){stripOk=false;stripBad=got;}
   click(h,'#btn-next');}
- ok('every hole defaults each stepper to par',defOk);
+ ok('every hole opens blank (v22: no par pre-fill; first + tap sets par)',defOk);
  ok('live strip per hole shows each player\'s points = hand calculation',stripOk,stripBad);
  const r=h.w.GCStableford.compute(U.state());
  ok('per-hole points = hand calculation (72 values)',r.rows.every((row,i)=>HAND.every((p,k)=>row.byHole[k+1].pts===p[i])));
@@ -193,7 +193,7 @@ const two=n=>Array(n).fill(2);const mod=(a,ch)=>{a=a.slice();for(const k in ch)a
 
 // ---- pickup ----
 {const h=open();const U=h.w.GCStablefordUI;click(h,'#btn-add');h.set('pn0','Mel');h.set('pn1','Sam');click(h,'#btn-start');
- click(h,'button[data-pu="1"]');
+ click(h,'button[data-sc="1"][data-i="0"]');click(h,'button[data-pu="1"]');
  ok('pickup: button pressed, score shows P, 0 points in the strip',h.d.querySelector('button[data-pu="1"]').getAttribute('aria-pressed')==='true'&&h.$('sc1').value==='P'&&/Sam 0 pts \(pickup\)/.test(txt(h.$('strip'))),txt(h.$('strip')));
  click(h,'#btn-next');const r=h.w.GCStableford.compute(U.state());
  ok('pickup counts as a played hole worth 0 points',r.rows[1].byHole[1].pickup===true&&r.rows[1].byHole[1].pts===0&&r.rows[1].thru===1);
@@ -303,7 +303,7 @@ const two=n=>Array(n).fill(2);const mod=(a,ch)=>{a=a.slice();for(const k in ch)a
 
 // ---- 1-player round and empty states ----
 {const h=open();click(h,'#btn-start');click(h,'#btn-board');ok('leaderboard before any full hole is honest',/Stableford/.test(txt(h.$('hero'))));
- const h2=open();h2.set('pn0','Solo');click(h2,'#btn-start');ok('1 player: strip shows the running total',/Total 2 pts thru 1/.test(txt(h2.$('strip'))),txt(h2.$('strip')));click(h2,'#btn-next');
+ const h2=open();h2.set('pn0','Solo');click(h2,'#btn-start');click(h2,'button[data-sc="1"][data-i="0"]');ok('1 player: strip shows the running total',/Total 2 pts thru 1/.test(txt(h2.$('strip'))),txt(h2.$('strip')));click(h2,'#btn-next');
  h2.w.GCStablefordUI.show('result');ok('1 player: hero is the player and points',/Solo 2 pts/.test(txt(h2.$('hero'))),txt(h2.$('hero')));}
 
 // ---- escaping ----
