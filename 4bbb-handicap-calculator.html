@@ -96,7 +96,7 @@ a{color:var(--accent)}
 .gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
-.gc-stepper.is-default input{color:var(--muted)}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
 
 /* Segmented control (radio group) */
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
@@ -347,7 +347,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-10",
    "inLanguage": "en"
   },
   {
@@ -469,11 +469,15 @@ html{scroll-padding-top:60px}
      v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
      (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
      shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -517,6 +521,12 @@ html{scroll-padding-top:60px}
       gtag('event', name, { mode: item, players: store });
       return true;
     }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
     if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
@@ -630,6 +640,7 @@ html{scroll-padding-top:60px}
   <h3>Worked example</h3>
   <p>Daily Handicaps are Alex 10, Blake 14, Casey 19 and Drew 27. In 4BBB Stableford at 85% they become 8.5, 11.9, 16.15 and 22.95, so <span data-ex="sb-0">9</span>, <span data-ex="sb-1">12</span>, <span data-ex="sb-2">16</span> and <span data-ex="sb-3">23</span> (8.5 rounds up). In four-ball match play Alex plays off 0 and the others receive 90% of the difference: Blake 90% × 4 = 3.6, so <span data-ex="mt-1">4</span>; Casey 90% × 9 = 8.1, so <span data-ex="mt-2">8</span>; Drew 90% × 17 = 15.3, so <span data-ex="mt-3">15</span>. As a check on the tees mode, a GA Handicap of 14.2 on Slope 128, Scratch Rating 71 and Par 72 is a Daily Handicap of <span data-ex="ga-m">14</span> for a man and <span data-ex="ga-w">15</span> for a woman.</p>
   <p class="gc-learn-src" id="rules-source">Rules sources, checked 7 Dec 2026: Golf Australia, <a href="https://static.golf.com.au/clubs/1000/uploads/resources/whs%20reference%20guide%20for%20australian%20administrators%20(1-1-2026).pdf" rel="noopener"><cite>WHS Official reference guide for Australian administrators, Operational Guidance &amp; Supporting Regulations</cite></a>, Edition January 2026, section 10(A) to (C); R&amp;A and USGA, <a href="https://www.usga.org/handicapping/roh/Content/rules/Appendix%20C%20Handicap%20Allowances.htm" rel="noopener"><cite>Rules of Handicapping, Appendix C: Handicap Allowances</cite></a>, with Clarifications C/2 and C/3 (effective 1 January 2024).</p>
+  <p class="gc-trip-link">Playing a trip? <a href="/golf-trip-settle-up">Settle costs and bets together</a>.</p>
 
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>What is 4BBB in golf?</h3><p>4BBB is four-ball better-ball. Two partners each play their own ball and the pair counts the better score on each hole. It can be Stableford, stroke play, par or match play, and the handicap allowance depends on which.</p></div>
@@ -644,7 +655,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="fourbbb"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
-<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a> · <a href="/golf-trip-settle-up">Golf trip settle-up</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=4bbb-handicap-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
