@@ -105,7 +105,7 @@ const pays=r=>r.payments.map(p=>`${'ABCDE'[p.from]}>${'ABCDE'[p.to]}:${p.amount.
  ok('hole 1 strip: "Hole 1: Alex is Wolf, tees off last."',txt(h.$('wf-wolfline'))==='Hole 1: Alex is Wolf, tees off last.',txt(h.$('wf-wolfline')));
  ok('Next is disabled until the Wolf has made a call',h.$('btn-next').disabled===true);
  const sc=[4,4,4,4];
- for(let hole=1;hole<=6;hole++){const c=h.d.querySelector('#call-alone input[value="5"]');c.checked=true;h.fire(c,'change');h.$('btn-next').click();}
+ for(let hole=1;hole<=6;hole++){const c=h.d.querySelector('#call-alone input[value="5"]');c.checked=true;h.fire(c,'change');[0,1,2,3].forEach(i=>h.d.querySelector(`button[data-sc="1"][data-i="${i}"]`).click());h.$('btn-next').click();} // v22: first tap = par
  ok('hole 7 strip: "Hole 7: Casey is Wolf, tees off last."',txt(h.$('wf-wolfline'))==='Hole 7: Casey is Wolf, tees off last.',txt(h.$('wf-wolfline')));
  ok('hole 7: the Wolf cannot partner themselves (chips are Alex, Blake, Drew)',[...h.d.querySelectorAll('#call-partners label')].map(l=>txt(l)).join()==='Alex,Blake,Drew');
  const stored=JSON.parse(h.w.localStorage.getItem('gc_wolf_v1')||'null');
@@ -199,7 +199,7 @@ for(const [label,obj] of [['bad players',{v:1,n:6,nm:['a','b','c','d','e','f'],h
  ok('.gitignore ignores .netlify/',/^\.netlify\/?$/m.test(rd('.gitignore')));}
 // ---- 11. home tile + cross-links ----
 {const hd=new JSDOM(rd('index.html')).window.document,a=hd.querySelector('.lp-cards a[href="/wolf-golf-calculator"]');
- ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===(fs.existsSync(path.join(SITE,'ambrose-handicap-calculator.html'))?11:fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?10:9) /* v19: + Las Vegas, Nines; v20: + 4BBB; v21: + Ambrose */,a?txt(a.querySelector('.lp-eg')):'none');
+ ok('home: a Wolf tile with a 32×32 inline SVG, a one-line sample and the same card component',!!a&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]')&&!!a.querySelector('.lp-eg')&&hd.querySelectorAll('.lp-cards a').length===(fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'))?12:fs.existsSync(path.join(SITE,'ambrose-handicap-calculator.html'))?11:fs.existsSync(path.join(SITE,'4bbb-handicap-calculator.html'))?10:9) /* v19: + Las Vegas, Nines; v20: + 4BBB; v21: + Ambrose; v22: + trip */,a?txt(a.querySelector('.lp-eg')):'none');
  ok('home: the sample outcome is the Load example (Drew pays Blake $25)',!!a&&txt(a.querySelector('.lp-eg'))==='Drew pays Blake $25');
  ok('home: "How we calculate" links Wolf',!!hd.querySelector('#how-we-calculate a[href="/wolf-golf-calculator#how-h"]'));
  for(const n of ['skins.html','nassau-calculator.html'])ok(`${n}: links to /wolf-golf-calculator`,!!new JSDOM(rd(n)).window.document.querySelector('a[href="/wolf-golf-calculator"]'));}
