@@ -96,7 +96,7 @@ a{color:var(--accent)}
 .gc-stepper button{width:var(--tap);height:var(--tap);border:0;background:#f1f5f9;color:var(--ink);font-size:var(--fs-lg);font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gc-stepper button:active{background:var(--accent-soft)}
 .gc-stepper input{width:52px;height:var(--tap);border:0;text-align:center;font:inherit;font-size:var(--fs-lg);font-weight:700;color:var(--ink);background:transparent}
-.gc-stepper.is-default input{color:var(--muted)}
+.gc-stepper input::placeholder{color:#475569;opacity:1}
 
 /* Segmented control (radio group) */
 .gc-seg{display:flex;border:1px solid #94a3b8;border-radius:var(--r-sm);overflow:hidden;background:var(--card)}
@@ -265,6 +265,7 @@ html{scroll-padding-top:60px}
   .wf-score.is-wolf .wf-who b{color:var(--accent)}
   .wf-live{margin-top:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:var(--bg);font-size:var(--fs-sm);color:var(--ink-2);overflow-wrap:anywhere}
   .wf-live:empty{display:none}
+  #wf-live{min-height:52px} /* v22 R6: tallest live line at 320/375 (2 lines) */
   .wf-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s3)}
   .wf-hero .wf-pay{font-size:var(--fs-xl);line-height:1.2;font-weight:700;margin-top:var(--s2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
   .wf-hero .wf-pay+.wf-pay{margin-top:var(--s1)}
@@ -329,7 +330,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-10",
    "inLanguage": "en"
   },
   {
@@ -475,11 +476,15 @@ html{scroll-padding-top:60px}
      v21: the tool may also be "ambrose" (the Ambrose page). It uses the scramble page's event names and parameters
      (scramble_calculate with mode, plus tool "ambrose" so it can be told from the scramble page; result_shared,
      shared_link_opened, start_own_from_viewer); scramble_calculate never fires on Load example or a #r= link.
+     v22: the tool may also be "trip" (Golf Trip Settle-Up). trip_settled (a trip was settled with at least one
+     payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
+     only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
+     "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -523,6 +528,12 @@ html{scroll-padding-top:60px}
       gtag('event', name, { mode: item, players: store });
       return true;
     }
+    if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
+      if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
+      gtag('event', name, { item: item });
+      return true;
+    }
+    if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
     if (name === 'affiliate_click') { if (typeof item !== 'string' || !ITEM.test(item) || STORES.indexOf(store) < 0) return false; p.item = item; p.store = store; }
@@ -639,6 +650,7 @@ html{scroll-padding-top:60px}
     <button type="button" class="gc-btn gc-btn-secondary" id="btn-copy">Copy link</button>
   </div>
   <div class="gc-card wf-ledger gc-r-side" id="ledger"></div>
+  <p class="gc-trip-add" style="margin-top:var(--s3)"><a class="gc-btn gc-btn-secondary gc-btn-block" id="gc-trip" href="/golf-trip-settle-up">Add to Golf Trip Settle-Up →</a></p>
   <div class="wf-own wf-edit" id="wf-edit"><button type="button" class="gc-btn gc-btn-secondary gc-btn-block" id="btn-back">← Back to the scores</button></div>
   <div class="gc-card gc-nl-card wf-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="wolf"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
   <p class="gc-muted" style="margin-top:var(--s3)">Wolf is a betting game with house rules, not part of the Rules of Golf. <a href="#how-h">How it's calculated</a></p>
@@ -652,6 +664,7 @@ html{scroll-padding-top:60px}
   <a href="/nassau-calculator"><strong>Nassau →</strong><span>Front, back and overall with 2-down presses, 1v1 or 2v2. Who pays whom.</span></a>
   <a href="/las-vegas-golf-calculator"><strong>Las Vegas →</strong><span>Four players, two teams, team numbers and the birdie flip. Who pays whom.</span></a>
   <a href="/nines-calculator"><strong>Nines and Split Sixes →</strong><span>Three or four players, 5-3-1 or 4-2-0 a hole. Who pays whom.</span></a>
+  <a href="/golf-trip-settle-up"><strong>Golf Trip Settle-Up →</strong><span>Add this result to the trip costs: one list of who pays who.</span></a>
 </div>
 
 <p class="gc-hcplinks" style="margin-top:var(--s4)">Handicaps: <a href="/daily-handicap" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">Daily Handicap calculator</a> · <a href="/handicap-calculator" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">GA Handicap calculator</a></p> <!-- v21: in-body links to both handicap tools -->
@@ -695,7 +708,7 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="gc-footer">
 <div class="gc-nl-foot"><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-f-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="wolf"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><p class="gc-nl-t" id="nl-f-t"><strong>New golf calculators, first.</strong> One email a month, max.</p><label class="gc-label" for="nl-f-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-f-email" name="email" autocomplete="email" aria-describedby="nl-f-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-f-err" aria-live="polite"></p></form></div>
-<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a></p>
+<p class="gc-footer-links gc-footer-calcs"><a href="/daily-handicap">Daily Handicap calculator and chart</a> · <a href="/handicap-calculator">GA Handicap calculator</a> · <a href="/golf-trip-settle-up">Golf trip settle-up</a></p>
 <p class="gc-footer-links"><a href="/feedback?from=wolf-golf-calculator">Feedback</a> · <a href="/privacy">Privacy</a> · golfcalculators.com</p>
 <p class="gc-footer-social">These tools are for social scoring, not for submitting an official handicap score.</p>
 <p class="gc-footer-aff">As an Amazon Associate we earn from qualifying purchases (Amazon.com.au and Amazon.com).</p>
@@ -1023,28 +1036,41 @@ function renderPlay(s, r) {
   var par = parOf(s, h);
   [].forEach.call(document.querySelectorAll('input[name=par]'), function (x) { x.checked = +x.value === par; });
   var g = game(s), per = s.net ? g.strokes.map(function (k) { return perHole(k, s.si.slice(0, H)); }) : null;
-  var have = s.scores[h], def = !have, vals = have ? have.slice() : nm.map(function () { return par; });
+  var have = s.scores[h], vals = have ? have.slice() : []; // v22 R1: an unscored hole opens blank
   var partner = cc !== null && cc < 5 ? cc : -1;
   $('scores').innerHTML = '<h3 class="sr-only">Gross scores, hole ' + h + '</h3>' + nm.map(function (n0, i2) {
     var e0 = esc(n0), sk = per ? per[i2][h - 1] : 0, note = !s.net ? 'gross' : sk > 0 ? 'gets ' + (sk === 1 ? 'a stroke' : sk + ' strokes') : sk < 0 ? 'gives a stroke' : 'no stroke';
     var role = i2 === w ? 'Wolf' : i2 === partner ? 'Partner' : '';
-    return '<div class="wf-score' + (i2 === w ? ' is-wolf' : '') + '" id="srow' + i2 + '"><div class="wf-who"><b>' + e0 + '</b><small><span class="wf-role">' + (role ? role + ' \u00b7 ' : '') + '</span>' + note + (def ? '<span class="gc-def"> \u00b7 default par ' + par + '</span>' : '') + '</small></div>' +
-      '<span class="gc-stepper' + (def ? ' is-default' : '') + '"><button type="button" data-sc="-1" data-i="' + i2 + '" aria-label="One less for ' + e0 + '">\u2212</button>' +
-      '<input id="sc' + i2 + '" data-i="' + i2 + '" type="text" inputmode="numeric" autocomplete="off" aria-label="' + e0 + ' score, hole ' + h + '" value="' + vals[i2] + '">' +
+    return '<div class="wf-score' + (i2 === w ? ' is-wolf' : '') + '" id="srow' + i2 + '"><div class="wf-who"><b>' + e0 + '</b><small><span class="wf-role">' + (role ? role + ' \u00b7 ' : '') + '</span>' + note + '</small></div>' +
+      '<span class="gc-stepper"><button type="button" data-sc="-1" data-i="' + i2 + '" aria-label="One less for ' + e0 + '">\u2212</button>' +
+      '<input id="sc' + i2 + '" data-i="' + i2 + '" type="text" inputmode="numeric" autocomplete="off" placeholder="\u2013" aria-label="' + e0 + ' score, hole ' + h + (vals[i2] == null ? ', not entered' : '') + '" value="' + (vals[i2] == null ? '' : vals[i2]) + '">' +
       '<button type="button" data-sc="1" data-i="' + i2 + '" aria-label="One more for ' + e0 + '">+</button></span></div>'; }).join('');
   $('btn-prev').textContent = h === 1 ? '\u2190 Setup' : '\u2190 Hole ' + (h - 1);
   $('btn-next').textContent = h === H ? 'Settle \u2192' : 'Next hole \u2192';
-  $('btn-next').disabled = CUR.call === null;
   liveHole();
 }
-function curVals() { var s = S, a = [], par = parOf(s, S.hole); for (var i = 0; i < s.n; i++) { var el = $('sc' + i), v = el ? parseInt(el.value, 10) : par; a.push(v >= 1 && v <= 20 ? v : par); } return a; }
+function curVals() { var s = S, a = []; for (var i = 0; i < s.n; i++) { var el = $('sc' + i), v = el ? parseInt(el.value, 10) : NaN; a.push(v >= 1 && v <= 20 ? v : null); } return a; } // v22: null = not entered
+function complete(a) { return a.every(function (v) { return v != null; }); }
+function scLabel(i) { var el = $('sc' + i); if (el) el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/, not entered$/, '') + (el.value.trim() === '' ? ', not entered' : '')); }
 function liveHole() { // what this hole is worth with the scores on screen (not saved until Next)
-  var el = $('wf-live'); if (CUR.call === null) { el.textContent = ''; return; }
+  var el = $('wf-live'), cv = curVals(), N = cv.length, got = cv.filter(function (v) { return v != null; }).length;
+  $('btn-next').disabled = CUR.call === null || got < N; // v22: the next Wolf and the carry pot depend on this hole, so it needs every score
+  if (CUR.call === null) { el.textContent = got < N ? 'Pick the call, then enter all ' + N + ' scores' : ''; return; }
+  if (got < N) { el.textContent = 'Enter all ' + N + ' scores' + (got ? ' \u00b7 ' + got + ' of ' + N + ' in' : ''); return; } // v22 R5: no hole result until every score is in
   var s = S, h = s.hole, sc = {}, cl = {}, k; for (k in s.scores) sc[k] = s.scores[k]; for (k in s.calls) cl[k] = s.calls[k];
-  sc[h] = curVals(); cl[h] = CUR.call;
+  sc[h] = cv; cl[h] = CUR.call;
   var t = { n: s.n, hl: s.hl, names: s.names, stake: s.stake, rates: s.rates, cy: s.cy, cu: s.cu, net: s.net, hc: s.hc, si: s.si, scores: sc, calls: cl };
   var r = wolf(game(t)), rec = r.holes[h - 1], nm = names(s);
   el.textContent = rec ? whyText(rec, nm, s) : 'This partner is not available on this hole: pick again.';
+}
+function tripLink(k, nm, bal) { // v22: "Add to Golf Trip Settle-Up" carries this result's net cents per player in a #g= link (no new game maths)
+  var a = document.getElementById('gc-trip'); if (!a) return;
+  a.href = '/golf-trip-settle-up'; var mine = a.getAttribute('data-n') === '1' ? '0' : '1'; a.setAttribute('data-n', mine);
+  if (!window.GCShare || !bal || nm.length < 2) return;
+  var c = bal.map(function (x) { return Math.round(x * 100); });
+  if (c.reduce(function (s, x) { return s + x; }, 0) !== 0 || !c.some(function (x) { return x; })) return;
+  GCShare.encode({ v: 1, k: k, n: nm.map(function (x, i) { return GCShare.cleanText(String(x), 16) || 'Player ' + (i + 1); }), c: c })
+    .then(function (code) { if (a.getAttribute('data-n') === mine) a.href = '/golf-trip-settle-up#g=' + code; }, function () {});
 }
 function renderSettle(s, r) {
   var nm = names(s), t = r.played, H = s.hl, done = t >= H;
@@ -1064,6 +1090,7 @@ function renderSettle(s, r) {
     if (!EXAMPLE_ON && !SENT[s.n]) { SENT[s.n] = true; track('wolf_settle', s.n); }
     if (window.GCGrow) { if (EXAMPLE_ON) GCGrow.gear('wolf'); else GCGrow.result('wolf'); }
   }
+  tripLink('wolf', nm, r.bal);
 }
 function linkBase() { return /^https:\/\/(www\.)?golfcalculators\.com$/.test(location.origin) ? URL : location.origin + location.pathname; }
 function shareText() { // <= 6 lines, link last
@@ -1096,7 +1123,7 @@ function hasScores() { return Object.keys(S.scores).length > 0 || Object.keys(S.
 function resetRound() { S.scores = {}; S.calls = {}; S.hole = 1; CUR = { h: 0, call: null }; }
 function go(delta) {
   var h = S.hole;
-  if (delta > 0) { if (CUR.call === null) return; S.scores[h] = curVals(); S.calls[h] = CUR.call; if (h === S.hl) S.screen = 'settle'; else S.hole = h + 1; }
+  if (delta > 0) { var cv = curVals(); if (CUR.call === null || !complete(cv)) return; S.scores[h] = cv; S.calls[h] = CUR.call; if (h === S.hl) S.screen = 'settle'; else S.hole = h + 1; }
   else if (h === 1) S.screen = 'setup'; else S.hole = h - 1;
   EXAMPLE_ON = false; save(); render(); window.scrollTo(0, 0);
 }
@@ -1112,7 +1139,7 @@ document.addEventListener('click', function (e) {
   else if (t.id === 'btn-settle') { S.screen = 'settle'; edited(); }
   else if (t.id === 'btn-back') { var n2 = thruN(S); S.screen = 'play'; S.hole = Math.min(S.hl, n2 + (n2 >= S.hl ? 0 : 1)); CUR = { h: 0, call: null }; edited(); }
   else if (t.id === 'btn-si-reset') { S.si = defSI(); BAD = {}; edited(); }
-  else if (t.dataset.sc) { var i = +t.dataset.i, el = $('sc' + i); el.value = Math.max(1, Math.min(20, (parseInt(el.value, 10) || parOf(S, S.hole)) + +t.dataset.sc)); [].forEach.call(document.querySelectorAll('#scores .gc-stepper'), function (x) { x.classList.remove('is-default'); }); [].forEach.call(document.querySelectorAll('#scores .gc-def'), function (x) { x.remove(); }); liveHole(); }
+  else if (t.dataset.sc) { var i = +t.dataset.i, el = $('sc' + i); var cur0 = parseInt(el.value, 10); el.value = cur0 >= 1 ? Math.max(1, Math.min(20, cur0 + +t.dataset.sc)) : parOf(S, S.hole); scLabel(i); liveHole(); } // v22 R2: first tap on a blank = the hole's par
   else if (t.dataset.step) { var j = +t.dataset.i, nv = Math.round(((S.hc[j] || 0) + +t.dataset.step) * 100) / 100; if (okH(nv)) { S.hc[j] = nv; BAD['ph' + j] = ''; $('ph' + j).removeAttribute('aria-invalid'); edited(); } }
 });
 document.addEventListener('change', function (e) {
@@ -1126,7 +1153,7 @@ document.addEventListener('change', function (e) {
   else if (el.name === 'cy') { S.cy = +el.value; edited(); }
   else if (el.name === 'cu') { S.cu = +el.value; edited(); }
   else if (el.name === 'call') { CUR.call = +el.value; $('btn-next').disabled = false; $('call-hint').textContent = $('call-hint').textContent.replace('Pick the call to go on. ', ''); renderCallRole(); liveHole(); }
-  else if (el.name === 'par') { var h2 = S.hole; if (+el.value === 4) delete S.par[h2]; else S.par[h2] = +el.value; save(); if (document.querySelector('#scores .gc-stepper.is-default')) render(); }
+  else if (el.name === 'par') { var h2 = S.hole; if (+el.value === 4) delete S.par[h2]; else S.par[h2] = +el.value; save(); }
 });
 function renderCallRole() { // mark the chosen partner in the score rows without redrawing the steppers
   var w = wolf(game(S)), nx = w.next, rec = w.holes[S.hole - 1], wolfIx = rec ? rec.wolf : nx ? nx.wolf : 0;
@@ -1141,7 +1168,7 @@ document.addEventListener('input', function (e) {
   else if (id === 'stake') { var t = v.trim().replace(',', '.').replace('$', ''), ok = /^\d{1,5}(\.\d{1,2})?$/.test(t) && +t > 0; BAD.stake = ok ? '' : 'Enter a stake above $0, e.g. 5'; if (ok) { S.stake = +t; e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); edited(); }
   else if ((m = /^rate(\d)$/.exec(id))) { var tr = v.trim().replace(',', '.'), good = /^\d{1,2}(\.\d{1,2})?$/.test(tr) && +tr > 0; BAD[id] = good ? '' : 'Unit rates must be above 0, e.g. 1, 2 and 3.'; if (good) S.rates[+m[1]] = +tr; edited(); }
   else if ((m = /^si(\d{1,2})$/.exec(id))) { var w = v.trim(), g2 = /^\d{1,2}$/.test(w) && +w >= 1 && +w <= 18; BAD[id] = g2 ? '' : 'Stroke index is a whole number from 1 to 18.'; if (g2) S.si[+m[1]] = +w; edited(); }
-  else if (/^sc\d$/.test(id)) { [].forEach.call(document.querySelectorAll('#scores .gc-stepper'), function (x) { x.classList.remove('is-default'); }); [].forEach.call(document.querySelectorAll('#scores .gc-def'), function (x) { x.remove(); }); liveHole(); }
+  else if (/^sc\d$/.test(id)) { scLabel(+id.slice(2)); liveHole(); }
 });
 document.addEventListener('focusout', function (e) { if (/^(ph\d|pn\d|stake|rate\d|si\d{1,2})$/.test(e.target.id || '')) setTimeout(render, 0); });
 
