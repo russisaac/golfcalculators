@@ -57,14 +57,15 @@ function make(n,{session,storage,fetchOk=true,html,lang,tz}={}){const calls=[];l
     w.fetch=(u,o)=>{calls.push({u,o});return Promise.resolve({ok:fetchOk,status:fetchOk?200:404});};w.CompressionStream=CompressionStream;w.DecompressionStream=DecompressionStream;}});
   h.calls=calls;return h;}
 const tick=()=>new Promise(r=>setTimeout(r,5));
+const parAll=h=>[...h.d.querySelectorAll('#scores button[data-sc="1"]')].forEach(b=>{if(h.$('sc'+b.dataset.i).value==='')b.click();}); // v22: holes open blank; the first + on each player enters par
 function realResult(h,n){
   if(n==='skins.html'||n==='stableford.html'){const U=h.w[n==='skins.html'?'GCSkinsUI':'GCStablefordUI'];U.loadExample();const s=U.state();s.scores[1]=s.scores[1].map(v=>v+1);U.show('result');}
   else if(n==='daily-handicap.html'){h.set('ga','12.4');h.set('slope','131');h.set('scratch','70.5');h.set('par','72');}
   else if(n==='scramble-handicap-calculator.html'||n==='ambrose-handicap-calculator.html'){['14','8','22','30'].forEach((v,i)=>h.set('ph'+i,v));}
   else if(n==='match-play-handicap-calculator.html'){['14','8'].forEach((v,i)=>h.set('ph'+i,v));} // v13
-  else if(n==='nassau-calculator.html'){h.$('btn-start').click();h.$('btn-next').click();h.$('btn-settle').click();} // v13: one hole scored, then Settle now
-  else if(n==='wolf-golf-calculator.html'){h.$('btn-start').click();const c=h.d.querySelector('#call-alone input[value="5"]');c.checked=true;h.fire(c,'change');h.$('btn-next').click();h.$('btn-settle').click();} // v16: Lone Wolf on hole 1, then Settle now
-  else if(n==='las-vegas-golf-calculator.html'||n==='nines-calculator.html'){h.$('btn-start').click();h.$('btn-next').click();h.$('btn-settle').click();} // v19: one hole at par, then Settle now
+  else if(n==='nassau-calculator.html'){h.$('btn-start').click();parAll(h);h.$('btn-next').click();h.$('btn-settle').click();} // v13: one hole scored, then Settle now
+  else if(n==='wolf-golf-calculator.html'){h.$('btn-start').click();const c=h.d.querySelector('#call-alone input[value="5"]');c.checked=true;h.fire(c,'change');parAll(h);h.$('btn-next').click();h.$('btn-settle').click();} // v16: Lone Wolf on hole 1, then Settle now
+  else if(n==='las-vegas-golf-calculator.html'||n==='nines-calculator.html'){h.$('btn-start').click();parAll(h);h.$('btn-next').click();h.$('btn-settle').click();} // v19: one hole at par, then Settle now
   else if(n==='4bbb-handicap-calculator.html'){['10','14','19','27'].forEach((v,i)=>h.set('ph'+i,v));} // v20: four Daily Handicaps typed
   else{for(const sc of ['92','95','90']){h.$('score').value=sc;h.$('cr').value='71.3';h.$('sl').value='129';h.$('btn-add').click();}}}
 function example(h,n){if(n==='daily-handicap.html')h.$('dh-example').click();else if(n==='handicap-calculator.html'||n==='scramble-handicap-calculator.html'||n==='match-play-handicap-calculator.html'||n==='nassau-calculator.html'||n==='wolf-golf-calculator.html'||n==='las-vegas-golf-calculator.html'||n==='nines-calculator.html'||n==='4bbb-handicap-calculator.html'||n==='ambrose-handicap-calculator.html')h.$('btn-example').click();else h.w[n==='skins.html'?'GCSkinsUI':'GCStablefordUI'].loadExample();}
