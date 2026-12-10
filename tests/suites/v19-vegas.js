@@ -67,10 +67,11 @@ const pays=r=>r.payments.map(p=>`${'ABCD'[p.from]}>${'ABCD'[p.to]}:${p.amount.to
  ok('defaults: 18 holes, $5, flip on, cap off, rotate on, gross',S().hl===18&&S().stake===5&&S().fl===1&&S().cp===0&&S().ro===1&&S().net===0);
  ['Alex','Blake','Casey','Drew'].forEach((n,i)=>h.set('pn'+i,n));h.$('btn-start').click();
  ok('hole 1 strip: Alex + Blake v Casey + Drew',/Hole 1: Alex \+ Blake v Casey \+ Drew/.test(txt(h.$('lv-teamline'))),txt(h.$('lv-teamline')));
- ok('steppers default to par (4) and are marked default',[0,1,2,3].every(i=>h.$('sc'+i).value==='4')&&!!h.d.querySelector('#scores .gc-stepper.is-default'));
- for(let i=0;i<6;i++)h.$('btn-next').click();
+ ok('steppers open blank (v22; was: default to par 4, marked default)',[0,1,2,3].every(i=>h.$('sc'+i).value===''&&h.$('sc'+i).placeholder==='\u2013')&&!h.d.querySelector('#scores .gc-stepper.is-default'));
+ const parAll=()=>[0,1,2,3].forEach(i=>h.d.querySelector(`button[data-sc="1"][data-i="${i}"]`).click()); // v22: first tap = par
+ for(let i=0;i<6;i++){parAll();h.$('btn-next').click();}
  ok('hole 7 strip: partners change to Alex + Casey v Blake + Drew',/Hole 7: Alex \+ Casey v Blake \+ Drew/.test(txt(h.$('lv-teamline'))),txt(h.$('lv-teamline')));
- for(let i=0;i<6;i++)h.$('btn-next').click();
+ for(let i=0;i<6;i++){parAll();h.$('btn-next').click();}
  ok('hole 13 strip: Alex + Drew v Blake + Casey',/Hole 13: Alex \+ Drew v Blake \+ Casey/.test(txt(h.$('lv-teamline'))),txt(h.$('lv-teamline')));
  const stored=JSON.parse(h.w.localStorage.getItem('gc_vegas_v1')||'null');
  ok('saved to localStorage gc_vegas_v1 (names, 12 holes, known keys only)',!!stored&&stored.nm[0]==='Alex'&&Object.keys(stored.sc).length===12&&Object.keys(stored).every(k=>['v','nm','hl','st','fl','cp','ro','net','hc','si','sc','pr','cur','scr'].includes(k)),Object.keys(stored||{}).join());
