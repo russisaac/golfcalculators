@@ -63,7 +63,7 @@ const R=open().w.GCTrip;
  const sm=fs.readFileSync(path.join(SITE,'sitemap.xml'),'utf8');ok('floor: sitemap lists https://golfcalculators.com/golf-trip-settle-up',sm.includes('<loc>'+URL0+'</loc>'));
 }
 // ---- CLS structure ----
-{const i=HTML.indexOf('id="tr-result"'),j=HTML.indexOf('window.GCTrip'),k=HTML.indexOf('<section class="gc-learn"');
+{const i=HTML.indexOf('id="tr-result"'),j=HTML.search(/window\.GCTrip =/),k=HTML.indexOf('<section class="gc-learn"');
  ok('CLS: the trip script sits straight after the containers (before the learn section and footer), not on DOMContentLoaded',i>0&&j>i&&j<k&&/render\(false\); renderPlayers\(\);/.test(HTML));
  ok('CLS: #tr-pays, #tr-bal, #tr-ex-list and #tr-games have a min-height',/#tr-pays\{[^}]*min-height/.test(HTML)&&/#tr-bal\{[^}]*min-height/.test(HTML)&&/\.tr-list\{[^}]*min-height/.test(HTML)&&h0('tr-ex-list').includes('tr-list')&&h0('tr-games').includes('tr-list'));
  function h0(id){const m=new RegExp('<ul class="([^"]*)" id="'+id+'"').exec(HTML);return m?m[1]:'';}
@@ -236,7 +236,7 @@ let T3=null;
 }
 // ---- GA allowlist ----
 {const src=fs.readFileSync(path.join(SITE,'gc-ga.js'),'utf8');
- ok('GA: gc-ga.js allows trip_settled and trip_shared ({tool} "trip" only) and trip_game_added ({item} from the 6 kinds)',/'trip_settled', 'trip_shared'/.test(src)&&/\['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'\]/.test(src)&&/'trip', 'site'/.test(src));
+ ok('GA: gc-ga.js allows trip_settled and trip_shared ({tool} "trip" only) and trip_game_added ({item} from the 6 kinds)',/'trip_settled', 'trip_shared'/.test(src)&&/\['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'\]/.test(src)&&/'trip', 'foursomes', 'site'|'trip', 'site'/.test(src) /* v23 adds foursomes */);
  // the gtag path only runs on the production hostname, so run gc-ga.js there with a stub document and check what it sends
  const dl=[];const fn=new Function('location','document','window','dataLayer','addEventListener',src.replace('window.dataLayer = window.dataLayer || [];',''));
  const fakeDoc={createElement:()=>({}),head:{appendChild(){}}};const win={};fn({hostname:'golfcalculators.com',origin:'https://golfcalculators.com',pathname:'/golf-trip-settle-up',search:''},fakeDoc,win,dl,()=>{});

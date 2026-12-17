@@ -39,7 +39,7 @@ else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'y
  let subs=[];try{subs=git('log','--format=%s','ada1778..'+v21end).split('\n').filter(Boolean);}catch(e){}
  ok('F1: every commit since main is a v21 commit or an "inline sync:" commit',subs.length>0&&subs.every(s=>/^v21\b|^inline sync:/.test(s)),subs.filter(s=>!/^v21\b|^inline sync:/.test(s)).join(' | '));
  if(v21end!=='HEAD'){let later=[];try{later=git('log','--format=%s','576eb91..HEAD').split('\n').filter(Boolean);}catch(e){}
-  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout/.test(s)).join(' | '));}
+  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/release\/v2\d$/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/release\/v2\d$/.test(s)).join(' | '));}
  let sync=[];try{sync=git('log','--format=%H','--grep=^inline sync:','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
  if(!sync.length)skip("F1 inline-sync commit check: no 'inline sync:' commits (branch rebuilt via API push)");
  else ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
@@ -51,10 +51,10 @@ else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'y
  const bs=rd('tools/seo/build.js');ok('F3: build.js runs the DH-table and HI-table generators',/T\.dhTbody\(\)/.test(bs)&&/T\.hiTbody\(\)/.test(bs));
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'v21-f3-'));fs.mkdirSync(path.join(tmp,'tools'),{recursive:true});
  for(const d of ['seo','og-images','tables']){fs.mkdirSync(path.join(tmp,'tools',d));for(const f of fs.readdirSync(path.join(SITE,'tools',d)))if(/\.(js|json)$/.test(f))fs.copyFileSync(path.join(SITE,'tools',d,f),path.join(tmp,'tools',d,f));}
- for(const f of HTML)fs.copyFileSync(path.join(SITE,f),path.join(tmp,f));
+ for(const f of HTML)fs.copyFileSync(path.join(SITE,f),path.join(tmp,f));if(fs.existsSync(path.join(SITE,'affiliates.json')))fs.copyFileSync(path.join(SITE,'affiliates.json'),path.join(tmp,'affiliates.json')); // v23: build.js writes the served gear block from it
  const check=()=>{try{execFileSync('node',[path.join(tmp,'tools/seo/build.js'),'--check'],{stdio:'ignore',cwd:tmp});return 0;}catch(e){return e.status;}};
  const c0=check();
- for(const [file,from,to] of [['daily-handicap.html','<tr><th scope="row">18.0</th><td>17</td>','<tr><th scope="row">18.0</th><td>16</td>'],['handicap-calculator.html','<tr><th scope="row">90</th><td>16.3</td>','<tr><th scope="row">90</th><td>16.4</td>']]){
+ for(const [file,from,to] of [['daily-handicap.html','<tr><th scope="row">18.0</th><td>17</td>','<tr><th scope="row">18.0</th><td>16</td>'],['handicap-calculator.html','<th scope="row">90</th><td>16.3</td>','<th scope="row">90</th><td>16.4</td>']]){
    const p=path.join(tmp,file),orig=fs.readFileSync(p,'utf8');fs.writeFileSync(p,orig.replace(from,to));
    ok(`F3: hand-editing one ${file==='daily-handicap.html'?'DH chart':'HI score table'} cell makes --check fail (exit 1)`,c0===0&&orig.includes(from)&&check()===1);fs.writeFileSync(p,orig);}
  fs.rmSync(tmp,{recursive:true,force:true});}
@@ -89,11 +89,13 @@ for(const n of HTML){const d=doc(n);ok(`F7: ${n}: exactly one <h1>`,d.querySelec
  ok('F9: the served DH table never fires dh_chart_generated (page load)',!evs(dh).some(e=>e[0]==='dh_chart_generated'));
  dh.$('chart-example').click();await tick();ok('F9: chart Load example still sends no dh_chart_generated',!evs(dh).some(e=>e[0]==='dh_chart_generated'));}
 // ================= Titles =================
+const V23=fs.existsSync(path.join(SITE,'foursomes-handicap-calculator.html')); // v23 copy pack (spec item 2) governs these strings once the release is in
 const TT={'daily-handicap':['Daily Handicap Calculator Australia & Lookup Chart (2026)',57,'Work out your Golf Australia Daily Handicap and print a free lookup chart for any tees. 2026 formula: (GA × Slope ÷ 113 + Scratch − Par) × 0.93.',144,'Daily Handicap calculator (Golf Australia)'],
  'handicap-calculator':['GA Handicap Calculator Australia | Handicap From Your Scores',60,"Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'",153,'GA Handicap calculator (WHS Handicap Index)'],
  'ambrose-handicap-calculator':['Ambrose Handicap Calculator | 2, 3 & 4 Person Teams (AU)',56,'Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.',151,'Ambrose handicap calculator'],
  'scramble-handicap-calculator':['Scramble Handicap Calculator | Texas Scramble USGA %',52,'Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.',148,null]};
 const head=n=>{const s=rd(n);return {t:un((s.match(/<title>([^<]*)<\/title>/)||[])[1]),m:un((s.match(/<meta name="description" content="([^"]*)"/)||[])[1]),ot:un((s.match(/<meta property="og:title" content="([^"]*)"/)||[])[1]),od:un((s.match(/<meta property="og:description" content="([^"]*)"/)||[])[1]),tt:un((s.match(/<meta name="twitter:title" content="([^"]*)"/)||[])[1]),td:un((s.match(/<meta name="twitter:description" content="([^"]*)"/)||[])[1])};};
+if(V23){TT['handicap-calculator'][0]='GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?';TT['handicap-calculator'][1]=58;TT['handicap-calculator'][2]="What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.";TT['handicap-calculator'][3]=146;TT['ambrose-handicap-calculator'][0]='Ambrose Handicap Calculator Australia | 2, 3 & 4 Person';TT['ambrose-handicap-calculator'][1]=55;}
 const IDS={'daily-handicap':'T1','handicap-calculator':'T2','ambrose-handicap-calculator':'T3','scramble-handicap-calculator':'T4'};
 for(const [p,[t,tl,m,ml,h1]] of Object.entries(TT)){const H=head(p+'.html'),d=doc(p+'.html');
  ok(`${IDS[p]}: ${p} title exactly "${t}" (${tl})`,H.t===t&&t.length===tl,H.t);
@@ -101,11 +103,11 @@ for(const [p,[t,tl,m,ml,h1]] of Object.entries(TT)){const H=head(p+'.html'),d=do
  if(h1)ok(`${IDS[p]}: ${p} H1 "${h1}"`,txt(d.querySelector('h1'))===h1,txt(d.querySelector('h1')));
  else ok(`${IDS[p]}: ${p} H1 unchanged from 42b460f`,txt(d.querySelector('h1'))===B.scrambleH1);}
 {const d=doc('daily-handicap.html');ok('T1: neither the DH title nor H1 contains "GA Handicap calculator"',!/GA Handicap calculator/i.test(head('daily-handicap.html').t)&&!/GA Handicap calculator/i.test(txt(d.querySelector('h1'))));}
-{const V22=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html')),H=head('index.html'),HOME=V22?'Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.':'Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.';
+{const V22=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html')),H=head('index.html'),HOME=V23?'14 free golf calculators: Daily Handicap, Ambrose, foursomes, 4BBB, Stableford, skins, matchplay, Nassau, Wolf, Vegas, Nines, scramble, GA Handicap, trips.':V22?'Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.':'Twelve free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.';
  ok('T5: home title unchanged from 42b460f',H.t===B.homeTitle);
- ok('T5: home meta, og:description and twitter:description exactly the Twelve text (152) (v22: Thirteen, 154)',H.m===HOME&&H.od===HOME&&H.td===HOME&&HOME.length===(V22?154:152));
+ ok('T5: home meta, og:description and twitter:description exactly the Twelve text (152) (v22: Thirteen, 154)',H.m===HOME&&H.od===HOME&&H.td===HOME&&HOME.length===(V23?155:V22?154:152));
  const pj=require(path.join(SITE,'tools/og-images/pages.json')).find(p=>p.page==='home');const s=rd('index.html');
- ok('T5: no "Eleven"/"eleven" left in home meta, alt, OG card text or visible copy',!/eleven/i.test(s)&&!/eleven/i.test(pj.value+pj.alt+pj.ogDescription)&&(V22?/^Thirteen/.test(pj.value)&&/thirteen/.test(pj.alt):/^Twelve/.test(pj.value)&&/twelve/.test(pj.alt)));}
+ ok('T5: no "Eleven"/"eleven" left in home meta, alt, OG card text or visible copy',!/eleven/i.test(s)&&!/eleven/i.test(pj.value+pj.alt+pj.ogDescription)&&(V23?/^14 /.test(pj.value)&&!/thirteen/i.test(pj.value+pj.alt+s):V22?/^Thirteen/.test(pj.value)&&/thirteen/.test(pj.alt):/^Twelve/.test(pj.value)&&/twelve/.test(pj.alt)));}
 {const all=HTML.map(n=>[n,head(n)]);const ts=all.map(([,h])=>h.t),ms=all.map(([,h])=>h.m);
  ok('T6: all titles and metas unique',new Set(ts).size===ts.length&&new Set(ms).size===ms.length);
  ok('T6: titles ≤ 60, metas ≤ 155',all.every(([,h])=>h.t.length<=60&&h.m.length<=155),all.filter(([,h])=>h.t.length>60||h.m.length>155).map(([n])=>n).join());
@@ -135,7 +137,7 @@ const dhRun=(h,{ga,slope,scratch,par,holes='18',gender='men'})=>{h.set('holes',h
  ok('D4: and equal tools/tables (the build generator reading the page\'s own dhCalc)',JSON.stringify(T.dhRows().map(r=>r.cells.map(T.fmtDaily)))===JSON.stringify(rows.map(r=>[...r.children].slice(1).map(txt))));
  const sc=d.querySelector('#dh-table .dh-table-scroll');ok('D3: the intro, key and "make a chart"/"the calculator" links are served under the table',/Find your GA Handicap on the left/.test(txt(d.getElementById('dh-table')))&&/Slope \/ Scratch Rating \/ Par, 18 holes\./.test(txt(d.getElementById('dh-table')))&&!!d.querySelector('#dh-table a[href="#chart"]')&&!!d.querySelector('#dh-table a[href="#dh-form"]')&&!!sc);
  // D5
- ok('D5: chart H2 and intro are the v21 text',txt(d.getElementById('chart-h'))==='Make a Daily Handicap lookup chart for your tees'&&txt(d.getElementById('chart-intro'))==='Enter your Slope, Scratch Rating and Par to get a full GA Handicap to Daily Handicap lookup table (+5.0 to 54.0) for one set of tees. Print it, save it as a PDF or send the link to your group.');
+ ok('D5: chart H2 and intro are the v21 text',txt(d.getElementById('chart-h'))===(V23?'Free Daily Handicap lookup chart for your tees (printable)':'Make a Daily Handicap lookup chart for your tees')&&txt(d.getElementById('chart-intro'))==='Enter your Slope, Scratch Rating and Par to get a full GA Handicap to Daily Handicap lookup table (+5.0 to 54.0) for one set of tees. Print it, save it as a PDF or send the link to your group.');
  const dc=T.dhEngine();ok('D5: regression 113/72/72 GA 18.0 → 17; 135/73.4/72 GA 18.0 men → 21',dc(18,113,72,72,'men',false).daily===17&&dc(18,135,73.4,72,'men',false).daily===21);
  ok('D5: print view hides everything in <main> except #chart, so the static table never prints twice',/html\.dh-print main>\*:not\(#chart\)\{display:none!important\}/.test(s));
  // D6
@@ -160,13 +162,13 @@ const dhRun=(h,{ga,slope,scratch,par,holes='18',gender='men'})=>{h.set('holes',h
  ok('H1: section 3 freshness line',txt(d.getElementById('hi-fresh'))==="Checked against Golf Australia's WHS reference guide (January 2026 edition, section 3). Updated December 2026.");
  const sec=d.getElementById('if-i-shoot');const rows=sec?[...sec.querySelectorAll('tbody tr')].map(r=>[...r.children].map(txt)):[];
  ok('H2: served section #if-i-shoot (the home link\'s anchor) with H2 "What is my handicap if I shoot 80, 90 or 100?"',!!sec&&txt(sec.querySelector('h2'))==='What is my handicap if I shoot 80, 90 or 100?');
- const WANT=[['75','2.7','2.7','3'],['80','7.2','7.2','7'],['85','11.8','11.8','12'],['90','16.3','16.3','17'],['95','20.8','20.8','21'],['100','25.3','25.3','26'],['104','28.9','28.9','30'],['105','29.8','29.8','31'],['110','34.4','34.4','35'],['115','38.9','38.9','40'],['120','43.4','43.4','45']];
- ok('H2: the 11 rows match exactly (Score | Differential | Handicap | DH men @ 72/125/72)',JSON.stringify(rows)===JSON.stringify(WANT),JSON.stringify(rows));
+ const WANT=[...(V23?[['70','+1.8','+1.8','+2']]:[]),['75','2.7','2.7','3'],['80','7.2','7.2','7'],['85','11.8','11.8','12'],['90','16.3','16.3','17'],['95','20.8','20.8','21'],['100','25.3','25.3','26'],['104','28.9','28.9','30'],['105','29.8','29.8','31'],['110','34.4','34.4','35'],['115','38.9','38.9','40'],['120','43.4','43.4','45']];
+ ok('H2: the 11 rows (v23: 12, with 70) match exactly (Score | Differential | Handicap | DH men @ 72/125/72)',JSON.stringify(rows)===JSON.stringify(WANT),JSON.stringify(rows));
  ok('H2: intro states 72 / 125 / 72, PCC 0, and the "all the same score" caveat',/Scratch Rating 72, Slope 125 and Par 72 \(PCC 0\)/.test(txt(sec))&&/If your counting rounds were all the same score/.test(txt(sec)));
  ok('H2: link line: Daily Handicap, Stableford, Skins',JSON.stringify([...sec.querySelectorAll('.hi-shoot-links a')].map(a=>a.getAttribute('href')))==='["/daily-handicap","/stableford","/skins"]');
  const h=boot(path.join(SITE,'handicap-calculator.html'),{url:'https://golfcalculators.com/handicap-calculator'});const E=h.w.GCHandicap,dc=T.dhEngine();
- const live=WANT.map(([s])=>{const diff=E.diffOf({s:+s,cr:72,sl:125,pcc:0});const idx=E.calc(Array.from({length:20},()=>({s:+s,cr:72,sl:125,pcc:0}))).index;return [s,E.fmt?String(diff.toFixed(1)):diff,idx.toFixed(1),String(dc(diff,125,72,72,'men',false).daily)];});
- ok('H3: parity: the differential column = the live page\'s diffOf, Handicap = its calc() on 20 equal rounds, DH = dhCalc(diff, 125, 72, 72, men)',JSON.stringify(live.map(r=>[r[0],(+r[1]).toFixed(1),r[2],r[3]]))===JSON.stringify(rows),JSON.stringify(live));
+ const live=WANT.map(([s])=>{const diff=E.diffOf({s:+s,cr:72,sl:125,pcc:0});const idx=E.calc(Array.from({length:20},()=>({s:+s,cr:72,sl:125,pcc:0}))).index;return [s,T.fmtGA(diff),T.fmtGA(idx),T.fmtDaily(dc(diff,125,72,72,'men',false).daily)];}); // v23: plus values (the 70 row) shown as +n, as the table does
+ ok('H3: parity: the differential column = the live page\'s diffOf, Handicap = its calc() on 20 equal rounds, DH = dhCalc(diff, 125, 72, 72, men)',JSON.stringify(live)===JSON.stringify(rows),JSON.stringify(live));
  const vf=visFaq(d),lf=ldFaq(d);ok('H4: FAQ has 9 items (7 old + 2 new); JSON-LD = visible text',vf.length===9&&JSON.stringify(vf)===JSON.stringify(lf),vf.length+'');
  const A=Object.fromEntries(vf);ok('H4: "What is my handicap if I shoot 90?" says 16.3 / 25.3 / 7.2',/16\.3/.test(A['What is my handicap if I shoot 90?']||'')&&/25\.3/.test(A['What is my handicap if I shoot 90?'])&&/7\.2/.test(A['What is my handicap if I shoot 90?']));
  ok('H4: "Is the GA Handicap the same as a Daily Handicap?" links the DH calculator; the old Handicap Index answer is trimmed (no duplicate DH explanation)',/^No\. Your GA Handicap/.test(A['Is the GA Handicap the same as a Daily Handicap?']||'')&&!!d.querySelector('.gc-faq-item a[href="/daily-handicap"]')&&!/Use the Daily Handicap calculator/.test(A['Is a GA Handicap the same as a Handicap Index?']||''));
@@ -223,8 +225,8 @@ const amk=(url=AURL,opt={})=>boot(AF,{url,beforeParse(w){zip(w);if(opt.before)op
   const v=boot(path.join(SITE,'scramble-handicap-calculator.html'),{url:'https://golfcalculators.com/scramble-handicap-calculator#r='+code,beforeParse:zip});await tick(60);
   ok('A4: an existing scramble Ambrose #r= link still opens on the scramble page',v.d.documentElement.classList.contains('sc-view')&&/Team handicap: 3\.5 → 4/.test(txt(v.$('sc-result'))),txt(v.$('sc-result')));}
  // A5
- const q=d.getElementById('amb-quick');const all=[...d.body.querySelectorAll('*')];
- ok('A5: quick answer served under the H1',!!q&&all.indexOf(d.querySelector('h1'))<all.indexOf(q)&&txt(q)==="Ambrose team handicap = the players' Daily Handicaps added together ÷ 4 for a 2-person team, ÷ 6 for 3 and ÷ 8 for 4. Example: 10 + 15 + 28 + 38 = 91 ÷ 8 = 11.375, so 11.");
+ const q=d.getElementById(V23?'am-quick':'amb-quick');const all=[...d.body.querySelectorAll('*')];
+ ok('A5: quick answer served under the H1',!!q&&all.indexOf(d.querySelector('h1'))<all.indexOf(q)&&txt(q)===(V23?"Ambrose team handicap: add the players' Daily Handicaps and divide by 8 for a 4-person team, 6 for 3 players or 4 for 2 players. Golf Australia also allows 25/20/15/10% (4 players) or 35/15% (2 players).":"Ambrose team handicap = the players' Daily Handicaps added together ÷ 4 for a 2-person team, ÷ 6 for 3 and ÷ 8 for 4. Example: 10 + 15 + 28 + 38 = 91 ÷ 8 = 11.375, so 11."));
  const vf=visFaq(d),lf=ldFaq(d);ok('A5: about 6 FAQs; JSON-LD = visible text',vf.length>=5&&vf.length<=7&&JSON.stringify(vf)===JSON.stringify(lf),vf.length+'');
  const sents=t=>t.split(/(?<=[.?!])\s+/).map(norm).filter(x=>x.split(' ').length>=12);const scr=new Set(visFaq(doc('scramble-handicap-calculator.html')).flatMap(([,a])=>sents(a)));
  const dup=vf.flatMap(([,a])=>sents(a)).filter(x=>scr.has(x));ok('A5: no FAQ sentence of 12+ words identical to the scramble FAQ',!dup.length,dup.join(' | '));
@@ -261,7 +263,7 @@ const amk=(url=AURL,opt={})=>boot(AF,{url,beforeParse(w){zip(w);if(opt.before)op
  ok('L2: the #if-i-shoot anchor exists on the HI page and is the H2 section',!!doc('handicap-calculator.html').querySelector('section#if-i-shoot > h2'));
  ok('L2: the skins hero is unchanged from 42b460f',d.getElementById('lp-cta').outerHTML===B.homeSkinsHeroCta&&txt(d.getElementById('lp-sample'))===B.homeSkinsHeroSampleText);
  const cards=[...d.querySelectorAll('.lp-cards a')];const i=cards.findIndex(a=>a.getAttribute('href')==='/ambrose-handicap-calculator');
- const V22T=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'));ok('L3: 11 tiles in .lp-cards plus the Skins start card = 12 calculators (v22: 12 tiles, 13 calculators); Ambrose right after Scramble & Ambrose',cards.length===(V22T?12:11)&&!!d.getElementById('lp-cta')&&i>0&&cards[i-1].getAttribute('href')==='/scramble-handicap-calculator');
+ const V22T=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'));ok('L3: 11 tiles in .lp-cards plus the Skins start card = 12 calculators (v22: 12 tiles, 13 calculators); Ambrose right after Scramble & Ambrose',cards.length===(V23?13:V22T?12:11)&&!!d.getElementById('lp-cta')&&i>0&&cards[i-1].getAttribute('href')==='/scramble-handicap-calculator');
  const a=cards[i];ok('L3: Ambrose tile copy and sample "Team handicap 11" (= AMB-4)',txt(a.querySelector('strong'))==='Ambrose Handicap →'&&txt(a.querySelector('span'))==='Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8.'&&txt(a.querySelector('.lp-eg'))==='Team handicap 11'&&!!a.querySelector('svg.lp-ic[width="32"][height="32"]'));
  ok('L3: no lone tile: at 2 columns the 11th tile spans the row (3/3/3/2 at ≥900px is checked in browser-checks)',/@media \(min-width:560px\) and \(max-width:899px\)\{\.lp-cards a:last-child:nth-child\(odd\)\{grid-column:1\/-1\}\}/.test(rd('index.html')));}
 {const GAME=['skins','stableford','scramble-handicap-calculator','ambrose-handicap-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator'];
@@ -269,11 +271,12 @@ const amk=(url=AURL,opt={})=>boot(AF,{url,beforeParse(w){zip(w);if(opt.before)op
  ok('L4: each of the 10 game pages links in the body (not the footer) to /daily-handicap and /handicap-calculator',!miss.length,miss.join());
  const C=require(path.join(SITE,'tools/seo/content.js'));const M={exports:B.contentKeys};
  const TRIP=/\n  <p class="gc-trip-link">[^\n]*<\/p>$/; // v22: the trip body link appended to the how text is the only allowed change
- const unTrip=c=>c&&Object.assign({},c,{how:c.how.replace(TRIP,'')});
+ const FS=/ Team handicaps: <a href="\/foursomes-handicap-calculator">foursomes &amp; greensomes calculator<\/a>\./; // v23: the one foursomes line on match play
+ const unTrip=c=>c&&Object.assign({},c,{how:c.how.replace(TRIP,'').replace(FS,'')});
  const ch=['nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','stableford'].filter(k=>JSON.stringify(unTrip(C[k]))!==JSON.stringify(M.exports[k]));
  ok('L4: content.js keys for nassau, wolf, las-vegas, nines, match-play, 4bbb and stableford unchanged from 42b460f (v22: apart from the appended trip body link)',!ch.length,ch.join());}
 {const sm=rd('sitemap.xml');const urls=[...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/g)].map(m=>[m[1],m[2]]);
- const NU=fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'))?16:15;ok('L5: sitemap.xml has exactly 15 URLs, including the Ambrose page (v22: 16 with the trip page)',urls.length===NU&&(sm.match(/<url>/g)||[]).length===NU&&urls.some(([u])=>u==='https://golfcalculators.com/ambrose-handicap-calculator'));
+ const NU=V23?17:fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'))?16:15; // v23: 17 with the foursomes pageok('L5: sitemap.xml has exactly 15 URLs, including the Ambrose page (v22: 16 with the trip page)',urls.length===NU&&(sm.match(/<url>/g)||[]).length===NU&&urls.some(([u])=>u==='https://golfcalculators.com/ambrose-handicap-calculator'));
  const lm=Object.fromEntries(urls);const bad=[];
  for(const n of HTML){const d=doc(n);const can=(d.querySelector('link[rel=canonical]')||{}).href;const g=ld(d);if(!g)continue;
    const app=g['@graph']&&g['@graph'].find(x=>x['@type']==='WebApplication');if(app&&app.dateModified!==lm[can])bad.push(`${n}: ${app.dateModified} vs ${lm[can]}`);}
