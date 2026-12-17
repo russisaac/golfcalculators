@@ -16,6 +16,11 @@ if(s.cls>0){const it=((r.audits['layout-shifts']||{}).details||{}).items||[];
   try{const base=out.replace(/\.json$/,''),tf=[base+'-0.trace.json',base+'.trace.json'].find(f=>fs.existsSync(f));
     if(tf){const tr=JSON.parse(fs.readFileSync(tf,'utf8'));const ev=(tr.traceEvents||tr).filter(e=>e.name==='LayoutShift'&&e.args&&e.args.data);
       s.traceShifts=ev.map(e=>({score:+(e.args.data.score||0).toFixed(4),hadRecentInput:!!e.args.data.had_recent_input,nodes:(e.args.data.impacted_nodes||[]).map(n=>({node_id:n.node_id,prev:n.old_rect,cur:n.new_rect}))}));}}catch(e){s.traceShiftsError=String(e.message||e);}
+  // v23 item 4: the gate value is the CLS definition: only layout shifts WITHOUT hadRecentInput count. Lighthouse's metric
+  // already excludes them; when the trace is saved (LH_SHIFTS=1, the x5 gate) we recompute it from the trace so the gate never
+  // depends on that: s.clsGate = sum of the scores of trace shifts with had_recent_input false.
+  if(s.traceShifts)s.clsGate=+s.traceShifts.filter(x=>!x.hadRecentInput).reduce((a,x)=>a+x.score,0).toFixed(4);
   fs.writeFileSync(out.replace(/\.json$/,'')+'.shifts.json',JSON.stringify({url,cls:s.cls,shifts:s.shifts,traceShifts:s.traceShifts||null},null,1));}
 if(process.env.LH_SHIFTS&&!(s.cls>0))for(const f of ['-0.trace.json','-0.devtoolslog.json'])try{fs.unlinkSync(out.replace(/\.json$/,'')+f);}catch(e){} // keep the trace only when it explains a shift
+if(s.clsGate===undefined)s.clsGate=s.cls; // no shift, or no trace: Lighthouse's own CLS (already input-excluded)
 console.log(JSON.stringify(s));
