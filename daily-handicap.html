@@ -316,7 +316,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en"
   },
   {
@@ -399,10 +399,10 @@ html{scroll-padding-top:60px}
     },
     {
      "@type": "Question",
-     "name": "Does PCC change my Daily Handicap?",
+     "name": "How do I look up my Daily Handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H))."
+      "text": "Enter your GA Handicap and the tees' Slope and Scratch Rating above and the calculator gives your Daily Handicap, or print the free lookup chart below for your tees. Your club's chart near the first tee should match."
      }
     },
     {
@@ -418,7 +418,7 @@ html{scroll-padding-top:60px}
      "name": "Where do I find my club's Daily Handicap lookup chart?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, enter the Slope, Scratch Rating and Par from the scorecard and make your own chart on this page; print it or save it as a PDF."
+      "text": "Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, make a free, printable chart on this page from the Slope, Scratch Rating and Par on the scorecard; print it or save it as a PDF."
      }
     },
     {
@@ -498,11 +498,13 @@ html{scroll-padding-top:60px}
      payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
      only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
      "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
+     "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -549,6 +551,11 @@ html{scroll-padding-top:60px}
     if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
       if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
       gtag('event', name, { item: item });
+      return true;
+    }
+    if (name === 'foursomes_calculate') { // v23: {mode} only, "stroke" or "match"; never handicaps or names
+      if (!ON || tool !== 'foursomes' || ['stroke', 'match'].indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
       return true;
     }
     if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
@@ -675,7 +682,7 @@ html{scroll-padding-top:60px}
 </section>
 
 <section class="gc-card dh-chart" id="chart" aria-labelledby="chart-h">
-  <h2 id="chart-h">Make a Daily Handicap lookup chart for your tees</h2>
+  <h2 id="chart-h">Free Daily Handicap lookup chart for your tees (printable)</h2>
   <p class="gc-muted" id="chart-intro">Enter your Slope, Scratch Rating and Par to get a full GA Handicap to Daily Handicap lookup table (+5.0 to 54.0) for one set of tees. Print it, save it as a PDF or send the link to your group.</p>
   <div class="dh-chart-start" id="chart-start">
     <button type="button" class="gc-btn gc-btn-primary gc-btn-block dh-chart-go" id="chart-open" aria-controls="chart-form" aria-expanded="false">Make a chart</button>
@@ -702,10 +709,15 @@ html{scroll-padding-top:60px}
 <div class="gc-toast" id="dh-toast" role="status" aria-live="polite"></div>
 
 <div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
-<div class="gc-gear " id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
 <a class="next-card" id="sfNext" href="/stableford"><strong>Next step: Stableford calculator →</strong><span>Turn today's Daily Handicap into Stableford points.</span></a>
 <a class="next-card" href="/match-play-handicap-calculator"><strong>Playing a match? Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes. In Australia, start from the Daily Handicap.</span></a>
 <a class="next-card" href="/4bbb-handicap-calculator"><strong>Playing 4BBB? Four-ball handicaps →</strong><span>Turn Daily Handicaps into 85% or 90% four-ball allowances.</span></a>
+<div class="gc-gear" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="daily-handicap"><!-- gear:static:start -->
+  <h2>Gear for this game</h2>
+  <ul class="gc-gear-list"><li><a href="https://www.amazon.com/s?k=golf+rangefinder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="rangefinder" data-tool="daily-handicap" data-store="us"><strong>Golf rangefinder ↗</strong><span>Exact yardage to the pin</span></a></li><li><a href="https://www.amazon.com/s?k=golf+scorecard+holder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="scorecard-holder" data-tool="daily-handicap" data-store="us"><strong>Scorecard holder ↗</strong><span>Keeps the card dry, with a pencil</span></a></li></ul>
+  <p class="gc-gear-disc">We may earn a commission from links on this page.</p>
+<!-- gear:static:end --></div>
+
 <section class="gc-learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
   <p>Golf Australia's formula for an 18-hole Daily Handicap is ((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number. The Consistency Factor is 0.9986 for men and boys and 1.0483 for women and girls.</p>
@@ -745,9 +757,9 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>How does rounding work?</h3><p>The result is rounded to the nearest whole number, and .5 rounds up: 10.5 becomes 11. For plus handicaps .5 rounds towards scratch: +0.5 is scratch and +1.5 is +1, but +1.501 is +2 (Golf Australia, section 3(H)).</p></div>
   <div class="gc-faq-item"><h3>What is a Daily Handicap chart?</h3><p>A table of GA Handicaps against Daily Handicaps for one set of tees (also called a Daily Handicap lookup chart, table or handicap graph), so players can read their strokes at a glance. Enter the Slope Rating, Scratch Rating and Par, and <a href="#chart">the chart on this page</a> builds it with the Golf Australia formula. You can print it or share the link.</p></div>
   <div class="gc-faq-item"><h3>Is a Daily Handicap the same as a Course Handicap?</h3><p>Both are the strokes you get on a given course and set of tees. Course Handicap is the US term; in Australia it is called a Daily Handicap, and Golf Australia's formula includes the 0.93 Multiplier and the Consistency Factor. This calculator uses the Golf Australia formula.</p></div>
-  <div class="gc-faq-item"><h3>Does PCC change my Daily Handicap?</h3><p>No. The Daily Handicap formula has no PCC term. PCC (Playing Conditions Calculation) adjusts a round's score differential when you post it, if the day played harder or easier than usual, so it affects your GA Handicap later, not today's strokes (Golf Australia, section 3(B) and section 3(H)).</p></div>
+  <div class="gc-faq-item"><h3>How do I look up my Daily Handicap?</h3><p>Enter your GA Handicap and the tees' Slope and Scratch Rating above and the calculator gives your Daily Handicap, or <a href="#chart">print the free lookup chart below</a> for your tees. Your club's chart near the first tee should match.</p></div>
   <div class="gc-faq-item"><h3>What do women and mixed groups use?</h3><p>Pick each player's gender: the Consistency Factor is 1.0483 for women and girls and 0.9986 for men and boys. Use the Slope and Scratch Ratings printed for that player on the tees played, as one set of tees can carry separate women's and men's ratings. Check your competition conditions for mixed events.</p></div>
-  <div class="gc-faq-item"><h3>Where do I find my club's Daily Handicap lookup chart?</h3><p>Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, enter the Slope, Scratch Rating and Par from the scorecard and <a href="#chart">make your own chart on this page</a>; print it or save it as a PDF.</p></div>
+  <div class="gc-faq-item"><h3>Where do I find my club's Daily Handicap lookup chart?</h3><p>Most clubs print a Daily Handicap chart for each set of tees and put it near the first tee, in the pro shop or on the club website, and the Golf Australia app shows your Daily Handicap when you pick the course and tees. If you can't find one, <a href="#chart">make a free, printable chart on this page</a> from the Slope, Scratch Rating and Par on the scorecard; print it or save it as a PDF.</p></div>
   <div class="gc-faq-item"><h3>How do I get a golf handicap in Australia?</h3><p>Join a club (or other provider) affiliated with Golf Australia and submit scores for three 18-hole rounds; two 9-hole scores can count as one 18-hole round if your club allows. While you play those first rounds you get a Temporary Daily Handicap of 54 (27 for 9 holes). Once the three rounds are in, Golf Australia CONNECT gives you a GA Handicap. You can estimate it with the <a href="/handicap-calculator">GA Handicap calculator</a>.</p></div>
   <div class="gc-faq-item"><h3>Is there a Golf Australia Daily Handicap lookup chart PDF?</h3><p>Golf Australia publishes the formula, and each club publishes the charts for its own tees, usually as a PDF or a printed sheet. To get one for any course, <a href="#chart">make a chart on this page</a> and choose Print, then Save as PDF.</p></div>
 <!-- seo:content:end --></section>
@@ -1126,7 +1138,8 @@ chartInit();
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "foursomes": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
@@ -1138,6 +1151,9 @@ chartInit();
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -1211,11 +1227,16 @@ chartInit();
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -1244,6 +1265,8 @@ chartInit();
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();
 </script>
 </body>
