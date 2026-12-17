@@ -329,7 +329,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en"
   },
   {
@@ -439,11 +439,13 @@ html{scroll-padding-top:60px}
      payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
      only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
      "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
+     "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -492,6 +494,11 @@ html{scroll-padding-top:60px}
       gtag('event', name, { item: item });
       return true;
     }
+    if (name === 'foursomes_calculate') { // v23: {mode} only, "stroke" or "match"; never handicaps or names
+      if (!ON || tool !== 'foursomes' || ['stroke', 'match'].indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
+      return true;
+    }
     if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
@@ -528,22 +535,54 @@ html{scroll-padding-top:60px}
     <li><label class="sr-only" for="tr-p3">Player 4 name</label><input class="gc-input" type="text" id="tr-p3" data-p="3" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player 4"><button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="3" aria-label="Remove Player 4">×</button></li>
   </ol>
   <script>
-  /* Returning visitor: put the saved player rows in the list before first paint, so the list does not grow when the main script restores them later (layout shift). Mirrors renderPlayers() and the player checks in validState(); the main script still validates everything and re-renders the same rows. */
+  /* v23: the trip-state validator lives here, before the player list, and is the only one: the main script's validState() calls
+     window.GCTripValid. A returning visitor's saved rows are drawn from the validated state before first paint, so the list never
+     grows after first paint (v22 T12) and a corrupted save never draws its rows and then falls back to 4 (v23 4.3). */
   (function () {
+    var KEY = 'gc_trip_v1', MAXP = 20, MAXE = 40, MAXG = 8, MAXC = 100000000;
+    var CURS = { AUD: '$', NZD: '$', USD: '$', GBP: '\u00a3', EUR: '\u20ac' };
+    var CATS = ['Accommodation', 'Green fees', 'Carts', 'Food & drink', 'Transport', 'Other'];
+    var KINDS = { skins: 'Skins', nassau: 'Nassau', wolf: 'Wolf', vegas: 'Las Vegas', nines: 'Nines', manual: 'Bet' };
+    function isInt(x) { return typeof x === 'number' && isFinite(x) && Math.floor(x) === x; }
+    function own(o, k) { return o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; }
+    function clean(s, max) { // = GCShare.cleanText
+      if (typeof s !== 'string') return '';
+      if (s.normalize) s = s.normalize('NFC');
+      s = s.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim();
+      return Array.from(s).slice(0, max).join('').trim();
+    }
+    function validState(o) {
+      if (!o || typeof o !== 'object' || own(o, 'v') !== 1) return null;
+      var c = own(o, 'c'), p = own(o, 'p'), e = own(o, 'e'), g = own(o, 'g');
+      if (!Object.prototype.hasOwnProperty.call(CURS, c) || !Array.isArray(p) || !Array.isArray(e) || !Array.isArray(g)) return null;
+      var n = p.length; if (n < 1 || n > MAXP || e.length > MAXE || g.length > MAXG) return null;
+      if (!p.every(function (x) { return typeof x === 'string' && Array.from(x).length <= 64; })) return null;
+      var full = (1 << n) - 1, out = { v: 1, c: c, p: p.map(function (x) { return clean(x, 16); }), e: [], g: [] };
+      for (var i = 0; i < e.length; i++) {
+        var x = e[i]; if (!Array.isArray(x) || x.length !== 5) return null;
+        if (typeof x[0] !== 'string' || Array.from(x[0]).length > 64 || !isInt(x[1]) || x[1] < 0 || x[1] >= CATS.length || !isInt(x[2]) || x[2] < 0 || x[2] >= n
+          || !isInt(x[3]) || x[3] < 1 || x[3] > MAXC || !isInt(x[4]) || x[4] < 1 || x[4] > full) return null;
+        out.e.push([clean(x[0], 40), x[1], x[2], x[3], x[4]]);
+      }
+      for (i = 0; i < g.length; i++) {
+        var y = g[i]; if (!Array.isArray(y) || y.length !== 3) return null;
+        if (!Object.prototype.hasOwnProperty.call(KINDS, y[0]) || typeof y[1] !== 'string' || Array.from(y[1]).length > 64 || !Array.isArray(y[2]) || y[2].length !== n) return null;
+        if (!y[2].every(function (v) { return isInt(v) && Math.abs(v) <= MAXC; }) || y[2].reduce(function (a, v) { return a + v; }, 0) !== 0) return null;
+        out.g.push([y[0], clean(y[1], 24) || KINDS[y[0]], y[2].slice()]);
+      }
+      return out;
+    }
+    window.GCTripValid = validState;
     try {
-      var o = JSON.parse(localStorage.getItem('gc_trip_v1') || 'null'), p = o && o.v === 1 && o.p;
-      if (!Array.isArray(p) || p.length < 1 || p.length > 20 || ['AUD', 'NZD', 'USD', 'GBP', 'EUR'].indexOf(o.c) < 0 || !Array.isArray(o.e) || !Array.isArray(o.g)) return;
-      var h = '', i, x, n = p.length;
-      for (i = 0; i < n; i++) { if (typeof p[i] !== 'string' || Array.from(p[i]).length > 64) return; }
-      var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
-      for (i = 0; i < n; i++) {
-        x = p[i]; if (x.normalize) x = x.normalize('NFC');
-        x = Array.from(x.replace(/[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim()).slice(0, 16).join('').trim();
+      var st = validState(JSON.parse(localStorage.getItem(KEY) || 'null')); if (!st) return;
+      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+      var n = st.p.length, h = '';
+      st.p.forEach(function (x, i) {
         h += '<li><label class="sr-only" for="tr-p' + i + '">Player ' + (i + 1) + ' name</label><input class="gc-input" type="text" id="tr-p' + i + '" data-p="' + i + '" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Player ' + (i + 1) + '" value="' + esc(x) + '">'
           + '<button type="button" class="gc-btn gc-btn-ghost tr-x" data-rm="' + i + '" aria-label="Remove ' + esc(x || 'Player ' + (i + 1)) + '"' + (n < 2 ? ' disabled' : '') + '>\u00d7</button></li>';
-      }
+      });
       document.getElementById('tr-players').innerHTML = h;
-      document.getElementById('tr-cur').value = o.c;
+      document.getElementById('tr-cur').value = st.c;
     } catch (e) {}
   })();
   </script>
@@ -664,27 +703,7 @@ html{scroll-padding-top:60px}
     return parseInt(m[1] || '0', 10) * 100 + parseInt(((m[2] || '') + '00').slice(0, 2), 10);
   }
   // A whole trip, from storage or a #t= link: hostile input, so only known fields with checked types are kept.
-  function validState(o) {
-    if (!o || typeof o !== 'object' || own(o, 'v') !== 1) return null;
-    var c = own(o, 'c'), p = own(o, 'p'), e = own(o, 'e'), g = own(o, 'g');
-    if (!Object.prototype.hasOwnProperty.call(CURS, c) || !Array.isArray(p) || !Array.isArray(e) || !Array.isArray(g)) return null;
-    var n = p.length; if (n < 1 || n > MAXP || e.length > MAXE || g.length > MAXG) return null;
-    if (!p.every(function (x) { return typeof x === 'string' && Array.from(x).length <= 64; })) return null;
-    var full = (1 << n) - 1, out = { v: 1, c: c, p: p.map(function (x) { return clean(x, 16); }), e: [], g: [] };
-    for (var i = 0; i < e.length; i++) {
-      var x = e[i]; if (!Array.isArray(x) || x.length !== 5) return null;
-      if (typeof x[0] !== 'string' || Array.from(x[0]).length > 64 || !isInt(x[1]) || x[1] < 0 || x[1] >= CATS.length || !isInt(x[2]) || x[2] < 0 || x[2] >= n
-        || !isInt(x[3]) || x[3] < 1 || x[3] > MAXC || !isInt(x[4]) || x[4] < 1 || x[4] > full) return null;
-      out.e.push([clean(x[0], 40), x[1], x[2], x[3], x[4]]);
-    }
-    for (i = 0; i < g.length; i++) {
-      var y = g[i]; if (!Array.isArray(y) || y.length !== 3) return null;
-      if (!Object.prototype.hasOwnProperty.call(KINDS, y[0]) || typeof y[1] !== 'string' || Array.from(y[1]).length > 64 || !Array.isArray(y[2]) || y[2].length !== n) return null;
-      if (!y[2].every(function (v) { return isInt(v) && Math.abs(v) <= MAXC; }) || y[2].reduce(function (a, v) { return a + v; }, 0) !== 0) return null;
-      out.g.push([y[0], clean(y[1], 24) || KINDS[y[0]], y[2].slice()]);
-    }
-    return out;
-  }
+  function validState(o) { return window.GCTripValid(o); } // v23: one validator, defined in the pre-list script (same checks, same output)
   // A game result from a calculator page (#g=): {v:1,k,n:[names],c:[net cents]}; anything else is refused.
   function validGame(o) {
     if (!o || typeof o !== 'object' || own(o, 'v') !== 1) return null;
@@ -1193,7 +1212,8 @@ html{scroll-padding-top:60px}
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "foursomes": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
@@ -1205,6 +1225,9 @@ html{scroll-padding-top:60px}
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -1278,11 +1301,16 @@ html{scroll-padding-top:60px}
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -1311,6 +1339,8 @@ html{scroll-padding-top:60px}
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();
 </script>
 </body>

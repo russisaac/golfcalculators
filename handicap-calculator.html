@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>GA Handicap Calculator Australia | Handicap From Your Scores</title>
-<meta name="description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
+<title>GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?</title>
+<meta name="description" content="What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.">
 <link rel="canonical" href="https://golfcalculators.com/handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="GA Handicap Calculator Australia | Handicap From Your Scores">
-<meta property="og:description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
+<meta property="og:title" content="GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?">
+<meta property="og:description" content="What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.">
 <meta property="og:url" content="https://golfcalculators.com/handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GA Handicap Calculator Australia | Handicap From Your Scores">
-<meta name="twitter:description" content="Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'">
+<meta name="twitter:title" content="GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?">
+<meta name="twitter:description" content="What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/handicap-calculator.png">
 <meta name="twitter:image:alt" content="Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -281,7 +281,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/handicap-calculator#app",
    "name": "Golf Handicap Calculator",
    "url": "https://golfcalculators.com/handicap-calculator",
-   "description": "Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'",
+   "description": "What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "browserRequirements": "Requires JavaScript",
@@ -296,7 +296,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en"
   },
   {
@@ -331,14 +331,6 @@ html{scroll-padding-top:60px}
     },
     {
      "@type": "Question",
-     "name": "What is an adjusted gross score?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Your gross score with each hole capped at net double bogey: par plus 2 plus any strokes you get on that hole. If you played Stableford, it is Par + Daily Handicap + (36 − your points), which is how Golf Australia works it out (section 3(B))."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Why might my official GA Handicap differ?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -347,18 +339,26 @@ html{scroll-padding-top:60px}
     },
     {
      "@type": "Question",
-     "name": "What is the highest handicap?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "54.0. Any calculation above that is capped at 54.0 (Golf Australia WHS guide, section 3(E); Rules of Handicapping, Rule 5.3). There is no lower limit: a result below zero is a plus handicap, written with a plus sign, such as +1.2."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "How do I lower my handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "A new round lowers it only if its differential beats one that counts by enough to bring the average down. The calculator shows your next round to beat: the highest differential, and roughly the score at your last course, that would lower your estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is my handicap if I shoot 100?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a course with Scratch Rating 72 and Slope 125, a 100 is a Score Differential of 25.3, so if your best 8 of 20 rounds were all 100s your GA Handicap would be 25.3, and your Daily Handicap on those tees about 26. The table above shows 70 to 120."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is my handicap if I shoot 80?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the same tees (Scratch Rating 72, Slope 125), an 80 is a Score Differential of 7.2, so best 8 rounds of 80 give a GA Handicap of 7.2 and a Daily Handicap of about 7. A harder course (higher Slope or Scratch Rating) gives a lower handicap for the same score."
      }
     },
     {
@@ -438,11 +438,13 @@ html{scroll-padding-top:60px}
      payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
      only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
      "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
+     "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -489,6 +491,11 @@ html{scroll-padding-top:60px}
     if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
       if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
       gtag('event', name, { item: item });
+      return true;
+    }
+    if (name === 'foursomes_calculate') { // v23: {mode} only, "stroke" or "match"; never handicaps or names
+      if (!ON || tool !== 'foursomes' || ['stroke', 'match'].indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
       return true;
     }
     if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
@@ -563,7 +570,6 @@ html{scroll-padding-top:60px}
     <p class="gc-muted" id="rounds-note" style="margin-top:var(--s1)"></p>
     <ol class="hi-rounds" id="rounds" aria-labelledby="rounds-h"></ol>
   </div>
-  <div class="gc-gear hi-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
   <p class="gc-muted gc-fb hi-own" id="fb-after">How did the calculator go? <a href="/feedback?from=handicap-calculator">Send feedback</a></p>
 </section>
 
@@ -583,22 +589,29 @@ html{scroll-padding-top:60px}
       <caption class="sr-only">Score Differential, GA Handicap and men's Daily Handicap for one repeated score, on Scratch Rating 72, Slope 125, Par 72, PCC 0</caption>
       <thead><tr><th scope="col">Score</th><th scope="col">Score Differential</th><th scope="col">Handicap (GA / Handicap Index)</th><th scope="col">Daily Handicap at these tees (men)</th></tr></thead>
       <tbody id="hi-shoot-body"><!-- hi:table:start -->
-          <tr><th scope="row">75</th><td>2.7</td><td>2.7</td><td>3</td></tr>
-          <tr><th scope="row">80</th><td>7.2</td><td>7.2</td><td>7</td></tr>
-          <tr><th scope="row">85</th><td>11.8</td><td>11.8</td><td>12</td></tr>
-          <tr><th scope="row">90</th><td>16.3</td><td>16.3</td><td>17</td></tr>
-          <tr><th scope="row">95</th><td>20.8</td><td>20.8</td><td>21</td></tr>
-          <tr><th scope="row">100</th><td>25.3</td><td>25.3</td><td>26</td></tr>
-          <tr><th scope="row">104</th><td>28.9</td><td>28.9</td><td>30</td></tr>
-          <tr><th scope="row">105</th><td>29.8</td><td>29.8</td><td>31</td></tr>
-          <tr><th scope="row">110</th><td>34.4</td><td>34.4</td><td>35</td></tr>
-          <tr><th scope="row">115</th><td>38.9</td><td>38.9</td><td>40</td></tr>
-          <tr><th scope="row">120</th><td>43.4</td><td>43.4</td><td>45</td></tr>
+          <tr id="shoot-70"><th scope="row">70</th><td>+1.8</td><td>+1.8</td><td>+2</td></tr>
+          <tr id="shoot-75"><th scope="row">75</th><td>2.7</td><td>2.7</td><td>3</td></tr>
+          <tr id="shoot-80"><th scope="row">80</th><td>7.2</td><td>7.2</td><td>7</td></tr>
+          <tr id="shoot-85"><th scope="row">85</th><td>11.8</td><td>11.8</td><td>12</td></tr>
+          <tr id="shoot-90"><th scope="row">90</th><td>16.3</td><td>16.3</td><td>17</td></tr>
+          <tr id="shoot-95"><th scope="row">95</th><td>20.8</td><td>20.8</td><td>21</td></tr>
+          <tr id="shoot-100"><th scope="row">100</th><td>25.3</td><td>25.3</td><td>26</td></tr>
+          <tr id="shoot-104"><th scope="row">104</th><td>28.9</td><td>28.9</td><td>30</td></tr>
+          <tr id="shoot-105"><th scope="row">105</th><td>29.8</td><td>29.8</td><td>31</td></tr>
+          <tr id="shoot-110"><th scope="row">110</th><td>34.4</td><td>34.4</td><td>35</td></tr>
+          <tr id="shoot-115"><th scope="row">115</th><td>38.9</td><td>38.9</td><td>40</td></tr>
+          <tr id="shoot-120"><th scope="row">120</th><td>43.4</td><td>43.4</td><td>45</td></tr>
           <!-- hi:table:end --></tbody>
     </table>
   </div>
   <p class="hi-shoot-links">Use these in a game: <a href="/daily-handicap">Daily Handicap for today's tees →</a> · <a href="/stableford">Stableford →</a> · <a href="/skins">Skins →</a></p>
 </section>
+
+<div class="gc-gear hi-own" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="handicap"><!-- gear:static:start -->
+  <h2>Gear for this game</h2>
+  <ul class="gc-gear-list"><li><a href="https://www.amazon.com/s?k=golf+rangefinder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="rangefinder" data-tool="handicap" data-store="us"><strong>Golf rangefinder ↗</strong><span>Exact yardage to the pin</span></a></li><li><a href="https://www.amazon.com/s?k=golf+balls&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="golf-balls" data-tool="handicap" data-store="us"><strong>Golf balls ↗</strong><span>Dozen packs for the next round</span></a></li><li><a href="https://www.amazon.com/s?k=golf+scorecard+holder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="scorecard-holder" data-tool="handicap" data-store="us"><strong>Scorecard holder ↗</strong><span>Keeps the card dry, with a pencil</span></a></li></ul>
+  <p class="gc-gear-disc">We may earn a commission from links on this page.</p>
+<!-- gear:static:end --></div>
 
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
@@ -638,10 +651,10 @@ html{scroll-padding-top:60px}
   <div class="gc-faq-item"><h3>How is a golf handicap calculated?</h3><p>Each round becomes a Gross Differential: (adjusted gross score − Scratch Rating − PCC) × 113 ÷ Slope Rating, to one decimal place. Your GA Handicap is the average of the lowest 8 of your most recent 20 differentials, rounded to one decimal place (Golf Australia WHS guide, January 2026, section 3(B) and section 3(C)).</p></div>
   <div class="gc-faq-item"><h3>What if I have fewer than 20 rounds?</h3><p>You need at least 3. With 3 rounds the lowest counts, minus 2.0; with 4, the lowest minus 1.0; with 5, the lowest; with 6, the lowest 2 averaged, minus 1.0. Then the number counted grows: 2 at 7, 3 at 9, 4 at 12, 5 at 15, 6 at 17, 7 at 19, 8 at 20 (section 3(D)).</p></div>
   <div class="gc-faq-item"><h3>Is a GA Handicap the same as a Handicap Index?</h3><p>Yes. Golf Australia calls the World Handicap System Handicap Index your GA Handicap. It is the same number on every course, and your Daily Handicap for each set of tees is worked out from it.</p></div>
-  <div class="gc-faq-item"><h3>What is an adjusted gross score?</h3><p>Your gross score with each hole capped at net double bogey: par plus 2 plus any strokes you get on that hole. If you played Stableford, it is Par + Daily Handicap + (36 − your points), which is how Golf Australia works it out (section 3(B)).</p></div>
   <div class="gc-faq-item"><h3>Why might my official GA Handicap differ?</h3><p>Golf Australia also applies the soft and hard caps on how far it can rise above your Low GA Handicap, exceptional score reductions, the daily PCC and 9-hole score combining. This calculator uses only the rounds you enter, so check the Golf Australia app for your official figure.</p></div>
-  <div class="gc-faq-item"><h3>What is the highest handicap?</h3><p>54.0. Any calculation above that is capped at 54.0 (Golf Australia WHS guide, section 3(E); Rules of Handicapping, Rule 5.3). There is no lower limit: a result below zero is a plus handicap, written with a plus sign, such as +1.2.</p></div>
   <div class="gc-faq-item"><h3>How do I lower my handicap?</h3><p>A new round lowers it only if its differential beats one that counts by enough to bring the average down. The calculator shows your next round to beat: the highest differential, and roughly the score at your last course, that would lower your estimate.</p></div>
+  <div class="gc-faq-item"><h3>What is my handicap if I shoot 100?</h3><p>On a course with Scratch Rating 72 and Slope 125, a 100 is a Score Differential of 25.3, so if your best 8 of 20 rounds were all 100s your GA Handicap would be 25.3, and your Daily Handicap on those tees about 26. <a href="#if-i-shoot">The table above</a> shows 70 to 120.</p></div>
+  <div class="gc-faq-item"><h3>What is my handicap if I shoot 80?</h3><p>On the same tees (Scratch Rating 72, Slope 125), an 80 is a Score Differential of 7.2, so best 8 rounds of 80 give a GA Handicap of 7.2 and a Daily Handicap of about 7. A harder course (higher Slope or Scratch Rating) gives a lower handicap for the same score.</p></div>
   <div class="gc-faq-item"><h3>What is my handicap if I shoot 90?</h3><p>On a course with Scratch Rating 72 and Slope 125, a 90 is a Score Differential of 16.3, so if your best 8 rounds were all 90s your handicap would be about 16.3. A 100 gives 25.3 and an 80 gives 7.2. Harder courses (higher Slope or Scratch Rating) give lower differentials for the same score.</p></div>
   <div class="gc-faq-item"><h3>Is the GA Handicap the same as a Daily Handicap?</h3><p>No. Your GA Handicap (Handicap Index) is the same on every course. Your Daily Handicap is the number of strokes you get on a particular set of tees, worked out from your GA Handicap with the Slope, Scratch Rating and Par. Work it out with the <a href="/daily-handicap">Daily Handicap calculator</a>.</p></div>
 <!-- seo:content:end --></section>
@@ -846,7 +859,8 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "foursomes": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
@@ -858,6 +872,9 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -931,11 +948,16 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -964,6 +986,8 @@ window.GCHandicapUI = { state: function () { return S; }, render: render, addRou
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();
 </script>
 </body>
