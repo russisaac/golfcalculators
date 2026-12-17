@@ -60,3 +60,10 @@ course-card par/SI value field is at least 44×44 (375 and 320); Lighthouse mobi
 Accessibility >= 95, LCP <= 2.5 s and CLS <= 0.1 on home, skins, stableford, privacy,
 daily-handicap. Reports go to `tests/out/<label>/` (git-ignored) and are uploaded
 as the `lighthouse-reports` artifact.
+
+v23 CI hardening (item 4). Layout-shift gates use the CLS definition: a shift with `hadRecentInput` (within
+500 ms of a tap or key press) does not count. Every PerformanceObserver gate in `lib/browser-checks.js` drops
+those entries, and the Lighthouse x5 CLS gate reads `clsGate` from `lib/lh.js`: the sum of the trace's
+LayoutShift scores with `had_recent_input` false (Lighthouse's own CLS, which already excludes them, when no
+trace is saved). The trip page's exact-settle timing gate (20 non-zero players, best of 3) fails only at
+200 ms or more (was 100 ms, which shared CI runners sometimes exceeded).
