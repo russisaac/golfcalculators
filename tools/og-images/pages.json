@@ -5,10 +5,10 @@
     "url": "https://golfcalculators.com/",
     "kicker": "Free golf calculators",
     "title": "Golf Calculators",
-    "value": "Thirteen calculators: Skins, Match play, 4BBB, Nassau, Wolf and more, built for your phone.",
+    "value": "14 calculators: Daily Handicap, foursomes, Skins, Match play, Nassau and more, built for your phone.",
     "ogTitle": "Golf Calculators – Skins, Match Play, Nassau & Handicap (AU)",
-    "ogDescription": "Thirteen free golf calculators: skins, Stableford, match play, 4BBB, Nassau, Wolf, Las Vegas, Nines, scramble, Ambrose, Handicap Index and Daily Handicap.",
-    "alt": "Golf Calculators: thirteen golf calculators including Skins, Match play, 4BBB, Nassau and Wolf, built for your phone. golfcalculators.com",
+    "ogDescription": "14 free golf calculators: Daily Handicap, Ambrose, foursomes, 4BBB, Stableford, skins, matchplay, Nassau, Wolf, Vegas, Nines, scramble, GA Handicap, trips.",
+    "alt": "Golf Calculators: 14 calculators: Daily Handicap, foursomes, Skins, Match play, Nassau and more, built for your phone. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {
@@ -54,8 +54,8 @@
     "kicker": "Free golf calculator",
     "title": "Handicap Index Calculator",
     "value": "Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20.",
-    "ogTitle": "GA Handicap Calculator Australia | Handicap From Your Scores",
-    "ogDescription": "Free GA Handicap calculator: your WHS Handicap Index from the best 8 of your last 20 rounds, plus a table for 'what is my handicap if I shoot 90 or 100?'",
+    "ogTitle": "GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?",
+    "ogDescription": "What's my handicap if I shoot 80, 90 or 100? See the table, then get your GA Handicap (WHS Index) from your best 8 of 20 rounds. Free, Australian.",
     "alt": "Handicap Index Calculator: Your GA Handicap estimate from your last 20 rounds: WHS best 8 of 20. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
@@ -186,9 +186,21 @@
     "kicker": "Free golf calculator",
     "title": "Ambrose Handicap",
     "value": "Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances.",
-    "ogTitle": "Ambrose Handicap Calculator | 2, 3 & 4 Person Teams (AU)",
+    "ogTitle": "Ambrose Handicap Calculator Australia | 2, 3 & 4 Person",
     "ogDescription": "Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.",
     "alt": "Ambrose Handicap: Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances. golfcalculators.com",
+    "tagline": "Free · No sign-up"
+  },
+  {
+    "page": "foursomes-handicap-calculator",
+    "file": "foursomes-handicap-calculator.html",
+    "url": "https://golfcalculators.com/foursomes-handicap-calculator",
+    "kicker": "Free golf calculator",
+    "title": "Foursomes Handicap",
+    "value": "Foursomes 50%; greensomes, Canadian and Chapman 60/40. Match play too.",
+    "ogTitle": "Foursomes Handicap Calculator | Greensomes & Canadian (AU)",
+    "ogDescription": "Foursomes and greensomes handicaps the Golf Australia way: foursomes 50% of combined; greensomes, Canadian and Chapman 60/40. Match play strokes too.",
+    "alt": "Foursomes Handicap: Foursomes 50%; greensomes, Canadian and Chapman 60/40. Match play too. golfcalculators.com",
     "tagline": "Free · No sign-up"
   },
   {

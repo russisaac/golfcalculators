@@ -6,6 +6,9 @@
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -79,11 +82,16 @@
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -112,4 +120,6 @@
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();

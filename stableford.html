@@ -64,11 +64,13 @@
      payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
      only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
      "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
+     "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -115,6 +117,11 @@
     if (name === 'trip_game_added') { // v22: {item} only, the kind of bet result
       if (!ON || tool !== 'trip' || ['skins', 'nassau', 'wolf', 'vegas', 'nines', 'manual'].indexOf(item) < 0) return false;
       gtag('event', name, { item: item });
+      return true;
+    }
+    if (name === 'foursomes_calculate') { // v23: {mode} only, "stroke" or "match"; never handicaps or names
+      if (!ON || tool !== 'foursomes' || ['stroke', 'match'].indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
       return true;
     }
     if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
@@ -1798,7 +1805,8 @@ else {
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "foursomes": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
@@ -1810,6 +1818,9 @@ else {
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -1883,11 +1894,16 @@ else {
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -1916,6 +1932,8 @@ else {
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();
 </script>
 </body>

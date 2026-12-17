@@ -12,12 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Ambrose Handicap Calculator | 2, 3 &amp; 4 Person Teams (AU)</title>
+<title>Ambrose Handicap Calculator Australia | 2, 3 &amp; 4 Person</title>
 <meta name="description" content="Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.">
 <link rel="canonical" href="https://golfcalculators.com/ambrose-handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Ambrose Handicap Calculator | 2, 3 &amp; 4 Person Teams (AU)">
+<meta property="og:title" content="Ambrose Handicap Calculator Australia | 2, 3 &amp; 4 Person">
 <meta property="og:description" content="Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.">
 <meta property="og:url" content="https://golfcalculators.com/ambrose-handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/ambrose-handicap-calculator.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ambrose Handicap: Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ambrose Handicap Calculator | 2, 3 &amp; 4 Person Teams (AU)">
+<meta name="twitter:title" content="Ambrose Handicap Calculator Australia | 2, 3 &amp; 4 Person">
 <meta name="twitter:description" content="Free Ambrose handicap calculator for 2, 3 or 4 player teams. Adds the Daily Handicaps and divides by 4, 6 or 8, or uses GA % allowances. Working shown.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/ambrose-handicap-calculator.png">
 <meta name="twitter:image:alt" content="Ambrose Handicap: Team handicap for 2, 3 or 4: ÷ 4, ÷ 6 or ÷ 8, or GA % allowances. golfcalculators.com">
@@ -282,7 +282,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-17",
    "inLanguage": "en"
   },
   {
@@ -400,11 +400,13 @@ html{scroll-padding-top:60px}
      payment; once per distinct trip; never the example or an opened #t= link) and trip_shared carry {tool} only, and
      only with tool "trip". trip_game_added carries one parameter only, item: "skins", "nassau", "wolf", "vegas",
      "nines" or "manual" (the kind of bet result added). Never names, amounts, the trip or the URL fragment.
+     v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
+     "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared'],
-    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+    TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
   window.dataLayer = window.dataLayer || [];
@@ -453,6 +455,11 @@ html{scroll-padding-top:60px}
       gtag('event', name, { item: item });
       return true;
     }
+    if (name === 'foursomes_calculate') { // v23: {mode} only, "stroke" or "match"; never handicaps or names
+      if (!ON || tool !== 'foursomes' || ['stroke', 'match'].indexOf(item) < 0) return false;
+      gtag('event', name, { mode: item });
+      return true;
+    }
     if (/^trip_/.test(name) && tool !== 'trip') return false; // v22: trip events come from the trip page only
     if (!ON || EVENTS.indexOf(name) < 0 || TOOLS.indexOf(tool) < 0) return false;
     var p = { tool: tool };
@@ -478,7 +485,7 @@ html{scroll-padding-top:60px}
 <div class="gc-card sc-shared" id="sc-shared" role="status"><h2 id="sc-shared-t" style="margin:0">Shared team handicap</h2><p class="gc-muted" id="sc-shared-p" style="margin-top:var(--s1)">Read-only, as entered by the sender.</p>
   <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="sc-own" style="margin-top:var(--s3)">Work out your own</button></div>
 <div class="sc-title"><h1 id="sc-h">Ambrose handicap calculator</h1><button type="button" class="gc-btn gc-btn-ghost sc-own" id="btn-example">Load example</button></div>
-<p class="sc-quick sc-own" id="amb-quick">Ambrose team handicap = the players' Daily Handicaps added together ÷ 4 for a 2-person team, ÷ 6 for 3 and ÷ 8 for 4. Example: 10 + 15 + 28 + 38 = 91 ÷ 8 = 11.375, so 11.</p>
+<p class="sc-quick sc-own" id="am-quick">Ambrose team handicap: add the players' Daily Handicaps and divide by 8 for a 4-person team, 6 for 3 players or 4 for 2 players. Golf Australia also allows 25/20/15/10% (4 players) or 35/15% (2 players).</p>
 <p class="sc-lede sc-own">Team handicap for 2, 3 or 4 players. You can also use the GA / USGA % allowances or your own percentages.</p>
 
 <section class="gc-card sc-own" id="entry" aria-labelledby="entry-h">
@@ -542,7 +549,6 @@ html{scroll-padding-top:60px}
   <div class="gc-card gc-nl-card sc-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="ambrose"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 
   <p class="gc-muted" style="margin-top:var(--s3)">Your event's conditions decide the method. <a href="#how-h">How it's calculated</a></p>
-  <div class="gc-gear sc-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
   <p class="gc-muted gc-fb sc-own" id="fb-after">How did the calculator go? <a href="/feedback?from=ambrose-handicap-calculator">Send feedback</a></p>
 </section>
 
@@ -552,7 +558,14 @@ html{scroll-padding-top:60px}
   <a href="/handicap-calculator"><strong>GA Handicap →</strong><span>Estimate a GA Handicap from the last 20 rounds.</span></a>
   <a href="/4bbb-handicap-calculator"><strong>4BBB →</strong><span>Four-ball allowances at 85% or 90% of each Daily Handicap.</span></a>
   <a href="/scramble-handicap-calculator"><strong>Texas scramble →</strong><span>USGA scramble allowances, from Course Handicaps.</span></a>
+  <a href="/foursomes-handicap-calculator"><strong>Foursomes &amp; greensomes handicap →</strong><span>Foursomes 50%, greensomes and Canadian foursomes 60/40, with match play strokes.</span></a>
 </div>
+
+<div class="gc-gear sc-own" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="ambrose"><!-- gear:static:start -->
+  <h2>Gear for this game</h2>
+  <ul class="gc-gear-list"><li><a href="https://www.amazon.com/s?k=golf+rangefinder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="rangefinder" data-tool="ambrose" data-store="us"><strong>Golf rangefinder ↗</strong><span>Exact yardage to the pin</span></a></li><li><a href="https://www.amazon.com/s?k=golf+balls&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="golf-balls" data-tool="ambrose" data-store="us"><strong>Golf balls ↗</strong><span>Dozen packs for the next round</span></a></li><li><a href="https://www.amazon.com/s?k=golf+scorecard+holder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="scorecard-holder" data-tool="ambrose" data-store="us"><strong>Scorecard holder ↗</strong><span>Keeps the card dry, with a pencil</span></a></li></ul>
+  <p class="gc-gear-disc">We may earn a commission from links on this page.</p>
+<!-- gear:static:end --></div>
 
 <section class="gc-learn" id="learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>
@@ -949,7 +962,8 @@ window.GCAmbroseUI = { state: function () { return S; }, view: function () { ret
   "wolf": ["scorecard-holder", "golf-balls", "rangefinder"],
   "vegas": ["scorecard-holder", "golf-balls", "rangefinder"],
   "nines": ["scorecard-holder", "golf-balls", "rangefinder"],
-  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"]
+  "fourbbb": ["scorecard-holder", "golf-balls", "rangefinder"],
+  "foursomes": ["scorecard-holder", "golf-balls", "rangefinder"]
  }
 }
 </script>
@@ -961,6 +975,9 @@ window.GCAmbroseUI = { state: function () { return S; }, view: function () { ret
    - The card after a result: shown at most once per browser session, never again for 30 days after the x, never after a
      signup (localStorage keeps only a date or a flag).
    - Gear: built from the inlined affiliates.json, only items with a url for the store; with none it renders nothing.
+     v23: on the reference pages (Daily Handicap, Handicap, Ambrose, Foursomes) the block is served as static HTML
+     (#gc-gear[data-static], US links, written by tools/seo/build.js from affiliates.json); on load gear() only swaps each
+     link's href and data-store to the visitor's store, and a result never draws a second block.
      Store (v12): "au" (amazon.com.au, tag golfcalc-22) when navigator.language is en-AU or the Intl time zone is
      Australia/*, otherwise "us" (amazon.com, tag golfcalc-20); an item without an AU link falls back to its US link.
      Worked out in the browser each time; nothing is stored. Links open a new tab with rel="sponsored nofollow noopener";
@@ -1034,11 +1051,16 @@ window.GCAmbroseUI = { state: function () { return S; }, view: function () { ret
   }
   function gear(tool) {
     var box = document.getElementById('gc-gear'), cfg = null, src = document.querySelector('script[data-src="/affiliates.json"]');
-    if (!box || box.childNodes.length) return;
+    if (!box || (box.childNodes.length && !box.hasAttribute('data-static'))) return;
     try { cfg = JSON.parse(src.textContent); } catch (e) { return; }
     var byId = {}; (cfg.items || []).forEach(function (it) { byId[it.id] = it; });
     var want = store(), ok = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
     var pick = function (it) { var u = it && it.url || {}; return ok(u[want]) ? want : ok(u[cfg.region]) ? cfg.region : null; }; // AU first for AU visitors, else the default store
+    if (box.hasAttribute('data-static')) { // v23: a served block (reference pages): only swap each link's store, so nothing moves and no second block is drawn
+      [].forEach.call(box.querySelectorAll('a[data-aff]'), function (a) { var it = byId[a.getAttribute('data-aff')], k = pick(it);
+        if ((k === 'au' || k === 'us') && k !== a.getAttribute('data-store')) { a.href = it.url[k]; a.setAttribute('data-store', k); } });
+      return;
+    }
     var list = ((cfg.tools || {})[tool] || []).map(function (id) { return byId[id]; }).filter(function (it) {
       var k = pick(it); return (k === 'au' || k === 'us') && /^[a-z][a-z0-9-]{0,31}$/.test(it.id);
     }).slice(0, 3);
@@ -1067,6 +1089,8 @@ window.GCAmbroseUI = { state: function () { return S; }, view: function () { ret
     },
     gear: gear, cardAllowed: cardAllowed, store: store, storeFor: storeFor, KEYS: { DISMISS: DISMISS, DONE: DONE, SESSION: SESSION }
   };
+  var served = document.getElementById('gc-gear'); // v23: a served gear block gets its visitor's store on load
+  if (served && served.hasAttribute('data-static')) gear(served.getAttribute('data-tool'));
 })();
 </script>
 </body>
