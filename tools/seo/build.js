@@ -29,6 +29,11 @@ function lastmod(file,cur){try{const env={...process.env,TZ:'Australia/Sydney'},
   if(g('rev-parse','--is-shallow-repository')==='true')return cur||sydToday();
   const row=g('log','--format=%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).find(([d,sub])=>d&&!String(sub).startsWith('inline sync:'));
   return row?row[0]:(cur||sydToday());}catch(e){return cur||sydToday();}}
+const GEAR={'daily-handicap':'daily-handicap','handicap-calculator':'handicap','ambrose-handicap-calculator':'ambrose','foursomes-handicap-calculator':'foursomes'};
+function gearHtml(tool){const A=JSON.parse(fs.readFileSync(path.join(ROOT,'affiliates.json'),'utf8')),R=A.region,by={};A.items.forEach(it=>by[it.id]=it);
+  const list=((A.tools||{})[tool]||[]).map(id=>by[id]).filter(it=>it&&/^https:\/\//.test((it.url||{})[R]||'')&&/^[a-z][a-z0-9-]{0,31}$/.test(it.id)).slice(0,3);
+  if(!list.length)throw new Error('no gear items for '+tool);
+  return '\n  <h2>Gear for this game</h2>\n  <ul class="gc-gear-list">'+list.map(it=>`<li><a href="${esc(it.url[R])}" target="_blank" rel="sponsored nofollow noopener" data-aff="${esc(it.id)}" data-tool="${esc(tool)}" data-store="${esc(R)}"><strong>${escText(it.label)} \u2197</strong><span>${escText(it.note||'')}</span></a></li>`).join('')+'</ul>\n  <p class="gc-gear-disc">'+escText(A.disclosure||'We may earn a commission from links on this page.')+'</p>\n';}
 const PUBLISHER={'@type':'Organization','name':'Golf Calculators','url':'https://golfcalculators.com/'};
 let changed=0;
 for(const p of pages){
@@ -56,6 +61,9 @@ for(const p of pages){
   // v21: the served Daily Handicap chart and the "if I shoot" table, rows generated from the pages' own functions
   if(p.page==='daily-handicap'&&s.includes('<!-- dh:table:start -->'))s=between(s,'table',T.dhTbody(),'dh');
   if(p.page==='handicap-calculator'&&s.includes('<!-- hi:table:start -->'))s=between(s,'table',T.hiTbody(),'hi');
+  // v23 item 3: the served "Gear for this game" block on the reference pages, from affiliates.json (default region links;
+  // gc-grow.js swaps each link's store on load). The same markup gc-grow.js draws, so a result never needs a second block.
+  if(GEAR[p.page]&&s.includes('<!-- gear:static:start -->'))s=between(s,'static',gearHtml(GEAR[p.page]),'gear');
   if(s!==before){changed++;if(!process.argv.includes('--check'))fs.writeFileSync(f,s);console.log((process.argv.includes('--check')?'would update ':'updated ')+p.file);}
 }
 if(process.argv.includes('--check')&&changed){console.error('pages are out of date: run node tools/seo/build.js');process.exit(1);}
