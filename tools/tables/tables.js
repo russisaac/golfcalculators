@@ -28,7 +28,7 @@ function dhTbody() {
   return '\n' + dhRows().map(r => `          <tr><th scope="row">${fmtGA(r.ga)}</th>${r.cells.map(c => `<td>${fmtDaily(c)}</td>`).join('')}</tr>`).join('\n') + '\n          ';
 }
 const HI_TEES = { cr: 72, sl: 125, par: 72, pcc: 0 };
-const HI_SCORES = [75, 80, 85, 90, 95, 100, 104, 105, 110, 115, 120];
+const HI_SCORES = [70, 75, 80, 85, 90, 95, 100, 104, 105, 110, 115, 120]; // v23: 70 added
 function hiRows() {
   const E = hiEngine(), dhCalc = dhEngine();
   return HI_SCORES.map(s => { const r = { s, cr: HI_TEES.cr, sl: HI_TEES.sl, pcc: 0 }; const diff = E.diffOf(r);
@@ -36,7 +36,7 @@ function hiRows() {
     return { s, diff, idx, dh: dhCalc(idx, HI_TEES.sl, HI_TEES.cr, HI_TEES.par, 'men', false).daily }; });
 }
 function hiTbody() {
-  return '\n' + hiRows().map(r => `          <tr><th scope="row">${r.s}</th><td>${fmtGA(r.diff)}</td><td>${fmtGA(r.idx)}</td><td>${fmtDaily(r.dh)}</td></tr>`).join('\n') + '\n          ';
+  return '\n' + hiRows().map(r => `          <tr id="shoot-${r.s}"><th scope="row">${r.s}</th><td>${fmtGA(r.diff)}</td><td>${fmtGA(r.idx)}</td><td>${fmtDaily(r.dh)}</td></tr>`).join('\n') + '\n          ';
 }
 module.exports = { dhEngine, hiEngine, dhRows, hiRows, dhTbody, hiTbody, fmtDaily, fmtGA, DH_TEES, DH_GA, HI_TEES, HI_SCORES };
 if (require.main === module) { console.log(JSON.stringify(dhRows())); console.log(JSON.stringify(hiRows())); }
