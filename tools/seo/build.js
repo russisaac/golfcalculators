@@ -28,15 +28,16 @@ function lastmod(file,cur){try{const env={...process.env,TZ:'Australia/Sydney'},
   // v22: on a shallow clone (depth 1) git attributes every file to the boundary commit, so its date is not the page's real change: keep the served date
   if(g('rev-parse','--is-shallow-repository')==='true')return cur||sydToday();
   // v24: a commit counts only if it changed the page's own content. A commit whose subject starts "inline sync:" is skipped, and so is
-  // any commit that only refreshed the inlined shared copies (<script/style data-src=...>), such as the v23 API-pushed commits
-  // "v23 (n/12): ...", so untouched pages keep their served dateModified.
+  // so is a v23 API-pushed commit "v23 (n/12): ..." that only refreshed the inlined shared copies (<script/style data-src=...>).
+  // Older releases counted shared-copy refreshes (e.g. privacy, v22 d46bfcf, lastmod 2026-12-10), so only the v23 push is skipped
+  // and every untouched page keeps its served dateModified.
   const strip=t=>t.replace(/(<(script|style)\b[^>]*\bdata-src="[^"]+"[^>]*>)[\s\S]*?(<\/\2>)/g,'$1$3');
   const show=rev=>{try{return execFileSync('git',['show',rev+':'+file],{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){return null;}};
   const log=g('log','--format=%H\t%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).filter(([h])=>h);
   for(const [h,d,sub] of log){
     if(String(sub).startsWith('inline sync:'))continue;
     const now=show(h),prev=show(h+'^');
-    if(now!==null&&prev!==null&&strip(now)===strip(prev))continue; // inlined copies only
+    if(/^v23 \(\d+\/12\)/.test(String(sub))&&now!==null&&prev!==null&&strip(now)===strip(prev))continue; // v23 API push re-inlined shared copies only
     return d;}
   return cur||(log.length?log[log.length-1][1]:sydToday());}catch(e){return cur||sydToday();}}
 const GEAR={'daily-handicap':'daily-handicap','handicap-calculator':'handicap','ambrose-handicap-calculator':'ambrose','foursomes-handicap-calculator':'foursomes'};
