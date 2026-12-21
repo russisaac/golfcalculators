@@ -247,9 +247,11 @@ html{scroll-padding-top:60px}
      v23: foursomes_calculate (the Foursomes page shows a team handicap) carries one parameter only, mode: "stroke" or
      "match"; the page's other events and affiliate_click use tool "foursomes".
      Anything else is dropped. */
+/* v24: gear_view and newsletter_view ({tool} only) are sent once per page load when the gear block or a
+   newsletter form is at least half visible (IntersectionObserver, threshold 0.5). Production hostnames only. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate', 'gear_view', 'newsletter_view'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
@@ -311,6 +313,36 @@ html{scroll-padding-top:60px}
     gtag('event', name, p);
     return true;
   };
+  // v24 (Analytics Upgrade A, approved by Russ 21 Dec 2026): funnel visibility. gear_view when #gc-gear with rendered links is at least
+  // half in view, newsletter_view when a newsletter form (the result card or the footer form) is; each at most once per page load,
+  // {tool} only (the form's tool, or the gear link's data-tool). Production hostnames only; no-op without IntersectionObserver.
+  (function () {
+    if (!ON || typeof IntersectionObserver !== 'function') return;
+    var sent = {}, gear = document.getElementById('gc-gear'), io = null, mo = null;
+    var toolOf = function (form) { var t = form && form.querySelector('input[name="tool"]'), v = t ? t.value : 'site'; return TOOLS.indexOf(v) < 0 ? 'site' : v; };
+    var gearReady = function () { return !!gear && !gear.hidden && gear.querySelectorAll('a[data-aff]').length > 0; };
+    var gearTool = function () { var a = gear.querySelector('a[data-tool]'), v = gear.getAttribute('data-tool') || (a && a.getAttribute('data-tool')); if (TOOLS.indexOf(v) >= 0) return v;
+      var f = document.querySelector('form.gc-nl-form'); return toolOf(f); };
+    var fire = function (name, tool) { if (sent[name]) return; sent[name] = true; window.gcTrack(name, tool); };
+    var watchGear = function () { if (sent.gear_view || !gearReady()) return; if (mo) { mo.disconnect(); mo = null; } io.observe(gear); };
+    var start = function () {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || e.intersectionRatio < 0.5) return;
+          var t = e.target;
+          if (t === gear) { if (gearReady()) { fire('gear_view', gearTool()); io.unobserve(gear); } }
+          else { fire('newsletter_view', toolOf(t)); io.unobserve(t); }
+        });
+      }, { threshold: 0.5 });
+      [].forEach.call(document.querySelectorAll('form.gc-nl-form'), function (f) { io.observe(f); });
+      if (gear && !gearReady() && typeof MutationObserver === 'function') { // a result-gated block: start watching once it has links
+        mo = new MutationObserver(watchGear); mo.observe(gear, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+        if (gear.parentNode) mo.observe(gear.parentNode, { childList: true });
+      }
+      watchGear();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
 })();
 </script>
 </head>
