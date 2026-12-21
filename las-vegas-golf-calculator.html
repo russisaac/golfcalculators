@@ -540,7 +540,7 @@ html{scroll-padding-top:60px}
   // {tool} only (the form's tool, or the gear link's data-tool). Production hostnames only; no-op without IntersectionObserver.
   (function () {
     if (!ON || typeof IntersectionObserver !== 'function') return;
-    var sent = {}, gear = document.getElementById('gc-gear'), io = null, mo = null;
+    var sent = {}, gear = null, io = null, mo = null; // gear is looked up in start(): this script runs in <head>
     var toolOf = function (form) { var t = form && form.querySelector('input[name="tool"]'), v = t ? t.value : 'site'; return TOOLS.indexOf(v) < 0 ? 'site' : v; };
     var gearReady = function () { return !!gear && !gear.hidden && gear.querySelectorAll('a[data-aff]').length > 0; };
     var gearTool = function () { var a = gear.querySelector('a[data-tool]'), v = gear.getAttribute('data-tool') || (a && a.getAttribute('data-tool')); if (TOOLS.indexOf(v) >= 0) return v;
@@ -548,6 +548,7 @@ html{scroll-padding-top:60px}
     var fire = function (name, tool) { if (sent[name]) return; sent[name] = true; window.gcTrack(name, tool); };
     var watchGear = function () { if (sent.gear_view || !gearReady()) return; if (mo) { mo.disconnect(); mo = null; } io.observe(gear); };
     var start = function () {
+      gear = document.getElementById('gc-gear');
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting || e.intersectionRatio < 0.5) return;
