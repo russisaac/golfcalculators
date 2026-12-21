@@ -11,21 +11,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Stableford Calculator – Points with Handicap &amp; Countback</title>
-<meta name="description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes: points per hole with handicap, a podium leaderboard and the Australian countback.">
+<title>Stableford Points Calculator | Handicap &amp; AU Countback</title>
+<meta name="description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes. Enter scores for instant points with handicap, podium leaderboard and AU countback.">
 <link rel="canonical" href="https://golfcalculators.com/stableford">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Stableford Calculator – Points with Handicap &amp; Countback">
-<meta property="og:description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes: points per hole with handicap, a podium leaderboard and the Australian countback.">
+<meta property="og:title" content="Stableford Points Calculator | Handicap &amp; AU Countback">
+<meta property="og:description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes. Enter scores for instant points with handicap, podium leaderboard and AU countback.">
 <meta property="og:url" content="https://golfcalculators.com/stableford">
 <meta property="og:image" content="https://golfcalculators.com/og/stableford.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stableford Calculator: Points by handicap, a podium leaderboard and the countback. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stableford Calculator – Points with Handicap &amp; Countback">
-<meta name="twitter:description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes: points per hole with handicap, a podium leaderboard and the Australian countback.">
+<meta name="twitter:title" content="Stableford Points Calculator | Handicap &amp; AU Countback">
+<meta name="twitter:description" content="Free Stableford points calculator for 1–4 players, 18 or 9 holes. Enter scores for instant points with handicap, podium leaderboard and AU countback.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/stableford.png">
 <meta name="twitter:image:alt" content="Stableford Calculator: Points by handicap, a podium leaderboard and the countback. golfcalculators.com">
 <!-- Analytics (v9 P6): verbatim copy of /gc-ga.js. Production hostnames only; see /privacy. tests/run fails if it drifts. -->
@@ -313,6 +313,9 @@ html{scroll-padding-top:60px}
 }
 </style>
 <style>
+  .stb-quick{margin:0 0 var(--s3);color:var(--ink-2)} /* v24: served quick answer */
+  .stb-quick p{margin:0}
+  .stb-quick .stb-quick-pts{margin-top:var(--s1);font-weight:700;color:var(--ink)}
   .sk-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
   .sk-screen[hidden]{display:none}
   html{scroll-padding-top:56px;scroll-padding-bottom:96px}
@@ -482,7 +485,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/stableford#app",
    "name": "Stableford Points Calculator",
    "url": "https://golfcalculators.com/stableford",
-   "description": "Free Stableford points calculator for 1–4 players, 18 or 9 holes: points per hole with handicap, a podium leaderboard and the Australian countback.",
+   "description": "Free Stableford points calculator for 1–4 players, 18 or 9 holes. Enter scores for instant points with handicap, podium leaderboard and AU countback.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "browserRequirements": "Requires JavaScript",
@@ -497,7 +500,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-21",
    "inLanguage": "en"
   },
   {
@@ -614,6 +617,7 @@ html{scroll-padding-top:60px}
 <!-- SETUP -->
 <section class="sk-screen" id="scr-setup" aria-labelledby="setup-h">
   <div class="sk-title"><h1 id="setup-h" tabindex="-1">Stableford calculator</h1><button type="button" class="gc-btn gc-btn-ghost" id="btn-example">Load example</button></div>
+  <div class="stb-quick" id="stb-quick"><p>Scoring a Stableford round without the club system? Enter hole-by-hole scores below — points, leaderboard and Australian countback update as you go.</p><p class="stb-quick-pts">Stableford points vs net par: Albatross 5 · Eagle 4 · Birdie 3 · Par 2 · Bogey 1 · Double bogey or worse 0.</p></div>
   <div class="gc-stack">
     <div class="gc-card sk-pad sf-prompt" id="dh-prompt" hidden></div>
     <div class="gc-card sk-pad sk-tight">
@@ -761,6 +765,8 @@ html{scroll-padding-top:60px}
 <div class="gc-next" id="setup-next" style="margin-top:var(--s6)">
   <a class="next-card" href="/skins"><strong>Next step: Skins calculator →</strong><span>Settle skins and see who pays whom for the same round.</span></a>
   <a class="next-card" href="/4bbb-handicap-calculator"><strong>Playing 4BBB? Four-ball handicaps →</strong><span>Each player's 85% playing handicap for a four-ball Stableford.</span></a>
+  <a class="next-card" href="/daily-handicap"><strong>Need your Daily Handicap first? Free printable chart →</strong><span>Golf Australia Daily Handicap for today's tees, plus a chart you can print.</span></a>
+  <a class="next-card" href="/4bbb-handicap-calculator"><strong>Playing 4BBB Stableford? 85% handicap calculator →</strong><span>Each player's playing handicap at 85% of their Daily Handicap.</span></a>
 </div>
 
 <p class="gc-hcplinks" style="margin-top:var(--s4)">Handicaps: <a href="/daily-handicap" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">Daily Handicap calculator</a> · <a href="/handicap-calculator" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">GA Handicap calculator</a></p> <!-- v21: in-body links to both handicap tools -->

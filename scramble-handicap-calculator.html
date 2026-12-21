@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-title" content="Golf Calcs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#166534">
-<title>Scramble Handicap Calculator | Texas Scramble USGA %</title>
-<meta name="description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
+<title>Texas Scramble Handicap Calculator | 2, 3 &amp; 4 Man USGA %</title>
+<meta name="description" content="Free Texas scramble handicap calculator for 2, 3 or 4 players. USGA allowances (35/15, 30/20/10, 25/20/15/10%) or custom %, with full working shown.">
 <link rel="canonical" href="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="golfcalculators.com">
-<meta property="og:title" content="Scramble Handicap Calculator | Texas Scramble USGA %">
-<meta property="og:description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
+<meta property="og:title" content="Texas Scramble Handicap Calculator | 2, 3 &amp; 4 Man USGA %">
+<meta property="og:description" content="Free Texas scramble handicap calculator for 2, 3 or 4 players. USGA allowances (35/15, 30/20/10, 25/20/15/10%) or custom %, with full working shown.">
 <meta property="og:url" content="https://golfcalculators.com/scramble-handicap-calculator">
 <meta property="og:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scramble Handicap Calculator | Texas Scramble USGA %">
-<meta name="twitter:description" content="Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.">
+<meta name="twitter:title" content="Texas Scramble Handicap Calculator | 2, 3 &amp; 4 Man USGA %">
+<meta name="twitter:description" content="Free Texas scramble handicap calculator for 2, 3 or 4 players. USGA allowances (35/15, 30/20/10, 25/20/15/10%) or custom %, with full working shown.">
 <meta name="twitter:image" content="https://golfcalculators.com/og/scramble-handicap-calculator.png">
 <meta name="twitter:image:alt" content="Scramble &amp; Ambrose: Team handicaps for 2, 3 or 4 players, USGA or Ambrose. golfcalculators.com">
 <!-- Shared design system: verbatim copy of /gc.css, inlined so the first paint needs no extra request (LCP). tests/run fails if it drifts from gc.css. -->
@@ -209,6 +209,7 @@ html{scroll-padding-top:60px}
 <style>
   .sc-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
   .sc-lede{color:var(--ink-2);margin:0 0 var(--s3)}
+  #scr-quick a{display:inline-block;padding:12px 0;margin:-12px 0;font-weight:700} /* v24: 44px link target */
   .sc-row+.sc-row{margin-top:var(--s4)}
   .sc-row>.gc-label{display:block;margin-bottom:var(--s2)}
   .sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
@@ -267,7 +268,7 @@ html{scroll-padding-top:60px}
    "@id": "https://golfcalculators.com/scramble-handicap-calculator#app",
    "name": "Scramble Handicap Calculator",
    "url": "https://golfcalculators.com/scramble-handicap-calculator",
-   "description": "Team handicap for a Texas scramble: USGA allowances (35/15, 30/20/10, 25/20/15/10%) or your own %, with the working shown. Ambrose has its own page.",
+   "description": "Free Texas scramble handicap calculator for 2, 3 or 4 players. USGA allowances (35/15, 30/20/10, 25/20/15/10%) or custom %, with full working shown.",
    "applicationCategory": "SportsApplication",
    "operatingSystem": "Any",
    "browserRequirements": "Requires JavaScript",
@@ -282,7 +283,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-21",
    "inLanguage": "en"
   },
   {
@@ -502,6 +503,7 @@ html{scroll-padding-top:60px}
   <button type="button" class="gc-btn gc-btn-primary gc-btn-block" id="sc-own" style="margin-top:var(--s3)">Work out your own</button></div>
 <div class="sc-title"><h1 id="sc-h">Scramble handicap calculator</h1><button type="button" class="gc-btn gc-btn-ghost sc-own" id="btn-example">Load example</button></div>
 <p class="sc-lede sc-own">Team handicap for 2, 3 or 4 players: USGA scramble allowances, Ambrose, or your own percentages.</p>
+<p class="sc-lede sc-own" id="scr-quick">Texas scramble handicap allowances (USGA/WHS): 4-man 25% / 20% / 15% / 10% (low to high); 3-man 30% / 20% / 10%; 2-man 35% / 15%. Playing Australian Ambrose? Use our <a href="/ambrose-handicap-calculator">Ambrose calculator</a>.</p>
 
 <section class="gc-card sc-own" id="entry" aria-labelledby="entry-h">
   <h2 id="entry-h" class="sr-only">Your team</h2>

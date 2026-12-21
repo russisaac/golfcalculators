@@ -316,7 +316,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-21",
    "inLanguage": "en"
   },
   {
@@ -343,10 +343,10 @@ html{scroll-padding-top:60px}
     },
     {
      "@type": "Question",
-     "name": "What is the Consistency Factor?",
+     "name": "Where do I find my GA Handicap?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (section 3(H))."
+      "text": "Check your GA Handicap in the official Golf Australia App or by signing in directly to Golf Australia CONNECT. Enter that number above with your tees' Slope and Scratch Rating to get your Daily Handicap."
      }
     },
     {
@@ -683,6 +683,7 @@ html{scroll-padding-top:60px}
 
 <section class="gc-card dh-chart" id="chart" aria-labelledby="chart-h">
   <h2 id="chart-h">Free Daily Handicap lookup chart for your tees (printable)</h2>
+  <p id="chart-hand">Scoring a competition by hand? Print a Daily Handicap lookup chart for your club's tees below.</p>
   <p class="gc-muted" id="chart-intro">Enter your Slope, Scratch Rating and Par to get a full GA Handicap to Daily Handicap lookup table (+5.0 to 54.0) for one set of tees. Print it, save it as a PDF or send the link to your group.</p>
   <div class="dh-chart-start" id="chart-start">
     <button type="button" class="gc-btn gc-btn-primary gc-btn-block dh-chart-go" id="chart-open" aria-controls="chart-form" aria-expanded="false">Make a chart</button>
@@ -750,7 +751,7 @@ html{scroll-padding-top:60px}
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="gc-faq-item"><h3>What is a Daily Handicap?</h3><p>It is the number of strokes you receive for one round on a particular course and set of tees. It comes from your GA Handicap, the tees' Slope Rating and Scratch Rating, and Par. Your GA Handicap stays the same, but your Daily Handicap changes with the course and tees.</p></div>
   <div class="gc-faq-item"><h3>How is a Daily Handicap calculated in 2026?</h3><p>((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor, rounded to the nearest whole number (Golf Australia WHS reference guide, Edition January 2026, section 3(H)). The 0.93 is called the Multiplier.</p></div>
-  <div class="gc-faq-item"><h3>What is the Consistency Factor?</h3><p>It is part of the Daily Handicap formula: 0.9986 for men and boys and 1.0483 for women and girls. Golf Australia says it reflects that men and boys tend to score less consistently, and it improves equity in single-gender and gender-neutral events (section 3(H)).</p></div>
+  <div class="gc-faq-item"><h3>Where do I find my GA Handicap?</h3><p>Check your GA Handicap in the official Golf Australia App or by signing in directly to Golf Australia CONNECT. Enter that number above with your tees' Slope and Scratch Rating to get your Daily Handicap.</p></div>
   <div class="gc-faq-item"><h3>What is the 0.93 Multiplier (the 93% allowance)?</h3><p>A balancing factor. Skilled golfers are generally more consistent than less-skilled golfers, so without the Multiplier higher handicaps would have a strong advantage in handicap competitions (Golf Australia, section 3(H)).</p></div>
   <div class="gc-faq-item"><h3>How do I work out a 9-hole Daily Handicap?</h3><p>Halve your GA Handicap and use the 9-hole ratings: (((GA Handicap ÷ 2) × 9-hole Slope Rating ÷ 113) + (9-hole Scratch Rating − 9-hole Par)) × 0.93 × Consistency Factor. It is usually about half your 18-hole Daily Handicap (section 3(H)). Choose 9 holes in the calculator.</p></div>
   <div class="gc-faq-item"><h3>Where do I find the Slope Rating and Scratch Rating?</h3><p>They are set for each set of tees, usually printed on the scorecard or on the club's Daily Handicap chart near the first tee. Use the ratings for the tees you are playing (and for 9 holes, the 9-hole ratings). If in doubt, ask the pro shop.</p></div>
