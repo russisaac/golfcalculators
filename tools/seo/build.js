@@ -27,8 +27,18 @@ function lastmod(file,cur){try{const env={...process.env,TZ:'Australia/Sydney'},
   if(g('status','--porcelain','--',file))return sydToday();
   // v22: on a shallow clone (depth 1) git attributes every file to the boundary commit, so its date is not the page's real change: keep the served date
   if(g('rev-parse','--is-shallow-repository')==='true')return cur||sydToday();
-  const row=g('log','--format=%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).find(([d,sub])=>d&&!String(sub).startsWith('inline sync:'));
-  return row?row[0]:(cur||sydToday());}catch(e){return cur||sydToday();}}
+  // v24: a commit counts only if it changed the page's own content. A commit whose subject starts "inline sync:" is skipped, and so is
+  // any commit that only refreshed the inlined shared copies (<script/style data-src=...>), such as the v23 API-pushed commits
+  // "v23 (n/12): ...", so untouched pages keep their served dateModified.
+  const strip=t=>t.replace(/(<(script|style)\b[^>]*\bdata-src="[^"]+"[^>]*>)[\s\S]*?(<\/\2>)/g,'$1$3');
+  const show=rev=>{try{return execFileSync('git',['show',rev+':'+file],{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){return null;}};
+  const log=g('log','--format=%H\t%cd\t%s','--date=format-local:%Y-%m-%d','--',file).split('\n').map(l=>l.split('\t')).filter(([h])=>h);
+  for(const [h,d,sub] of log){
+    if(String(sub).startsWith('inline sync:'))continue;
+    const now=show(h),prev=show(h+'^');
+    if(now!==null&&prev!==null&&strip(now)===strip(prev))continue; // inlined copies only
+    return d;}
+  return cur||(log.length?log[log.length-1][1]:sydToday());}catch(e){return cur||sydToday();}}
 const GEAR={'daily-handicap':'daily-handicap','handicap-calculator':'handicap','ambrose-handicap-calculator':'ambrose','foursomes-handicap-calculator':'foursomes'};
 function gearHtml(tool){const A=JSON.parse(fs.readFileSync(path.join(ROOT,'affiliates.json'),'utf8')),R=A.region,by={};A.items.forEach(it=>by[it.id]=it);
   const list=((A.tools||{})[tool]||[]).map(id=>by[id]).filter(it=>it&&/^https:\/\//.test((it.url||{})[R]||'')&&/^[a-z][a-z0-9-]{0,31}$/.test(it.id)).slice(0,3);
