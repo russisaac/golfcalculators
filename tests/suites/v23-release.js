@@ -86,9 +86,10 @@ for(const [n,tool] of Object.entries(REF)){const d=doc(n),g=d.querySelectorAll('
 {const sm=rd('sitemap.xml'),n=(sm.match(/<url>/g)||[]).length;
  ok('4.5 sitemap.xml has 17 <url> entries, incl. /foursomes-handicap-calculator',n===17&&sm.includes('<loc>https://golfcalculators.com/foursomes-handicap-calculator</loc>'),n);
  let changed=null;try{changed=execFileSync('git',['-C',SITE,'diff','--name-only','e925e80','--','*.html'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).split('\n').filter(Boolean);}catch(e){}
- if(changed){const L=new Map([...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
+ if(changed&&!require('fs').existsSync(__dirname+'/v24-release.js')){const L=new Map([...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
    const rel=[...L.values()].sort().pop(),content=changed.filter(f=>{let s='';try{s=execFileSync('git',['-C',SITE,'log','--format=%s','e925e80..HEAD','--',f],{encoding:'utf8'});}catch(e){}return s.split('\n').some(x=>x&&!x.startsWith('inline sync:'));});
    const urls=content.map(f=>{const m=rd(f).match(/<link rel="canonical" href="([^"]+)"/);return m&&L.has(m[1])?[f,L.get(m[1])]:null;}).filter(Boolean);
    ok(`4.5 every page changed in content since e925e80 has the release-date lastmod (${rel})`,urls.length>=6&&urls.every(([,d])=>d===rel),urls.map(x=>x.join(' ')).join(', '));}
+ else if(changed)ok('4.5 (v24 branch: the v23 lastmod rule is superseded; v24-release checks the 4 touched pages and the untouched ones)',true);
  else ok('4.5 (shallow clone: e925e80 not present) newest lastmod is on the foursomes page',[...sm.matchAll(/<lastmod>([^<]+)</g)].map(m=>m[1]).sort().pop()===(sm.match(/foursomes-handicap-calculator<\/loc><lastmod>([^<]+)/)||[])[1]);}
 process.exitCode=report('v23-release')?1:0;

@@ -23,7 +23,7 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
  ok('1.3 /stableford links /daily-handicap ("Need your Daily Handicap first? Free printable chart →") and /4bbb-handicap-calculator ("Playing 4BBB Stableford? 85% handicap calculator →")',nx.some(a=>a.getAttribute('href')==='/daily-handicap'&&/Need your Daily Handicap first\? Free printable chart →/.test(a.textContent))&&nx.some(a=>a.getAttribute('href')==='/4bbb-handicap-calculator'&&/Playing 4BBB Stableford\? 85% handicap calculator →/.test(a.textContent)));
  ok('1.x Stableford dateModified and sitemap lastmod = 2026-12-21',dm('stableford.html')==='2026-12-21'&&LM.get('/stableford')==='2026-12-21',[dm('stableford.html'),LM.get('/stableford')].join('/'));
  const old=git('show',BASE+':stableford.html');
- if(old){const scr=h=>(h.match(/<script(?![^>]*data-src)[^>]*>[\s\S]*?<\/script>/g)||[]).join('\n');
+ if(old){const scr=h=>[...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!/data-src|ld\+json/.test(m[1])).map(m=>m[2]).join('\n');
    ok('1.4 Stableford engine unchanged: every inline page script is byte-identical to 66e7afb',scr(old)===scr(H));}}
 // ---------- Item 2 ----------
 {const d=doc('4bbb-handicap-calculator.html'),q=d.getElementById('fourbbb-quick');
@@ -43,7 +43,7 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
  const h=boot(path.join(SITE,'scramble-handicap-calculator.html'),{url:'https://golfcalculators.com/scramble-handicap-calculator'}),E=h.w.GCScramble;
  ok('2.3 scramble figures agree with the engine (25/20/15/10, 30/20/10, 35/15)',!!E&&E.USGA[4].join(' / ')==='25 / 20 / 15 / 10'&&E.USGA[3].join(' / ')==='30 / 20 / 10'&&E.USGA[2].join(' / ')==='35 / 15');
  const old=git('show',BASE+':scramble-handicap-calculator.html');
- if(old){const scr=h=>(h.match(/<script(?![^>]*data-src)[^>]*>[\s\S]*?<\/script>/g)||[]).join('\n');ok('2.3 scramble engine unchanged: inline page scripts byte-identical to 66e7afb',scr(old)===scr(rd('scramble-handicap-calculator.html')));}
+ if(old){const scr=h=>[...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!/data-src|ld\+json/.test(m[1])).map(m=>m[2]).join('\n');ok('2.3 scramble engine unchanged: inline page scripts byte-identical to 66e7afb',scr(old)===scr(rd('scramble-handicap-calculator.html')));}
  ok('2.x scramble dateModified and sitemap lastmod = 2026-12-21',dm('scramble-handicap-calculator.html')==='2026-12-21'&&LM.get('/scramble-handicap-calculator')==='2026-12-21');}
 // ---------- Item 3 ----------
 {const d=doc('daily-handicap.html'),H=rd('daily-handicap.html');
