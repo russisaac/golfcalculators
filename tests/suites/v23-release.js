@@ -91,5 +91,6 @@ for(const [n,tool] of Object.entries(REF)){const d=doc(n),g=d.querySelectorAll('
    const urls=content.map(f=>{const m=rd(f).match(/<link rel="canonical" href="([^"]+)"/);return m&&L.has(m[1])?[f,L.get(m[1])]:null;}).filter(Boolean);
    ok(`4.5 every page changed in content since e925e80 has the release-date lastmod (${rel})`,urls.length>=6&&urls.every(([,d])=>d===rel),urls.map(x=>x.join(' ')).join(', '));}
  else if(changed)ok('4.5 (v24 branch: the v23 lastmod rule is superseded; v24-release checks the 4 touched pages and the untouched ones)',true);
+ else if(!changed&&fs.existsSync(__dirname+'/v24-release.js'))ok('4.5 (v24 branch, shallow clone: superseded; v24-release checks the touched and untouched lastmods)',true);
  else ok('4.5 (shallow clone: e925e80 not present) newest lastmod is on the foursomes page',[...sm.matchAll(/<lastmod>([^<]+)</g)].map(m=>m[1]).sort().pop()===(sm.match(/foursomes-handicap-calculator<\/loc><lastmod>([^<]+)/)||[])[1]);}
 process.exitCode=report('v23-release')?1:0;
