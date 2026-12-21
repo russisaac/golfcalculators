@@ -69,4 +69,11 @@ for(const [n,tool,UI] of [['skins.html','skins','GCSkinsUI'],['stableford.html',
 {const pv=fs.readFileSync(path.join(SITE,'privacy.html'),'utf8');const m=pv.match(/<p id="usage-events">([^<]*)<\/p>/);
  ok('/privacy: one line on the anonymous events (settled, shared, opened, start own; only the calculator; no names, scores or amounts)',!!m&&/round is settled/.test(m[1])&&/result is shared/.test(m[1])&&/shared result is opened/.test(m[1])&&/starts their own round/.test(m[1])&&/never names, scores or amounts/.test(m[1]));
  ok('/privacy: no longer says only "some pages" use Google Analytics',!/Some pages on golfcalculators\.com use Google Analytics/.test(pv));}
-Promise.all(later).catch(e=>ok('flow: '+e.message,false)).then(()=>{process.exitCode=report('ga-gate')?1:0;});
+Promise.all(later).catch(e=>ok('flow: '+e.message,false)).then(()=>{// v24: gear_view and newsletter_view are whitelisted and carry {tool} only
+if(/'gear_view'/.test(fs.readFileSync(path.join(SITE,'gc-ga.js'),'utf8'))){const h=boot(path.join(SITE,'index.html'),{url:'https://golfcalculators.com/'});const T=h.w.gcTrack;
+ for(const n of ['gear_view','newsletter_view']){const a=T(n,'skins'),e=[...(h.w.dataLayer||[])].map(x=>[...x]).pop();
+  ok(`v24: gcTrack accepts ${n} and queues ["event", "${n}", {tool}]`,a===true&&JSON.stringify(e)===JSON.stringify(['event',n,{tool:'skins'}]),JSON.stringify(e));
+  ok(`v24: gcTrack drops ${n} with an unknown tool`,T(n,'Alex')===false);}
+ const p=boot(path.join(SITE,'index.html'),{url:'https://deploy-preview-1--golfcalculators.netlify.app/'});
+ ok('v24: gear_view / newsletter_view send nothing on a preview hostname',p.w.gcTrack('gear_view','site')===false&&p.w.gcTrack('newsletter_view','site')===false);}
+process.exitCode=report('ga-gate')?1:0;});
