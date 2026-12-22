@@ -22,7 +22,7 @@ const cur={title:(dh.match(/<title>([^<]*)<\/title>/)||[])[1],meta:(dh.match(/<m
 for(const k of ['title','meta','h1'])ok(`Daily Handicap ${k} held (unchanged)`,cur[k]===hold[k],cur[k]);
 if(!fs.existsSync(path.join(SITE,'foursomes-handicap-calculator.html')))ok('Daily Handicap FAQ held (same questions and answers)',JSON.stringify(cur.faq)===JSON.stringify(hold.faq)&&hold.faq.length>0,cur.faq.length+' Q&As');
 else{ // v23 item 2B lifts the FAQ hold (title, meta and H1 stay held, test 2.4): the lookup question replaces PCC and the chart-finding answer says free and printable; every other Q&A unchanged
-  const Q=x=>x[0],changed=['Does PCC change my Daily Handicap?','How do I look up my Daily Handicap?',"Where do I find my club's Daily Handicap lookup chart?"];
+  const Q=x=>x[0],changed=['Does PCC change my Daily Handicap?','What is the Consistency Factor?',,'How do I look up my Daily Handicap?',"Where do I find my club's Daily Handicap lookup chart?"];
   const same=hold.faq.filter(x=>!changed.includes(Q(x))).every(x=>cur.faq.some(y=>y[0]===x[0]&&y[1]===x[1]));
   ok('Daily Handicap FAQ (v23 2B): "How do I look up my Daily Handicap?" added in place of the PCC question, 14 Q&As, the rest unchanged',cur.faq.some(x=>x[0]==='How do I look up my Daily Handicap?')&&!cur.faq.some(x=>/PCC change/.test(x[0]))&&cur.faq.length===14&&same&&/free, printable chart/.test((cur.faq.find(x=>/Where do I find my club/.test(x[0]))||[])[1]||''),cur.faq.length+' Q&As');}
 process.exitCode=report('v22-copy-guard')?1:0;

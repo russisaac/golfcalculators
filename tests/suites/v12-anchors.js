@@ -21,7 +21,13 @@ const rd=n=>fs.readFileSync(path.join(SITE,n),'utf8');
    const loc=d.querySelector('link[rel=canonical]').href,e=ent.find(x=>x.loc===loc);
    let want;if(git('status','--porcelain','--',f))want=today;
    else{const log=git('log','--format=%cd\t%s','--date=format-local:%Y-%m-%d','--',f).split('\n').filter(Boolean).map(l=>l.split('\t'));
-     const hit=log.find(([,s])=>!/^inline sync:/.test(s));want=hit?hit[0]:null;}
+     // v24: also skip v23 API-pushed commits "v23 (n/12)" that changed only the inlined shared copies (<script/style data-src=...>), such as the v23 API-pushed
+     // commits "v23 (n/12): ..."; the same rule as tools/seo/build.js lastmod().
+     const strip=t=>t.replace(/(<(script|style)\b[^>]*\bdata-src="[^"]+"[^>]*>)[\s\S]*?(<\/\2>)/g,'$1$3');
+     const show=r=>{try{return execFileSync('git',['-C',SITE,'show',r+':'+f],{encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){return null;}};
+     const hl=git('log','--format=%H\t%cd\t%s','--date=format-local:%Y-%m-%d','--',f).split('\n').filter(Boolean).map(l=>l.split('\t'));
+     const hit=hl.find(([h,d,s],i)=>{if(/^inline sync:/.test(s))return false;const a=show(h),b=show(h+'^');return !(/^v23 \(\d+\/12\)/.test(s)&&a!==null&&b!==null&&strip(a)===strip(b));})||hl[hl.length-1];
+     want=hit?hit[1]:null;}
    ok(`sitemap: ${loc} lastmod = its last real change (${want})`,!!e&&e.mod===want,e?e.mod:'not in sitemap');}}}
 // ---- item 2: Handicap Index anchors ----
 const HF=path.join(SITE,'handicap-calculator.html');
