@@ -206,6 +206,17 @@ html{scroll-padding-top:60px}
 .gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .gc-r-grid>.gc-r-side[hidden]{display:none}
 }
+/* v25: Stroke Index cue banner and hole-screen chip (spec 3d: min 44px targets, 16px text) */
+.si-cue{display:block;width:100%;min-height:var(--tap);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);font:inherit;font-size:var(--fs-md);font-weight:700;text-align:left;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer}
+.si-cue[hidden]{display:none}
+.si-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:var(--s2);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);font-weight:700;color:var(--ink);background:#f1f5f9;border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer;vertical-align:middle}
+.si-chip[hidden]{display:none}
+.si-edit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0}
+.si-edit[hidden]{display:none}
+.si-edit label{font-size:var(--fs-md);font-weight:700}
+.si-edit input{width:72px;min-height:var(--tap);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);text-align:center;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+.si-edit-err{flex-basis:100%;margin:0;font-size:var(--fs-sm);font-weight:700;color:#991b1b}
+.si-edit-err[hidden]{display:none}
 </style>
 <style>
   /* Privacy (v11: shared shell). Reading width and spacing for a text page. */
