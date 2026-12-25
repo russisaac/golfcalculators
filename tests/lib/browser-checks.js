@@ -442,9 +442,10 @@ const gate=(bad,msg)=>{if(bad){fail=1;}return bad?'FAIL':'PASS';};
       {const bad=vis.length>0;if(bad)fail=1;console.log(`${gate(bad)}  v10 P1 handicap empty @${sz}: no Share/Copy, bridge or rounds list before 3 rounds${bad?' (visible: '+vis.join(',')+')':''}`);}
       const r=await p.evaluate(()=>{const a=document.getElementById('score').getBoundingClientRect(),b=document.getElementById('btn-add').getBoundingClientRect();return {scoreTop:Math.round(a.top),addBottom:Math.round(b.bottom),vh:innerHeight};});
       const q=await p.evaluate(()=>{const e=document.getElementById('hi-quick');return e?Math.round(e.getBoundingClientRect().bottom):null;}); // v21: served quick answer under the H1
-      const q320=w===320&&q!==null; // v21: at 320x568 the PO-pinned quick answer (258 chars) + freshness line + 4-line H1 sit above the form, so the first screen must hold the whole quick answer instead
-      const bad=q320?!(q<=r.vh):!(r.scoreTop>=0&&r.addBottom<=r.vh);if(bad)fail=1;rows.push({name:`handicap fold ${sz}`,width:w,fold:r,quickBottom:q});
-      console.log(q320?`${gate(bad)}  v10 P1 handicap fold @${sz} (v21: quick answer on the first screen; Score ${r.scoreTop}px, Add round bottom ${r.addBottom}px follow the served quick answer): quick answer bottom ${q}px of ${r.vh}px`:`${gate(bad)}  v10 P1 handicap fold @${sz}: Score field top ${r.scoreTop}px, Add round bottom ${r.addBottom}px of ${r.vh}px (both on the first screen)`);
+      const t=await p.evaluate(()=>{const e=document.getElementById('if-i-shoot');return e?Math.round(e.getBoundingClientRect().top):null;}); // v25: the "if I shoot" table now sits above the form
+      const q320=(w===320&&q!==null)||(w===375&&t!==null&&t<r.scoreTop); // v25: at 375x812 the moved #if-i-shoot table sits above the form, so the first screen must hold the start of that table instead (as v21 did for the quick answer at 320) // v21: at 320x568 the PO-pinned quick answer (258 chars) + freshness line + 4-line H1 sit above the form, so the first screen must hold the whole quick answer instead
+      const bad=q320?!(w===375?t<=r.vh:q<=r.vh):!(r.scoreTop>=0&&r.addBottom<=r.vh);if(bad)fail=1;rows.push({name:`handicap fold ${sz}`,width:w,fold:r,quickBottom:q});
+      console.log(q320?`${gate(bad)}  v10 P1 handicap fold @${sz} (${w===375?'v25: "if I shoot" table starts on the first screen; table top '+t+'px of '+r.vh+'px; ':'v21: quick answer'} on the first screen; Score ${r.scoreTop}px, Add round bottom ${r.addBottom}px follow the served quick answer): quick answer bottom ${q}px of ${r.vh}px`:`${gate(bad)}  v10 P1 handicap fold @${sz}: Score field top ${r.scoreTop}px, Add round bottom ${r.addBottom}px of ${r.vh}px (both on the first screen)`);
       await p.context().close();
     }
   }

@@ -43,6 +43,7 @@
   --tap:48px;
 }
 *,*::before,*::after{box-sizing:border-box}
+button,a,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg)}
 h1,h2,h3{margin:0;line-height:1.25}
@@ -205,6 +206,17 @@ html{scroll-padding-top:60px}
 .gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .gc-r-grid>.gc-r-side[hidden]{display:none}
 }
+/* v25: Stroke Index cue banner and hole-screen chip (spec 3d: min 44px targets, 16px text) */
+.si-cue{display:block;width:100%;min-height:var(--tap);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);font:inherit;font-size:var(--fs-md);font-weight:700;text-align:left;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer}
+.si-cue[hidden]{display:none}
+.si-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:var(--s2);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);font-weight:700;color:var(--ink);background:#f1f5f9;border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer;vertical-align:middle}
+.si-chip[hidden]{display:none}
+.si-edit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0}
+.si-edit[hidden]{display:none}
+.si-edit label{font-size:var(--fs-md);font-weight:700}
+.si-edit input{width:72px;min-height:var(--tap);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);text-align:center;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+.si-edit-err{flex-basis:100%;margin:0;font-size:var(--fs-sm);font-weight:700;color:#991b1b}
+.si-edit-err[hidden]{display:none}
 </style>
 <style>
   .hi-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
@@ -296,7 +308,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-25",
    "inLanguage": "en"
   },
   {
@@ -560,6 +572,32 @@ html{scroll-padding-top:60px}
 <p class="hi-fresh hi-own" id="hi-fresh">Checked against Golf Australia's WHS reference guide (January 2026 edition, section 3). Updated December 2026.</p>
 <p class="hi-lede hi-own">Estimate your GA Handicap (WHS Handicap Index) from your last 20 rounds.</p>
 
+<section class="gc-card hi-shoot" id="if-i-shoot" aria-labelledby="if-i-shoot-h">
+  <h2 id="if-i-shoot-h">What is my handicap if I shoot 80, 90 or 100?</h2>
+  <p class="gc-muted">If your counting rounds were all the same score on a course with Scratch Rating 72, Slope 125 and Par 72 (PCC 0), this is the handicap you'd end up with. Real handicaps average your best 8 of 20 differentials, so use the calculator above with your own scores.</p>
+  <div class="hi-shoot-scroll" role="region" aria-label="Handicap by score table, scrolls" tabindex="0">
+    <table class="hi-shoot-tbl">
+      <caption class="sr-only">Score Differential, GA Handicap and men's Daily Handicap for one repeated score, on Scratch Rating 72, Slope 125, Par 72, PCC 0</caption>
+      <thead><tr><th scope="col">Score</th><th scope="col">Score Differential</th><th scope="col">Handicap (GA / Handicap Index)</th><th scope="col">Daily Handicap at these tees (men)</th></tr></thead>
+      <tbody id="hi-shoot-body"><!-- hi:table:start -->
+          <tr id="shoot-70"><th scope="row">70</th><td>+1.8</td><td>+1.8</td><td>+2</td></tr>
+          <tr id="shoot-75"><th scope="row">75</th><td>2.7</td><td>2.7</td><td>3</td></tr>
+          <tr id="shoot-80"><th scope="row">80</th><td>7.2</td><td>7.2</td><td>7</td></tr>
+          <tr id="shoot-85"><th scope="row">85</th><td>11.8</td><td>11.8</td><td>12</td></tr>
+          <tr id="shoot-90"><th scope="row">90</th><td>16.3</td><td>16.3</td><td>17</td></tr>
+          <tr id="shoot-95"><th scope="row">95</th><td>20.8</td><td>20.8</td><td>21</td></tr>
+          <tr id="shoot-100"><th scope="row">100</th><td>25.3</td><td>25.3</td><td>26</td></tr>
+          <tr id="shoot-104"><th scope="row">104</th><td>28.9</td><td>28.9</td><td>30</td></tr>
+          <tr id="shoot-105"><th scope="row">105</th><td>29.8</td><td>29.8</td><td>31</td></tr>
+          <tr id="shoot-110"><th scope="row">110</th><td>34.4</td><td>34.4</td><td>35</td></tr>
+          <tr id="shoot-115"><th scope="row">115</th><td>38.9</td><td>38.9</td><td>40</td></tr>
+          <tr id="shoot-120"><th scope="row">120</th><td>43.4</td><td>43.4</td><td>45</td></tr>
+          <!-- hi:table:end --></tbody>
+    </table>
+  </div>
+  <p class="hi-shoot-links">Use these in a game: <a href="/daily-handicap">Daily Handicap for today's tees →</a> · <a href="/stableford">Stableford →</a> · <a href="/skins">Skins →</a></p>
+</section>
+
 <section class="gc-card hi-own" id="entry" aria-labelledby="entry-h">
   <h2 id="entry-h" class="sr-only">Add your rounds</h2>
   <div class="gc-seg hi-tabs" role="radiogroup" aria-label="How to add rounds">
@@ -603,7 +641,7 @@ html{scroll-padding-top:60px}
     <p class="gc-muted" id="rounds-note" style="margin-top:var(--s1)"></p>
     <ol class="hi-rounds" id="rounds" aria-labelledby="rounds-h"></ol>
   </div>
-  <p class="gc-muted gc-fb hi-own" id="fb-after">How did the calculator go? <a href="/feedback?from=handicap-calculator">Send feedback</a></p>
+  <p class="gc-muted gc-fb" id="fb-after">How did the calculator go? <a href="/feedback?from=handicap-calculator">Send feedback</a></p>
 </section>
 
 <h2 style="margin:var(--s6) 0 var(--s3)">Next step</h2>
@@ -613,32 +651,6 @@ html{scroll-padding-top:60px}
   <a href="/scramble-handicap-calculator"><strong>Scramble handicap →</strong><span>Team handicap for a scramble or Ambrose, from each player's handicap.</span></a>
   <a href="/match-play-handicap-calculator"><strong>Match play strokes →</strong><span>Who gets how many strokes, on which holes: singles, four-ball, foursomes.</span></a>
 </div>
-
-<section class="gc-card hi-shoot" id="if-i-shoot" aria-labelledby="if-i-shoot-h">
-  <h2 id="if-i-shoot-h">What is my handicap if I shoot 80, 90 or 100?</h2>
-  <p class="gc-muted">If your counting rounds were all the same score on a course with Scratch Rating 72, Slope 125 and Par 72 (PCC 0), this is the handicap you'd end up with. Real handicaps average your best 8 of 20 differentials, so use the calculator above with your own scores.</p>
-  <div class="hi-shoot-scroll" role="region" aria-label="Handicap by score table, scrolls" tabindex="0">
-    <table class="hi-shoot-tbl">
-      <caption class="sr-only">Score Differential, GA Handicap and men's Daily Handicap for one repeated score, on Scratch Rating 72, Slope 125, Par 72, PCC 0</caption>
-      <thead><tr><th scope="col">Score</th><th scope="col">Score Differential</th><th scope="col">Handicap (GA / Handicap Index)</th><th scope="col">Daily Handicap at these tees (men)</th></tr></thead>
-      <tbody id="hi-shoot-body"><!-- hi:table:start -->
-          <tr id="shoot-70"><th scope="row">70</th><td>+1.8</td><td>+1.8</td><td>+2</td></tr>
-          <tr id="shoot-75"><th scope="row">75</th><td>2.7</td><td>2.7</td><td>3</td></tr>
-          <tr id="shoot-80"><th scope="row">80</th><td>7.2</td><td>7.2</td><td>7</td></tr>
-          <tr id="shoot-85"><th scope="row">85</th><td>11.8</td><td>11.8</td><td>12</td></tr>
-          <tr id="shoot-90"><th scope="row">90</th><td>16.3</td><td>16.3</td><td>17</td></tr>
-          <tr id="shoot-95"><th scope="row">95</th><td>20.8</td><td>20.8</td><td>21</td></tr>
-          <tr id="shoot-100"><th scope="row">100</th><td>25.3</td><td>25.3</td><td>26</td></tr>
-          <tr id="shoot-104"><th scope="row">104</th><td>28.9</td><td>28.9</td><td>30</td></tr>
-          <tr id="shoot-105"><th scope="row">105</th><td>29.8</td><td>29.8</td><td>31</td></tr>
-          <tr id="shoot-110"><th scope="row">110</th><td>34.4</td><td>34.4</td><td>35</td></tr>
-          <tr id="shoot-115"><th scope="row">115</th><td>38.9</td><td>38.9</td><td>40</td></tr>
-          <tr id="shoot-120"><th scope="row">120</th><td>43.4</td><td>43.4</td><td>45</td></tr>
-          <!-- hi:table:end --></tbody>
-    </table>
-  </div>
-  <p class="hi-shoot-links">Use these in a game: <a href="/daily-handicap">Daily Handicap for today's tees →</a> · <a href="/stableford">Stableford →</a> · <a href="/skins">Skins →</a></p>
-</section>
 
 <div class="gc-gear hi-own" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="handicap"><!-- gear:static:start -->
   <h2>Gear for this game</h2>

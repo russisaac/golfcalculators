@@ -43,6 +43,7 @@
   --tap:48px;
 }
 *,*::before,*::after{box-sizing:border-box}
+button,a,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg)}
 h1,h2,h3{margin:0;line-height:1.25}
@@ -205,6 +206,17 @@ html{scroll-padding-top:60px}
 .gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .gc-r-grid>.gc-r-side[hidden]{display:none}
 }
+/* v25: Stroke Index cue banner and hole-screen chip (spec 3d: min 44px targets, 16px text) */
+.si-cue{display:block;width:100%;min-height:var(--tap);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);font:inherit;font-size:var(--fs-md);font-weight:700;text-align:left;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer}
+.si-cue[hidden]{display:none}
+.si-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:var(--s2);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);font-weight:700;color:var(--ink);background:#f1f5f9;border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer;vertical-align:middle}
+.si-chip[hidden]{display:none}
+.si-edit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0}
+.si-edit[hidden]{display:none}
+.si-edit label{font-size:var(--fs-md);font-weight:700}
+.si-edit input{width:72px;min-height:var(--tap);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);text-align:center;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+.si-edit-err{flex-basis:100%;margin:0;font-size:var(--fs-sm);font-weight:700;color:#991b1b}
+.si-edit-err[hidden]{display:none}
 </style>
 <style>
   .nn-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
@@ -215,6 +227,9 @@ html{scroll-padding-top:60px}
   .nn-two .gc-label{margin-bottom:var(--s2)}
   .nn-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
   .nn-player{display:flex;gap:var(--s2);align-items:center}
+  .h9-note{flex-basis:100%;margin:0;font-size:var(--fs-sm);font-weight:700;color:#7c2d12;background:#fff7ed;border:1px solid #fdba74;border-radius:var(--r-sm);padding:var(--s1) var(--s2)}
+  .h9-note:empty{display:none}
+  .nn-player{flex-wrap:wrap}
   .nn-player .gc-input{flex:1;min-width:0}
   .nn-player .gc-stepper input{width:56px}
   .nn-help{margin-top:var(--s2);font-size:var(--fs-sm);color:var(--muted)}
@@ -344,7 +359,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-25",
    "inLanguage": "en"
   },
   {
@@ -618,12 +633,12 @@ html{scroll-padding-top:60px}
     </div></div>
   <div class="nn-row"><span class="gc-label" id="names-l">Names</span>
     <ol class="nn-players" aria-labelledby="names-l">
-      <li class="nn-player" id="row0"><label class="sr-only" for="pn0">Player 1 name</label><input class="gc-input" id="pn0" type="text" autocomplete="off" maxlength="24" placeholder="Player 1"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="0" aria-label="Player 1: lower handicap">−</button><label class="sr-only" for="ph0">Player 1 handicap</label><input id="ph0" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 1 handicap"><button type="button" data-step="1" data-i="0" aria-label="Player 1: higher handicap">+</button></div></li>
-      <li class="nn-player" id="row1"><label class="sr-only" for="pn1">Player 2 name</label><input class="gc-input" id="pn1" type="text" autocomplete="off" maxlength="24" placeholder="Player 2"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="1" aria-label="Player 2: lower handicap">−</button><label class="sr-only" for="ph1">Player 2 handicap</label><input id="ph1" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 2 handicap"><button type="button" data-step="1" data-i="1" aria-label="Player 2: higher handicap">+</button></div></li>
-      <li class="nn-player" id="row2"><label class="sr-only" for="pn2">Player 3 name</label><input class="gc-input" id="pn2" type="text" autocomplete="off" maxlength="24" placeholder="Player 3"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="2" aria-label="Player 3: lower handicap">−</button><label class="sr-only" for="ph2">Player 3 handicap</label><input id="ph2" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 3 handicap"><button type="button" data-step="1" data-i="2" aria-label="Player 3: higher handicap">+</button></div></li>
-      <li class="nn-player" id="row3" hidden><label class="sr-only" for="pn3">Player 4 name</label><input class="gc-input" id="pn3" type="text" autocomplete="off" maxlength="24" placeholder="Player 4"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="3" aria-label="Player 4: lower handicap">−</button><label class="sr-only" for="ph3">Player 4 handicap</label><input id="ph3" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 4 handicap"><button type="button" data-step="1" data-i="3" aria-label="Player 4: higher handicap">+</button></div></li>
+      <li class="nn-player" id="row0"><label class="sr-only" for="pn0">Player 1 name</label><input class="gc-input" id="pn0" type="text" autocomplete="off" maxlength="24" placeholder="Player 1"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="0" aria-label="Player 1: lower handicap">−</button><label class="sr-only" for="ph0">Player 1 handicap</label><input id="ph0" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 1 handicap"><button type="button" data-step="1" data-i="0" aria-label="Player 1: higher handicap">+</button></div><p class="h9-note" id="h9n0" aria-live="polite" hidden></p></li>
+      <li class="nn-player" id="row1"><label class="sr-only" for="pn1">Player 2 name</label><input class="gc-input" id="pn1" type="text" autocomplete="off" maxlength="24" placeholder="Player 2"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="1" aria-label="Player 2: lower handicap">−</button><label class="sr-only" for="ph1">Player 2 handicap</label><input id="ph1" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 2 handicap"><button type="button" data-step="1" data-i="1" aria-label="Player 2: higher handicap">+</button></div><p class="h9-note" id="h9n1" aria-live="polite" hidden></p></li>
+      <li class="nn-player" id="row2"><label class="sr-only" for="pn2">Player 3 name</label><input class="gc-input" id="pn2" type="text" autocomplete="off" maxlength="24" placeholder="Player 3"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="2" aria-label="Player 3: lower handicap">−</button><label class="sr-only" for="ph2">Player 3 handicap</label><input id="ph2" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 3 handicap"><button type="button" data-step="1" data-i="2" aria-label="Player 3: higher handicap">+</button></div><p class="h9-note" id="h9n2" aria-live="polite" hidden></p></li>
+      <li class="nn-player" id="row3" hidden><label class="sr-only" for="pn3">Player 4 name</label><input class="gc-input" id="pn3" type="text" autocomplete="off" maxlength="24" placeholder="Player 4"><div class="gc-stepper nn-hc" hidden><button type="button" data-step="-1" data-i="3" aria-label="Player 4: lower handicap">−</button><label class="sr-only" for="ph3">Player 4 handicap</label><input id="ph3" type="text" inputmode="decimal" autocomplete="off" aria-label="Player 4 handicap"><button type="button" data-step="1" data-i="3" aria-label="Player 4: higher handicap">+</button></div><p class="h9-note" id="h9n3" aria-live="polite" hidden></p></li>
     </ol>
-    <p class="nn-help" id="hc-help" hidden>Net: enter each player's handicap for the tees you play. In Australia, enter your Daily Handicap and choose Course Handicap (Golf Australia, section 10(B)). Strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index.</p></div>
+    <p class="nn-help" id="hc-help" hidden>Net: enter each player's handicap for the tees you play. In Australia, enter your Daily Handicap (Golf Australia, section 10(B)). Strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index.</p></div>
   <div class="nn-row nn-two">
     <div><label class="gc-label" for="stake">Stake per point</label><span class="nn-money">$<input class="gc-input" id="stake" type="text" inputmode="decimal" autocomplete="off" aria-describedby="stake-err stake-help"></span></div>
     <div><span class="gc-label" id="net-l">Scores</span>
@@ -634,6 +649,7 @@ html{scroll-padding-top:60px}
   </div>
   <p class="nn-err" id="stake-err" role="alert"></p>
   <p class="nn-help" id="stake-help">Every pair of players settles the difference in their points at this stake. In Nines a clear win on a hole (5 against 3 and 1) is worth $30 at $5 a point.</p>
+  <button type="button" class="si-cue nn-own" id="si-cue" hidden>Stroke index: default 1–18, tap to match the scorecard</button>
   <details class="nn-more" id="more" hidden><summary>Stroke index (net)</summary>
     <div class="nn-row" id="si-row" hidden><span class="gc-label" id="si-l">Stroke index by hole (net)</span>
       <div class="nn-si" id="si-grid" role="group" aria-labelledby="si-l"></div>
@@ -645,7 +661,8 @@ html{scroll-padding-top:60px}
 
 <section class="gc-card nn-play" id="play" aria-labelledby="play-h" hidden>
   <div class="nn-strip" id="nn-strip" role="status" aria-live="polite" tabindex="0" aria-label="Points and balances"><p class="nn-teamline" id="nn-teamline"></p><ul class="nn-board" id="nn-board"></ul><p class="nn-news" id="nn-news"></p></div>
-  <div class="nn-holehead"><h2 class="nn-holeno" id="play-h">Hole 1</h2><span class="gc-muted" id="hole-of">1 of 18</span></div>
+  <div class="nn-holehead"><h2 class="nn-holeno" id="play-h">Hole 1</h2><span class="gc-muted" id="hole-of">1 of 18</span><button type="button" class="si-chip nn-own" id="si-chip" hidden>SI 1</button></div>
+  <div class="si-edit nn-own" id="si-edit" hidden><label for="si-edit-in" id="si-edit-l">Stroke index</label><input id="si-edit-in" type="text" inputmode="numeric" autocomplete="off" maxlength="2"><button type="button" class="gc-btn gc-btn-secondary" id="si-edit-done">Done</button><p class="si-edit-err" id="si-edit-err" role="alert" hidden></p></div>
   <div class="nn-progress" id="progress" aria-hidden="true"></div>
   <div class="nn-row"><span class="gc-label" id="par-l">Par</span>
     <div class="gc-seg" role="radiogroup" aria-labelledby="par-l">
@@ -675,7 +692,7 @@ html{scroll-padding-top:60px}
   <div class="gc-card gc-nl-card nn-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="nines"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
   <p class="gc-muted" style="margin-top:var(--s3)">Nines and Split Sixes are betting games with house rules, not part of the Rules of Golf. <a href="#how-h">How it's calculated</a></p>
   <div class="gc-gear nn-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
-  <p class="gc-muted gc-fb nn-own" id="fb-after">How did the calculator go? <a href="/feedback?from=nines-calculator">Send feedback</a></p>
+  <p class="gc-muted gc-fb" id="fb-after">How did the calculator go? <a href="/feedback?from=nines-calculator">Send feedback</a></p>
 </section>
 
 <h2 style="margin:var(--s6) 0 var(--s3)">Related calculators</h2>
@@ -912,6 +929,17 @@ function defSI() { var a = []; for (var i = 1; i <= 18; i++) a.push(i); return a
 function okH(v) { return typeof v === 'number' && isFinite(v) && v >= -15 && v <= 72; }
 function parseH(t) { var m = /^([+\-\u2212]?)\s*(\d{1,2}(?:[.,]\d{1,2})?)$/.exec(String(t).trim()); if (!m) return null; var v = +m[2].replace(',', '.'); if (m[1]) v = -v; v = v === 0 ? 0 : v; return okH(v) ? v : null; }
 function fmtH(v) { if (v == null) return ''; var s = String(Math.abs(v)); return v < 0 ? '+' + s : s; }
+// v25 item 3a: 9-hole handicaps, the Skins/Stableford pattern. hc9[i] is the player's own 9-hole value (null = not set);
+// when missing it shows half the 18-hole value, rounded half away from zero, with "Half of 18-hole DH X: please check". The prefill is never stored.
+function rh(x) { return Math.sign(x) * Math.round(Math.abs(x) + 1e-9); }
+function isNine(s) { return s.hl === 9; }
+function hc9Of(s, i) { var v = s.hc9 && s.hc9[i]; return v != null ? v : rh((s.hc[i] || 0) / 2); }
+function hcShown(s, i) { return isNine(s) ? hc9Of(s, i) : s.hc[i]; }
+function needsCheck9(s, i) { return isNine(s) && !!s.net && !(s.hc9 && s.hc9[i] != null) && (s.hc[i] || 0) !== 0; }
+function check9Note(s, i) { return 'Half of 18-hole DH ' + fmtH(s.hc[i] || 0) + ': please check'; }
+function setHc(s, i, v) { if (isNine(s)) { if (!s.hc9) s.hc9 = s.hc.map(function () { return null; }); s.hc9[i] = v; } else s.hc[i] = v; }
+function hcForGame(s) { return s.hc.slice(0, s.n).map(function (v, i) { return isNine(s) ? hc9Of(s, i) : v; }); }
+function anyHc9(st, len) { return !!st.hc9 && st.hc9.slice(0, len).some(function (v) { return v != null; }); }
 function okSI(si, hl) {
   var seen = {}, k = hl === 9 ? 9 : 18;
   if (si.length !== 18) return false;
@@ -919,7 +947,7 @@ function okSI(si, hl) {
 }
 function pt(x) { return String(fix(x)); }
 function spt(x) { var v = fix(x); return (v < 0 ? MINUS : v > 0 ? '+' : '') + Math.abs(v); }
-function blank() { return { md: 'nines', n: 3, hl: 18, names: ['', '', '', ''], hc: [0, 0, 0, 0], stake: 5, net: 0, si: defSI(), scores: {}, hole: 1, screen: 'setup' }; }
+function blank() { return { md: 'nines', n: 3, hl: 18, names: ['', '', '', ''], hc: [0, 0, 0, 0], hc9: [null, null, null, null], stake: 5, net: 0, si: defSI(), scores: {}, hole: 1, screen: 'setup' }; }
 function clean(o) { // whitelist, field by field (storage and #r= links); null if unusable
   if (!o || typeof o !== 'object') return null;
   var g = function (k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; };
@@ -931,6 +959,7 @@ function clean(o) { // whitelist, field by field (storage and #r= links); null i
   s.md = md; s.n = n; s.hl = hl; s.stake = stk; s.net = net;
   nm.forEach(function (v, i) { s.names[i] = cleanName(v); });
   if (hc !== undefined) { if (!Array.isArray(hc) || hc.length > 4 || !hc.every(okH)) return null; hc.forEach(function (v, i) { s.hc[i] = v; }); }
+  var h9 = g('h9'); if (h9 !== undefined && h9 !== null) { if (!Array.isArray(h9) || h9.length > 4 || !h9.every(function (v) { return v === null || okH(v); })) return null; h9.forEach(function (v, i) { s.hc9[i] = v; }); } // v25: optional 9-hole handicaps
   if (si !== undefined) { if (!Array.isArray(si) || !okSI(si, hl)) return null; s.si = si.slice(); }
   if (sc !== undefined) { if (!sc || typeof sc !== 'object' || Array.isArray(sc)) return null;
     for (var hk in sc) { if (!Object.prototype.hasOwnProperty.call(sc, hk)) continue; var row = sc[hk];
@@ -944,6 +973,7 @@ function isDefSI(si) { return si.every(function (v, i) { return v === i + 1; });
 function pack(st, all) {
   var o = { v: 1, md: st.md, n: st.n, nm: st.names.slice(0, all ? 4 : st.n), hl: st.hl, st: st.stake, net: st.net };
   if (all || st.net) o.hc = st.hc.slice(0, all ? 4 : st.n);
+  if (anyHc9(st, all ? 4 : st.n) && (all || st.net)) o.h9 = st.hc9.slice(0, all ? 4 : st.n).map(function (v) { return v == null ? null : v; }); // v25: only when a 9-hole value is set
   if (all || (st.net && !isDefSI(st.si))) o.si = st.si.slice();
   if (Object.keys(st.scores).length) o.sc = st.scores;
   if (all) { o.cur = st.hole; o.scr = st.screen; }
@@ -959,7 +989,7 @@ function track(name, mode, players) { if (window.gcTrack) gcTrack(name, 'nines',
 var EXAMPLE = { md: 'nines', n: 3, names: ['Alex', 'Blake', 'Casey'], stake: 5, scores: [[4, 5, 6], [4, 4, 5], [4, 5, 5], [4, 4, 4]] };
 window.GCNines.EXAMPLE = EXAMPLE;
 function names(s) { return s.names.slice(0, s.n).map(function (v, i) { return v || 'Player ' + (i + 1); }); }
-function game(s) { return { mode: s.md, n: s.n, holes: s.hl, stake: s.stake, net: !!s.net, strokes: s.net ? strokes(s.hc.slice(0, s.n), 100) : s.hc.slice(0, s.n).map(function () { return 0; }), si: s.si, scores: s.scores }; }
+function game(s) { return { mode: s.md, n: s.n, holes: s.hl, stake: s.stake, net: !!s.net, strokes: s.net ? strokes(hcForGame(s), 100) : s.hc.slice(0, s.n).map(function () { return 0; }), si: s.si, scores: s.scores }; }
 window.GCNines.game = game;
 function thruN(s) { var n = 0; while (s.scores[n + 1]) n++; return n; }
 function modeName(s) { return s.md === 'nines' ? 'Nines' : 'Split Sixes'; }
@@ -975,7 +1005,35 @@ function boardHtml(s, r, nm) {
   return ord.map(function (i) { return '<li><b>' + esc(nm[i]) + '</b> ' + pt(r.points[i]) + ' pts (' + (r.played ? signed(r.bal[i]) : '$0.00') + ')</li>'; }).join('');
 }
 function mdHelp(s) { return s.md === 'nines' ? 'Nines is for 3 players: 5, 3 and 1 points a hole. Ties: 4-4-1, 5-2-2 or 3-3-3.' : (s.n === 4 ? 'Split Sixes, 4 players: 4, 2, 0 and 0 points a hole (third and fourth both score 0). Ties: 3-3-0-0, 4-1-1-0, 2-2-2-0, 3-1-1-1, or 1.5 each.' : 'Split Sixes, 3 players: 4, 2 and 0 points a hole. Ties: 3-3-0, 4-1-1 or 2-2-2.'); }
+function SI_N(s) { return s.hl; }
+function SI_NET(s) { return !!s.net; }
+function SI_CUR(s) { return Math.max(1, Math.min(SI_N(s), S.hole || 1)); }
+
+// v25 item 3d: Stroke Index cue on setup and (hole screen) the SI chip with an inline editor.
+var SI_EDIT = { h: 0, err: '' };
+function siCueText(s) { var d = isDefSI(s.si.slice(0, SI_N(s))); return d ? 'Stroke index: default 1\u2013' + SI_N(s) + ', tap to match the scorecard' : 'Stroke index: set for this course, tap to check'; }
+function siCueRender(s) { var c = $('si-cue'); if (!c) return; c.hidden = SI_NET(s) ? false : true; c.textContent = siCueText(s); }
+function siChipRender(s, h) { var c = $('si-chip'); if (!c) return; var on = SI_NET(s) && !VIEW; c.hidden = !on;
+  if (!on) { SI_EDIT.h = 0; $('si-edit').hidden = true; return; }
+  c.textContent = 'SI ' + s.si[h - 1]; c.setAttribute('aria-label', 'Stroke index ' + s.si[h - 1] + ' for hole ' + h + ', tap to change');
+  if (SI_EDIT.h && SI_EDIT.h !== h) { SI_EDIT.h = 0; SI_EDIT.err = ''; }
+  var ed = $('si-edit'); ed.hidden = SI_EDIT.h !== h;
+  if (!ed.hidden) { $('si-edit-l').textContent = 'Stroke index for hole ' + h; var er = $('si-edit-err'); er.textContent = SI_EDIT.err; er.hidden = !SI_EDIT.err; }
+}
+function siEditSave() { var h = SI_EDIT.h; if (!h) return; var el = $('si-edit-in'), w = el.value.trim(), g2 = /^\d{1,2}$/.test(w) && +w >= 1 && +w <= 18;
+  if (!g2) { SI_EDIT.err = 'Stroke index is a whole number from 1 to 18.'; el.setAttribute('aria-invalid', 'true'); render(); return; }
+  el.removeAttribute('aria-invalid'); S.si[h - 1] = +w; BAD['si' + (h - 1)] = ''; SI_EDIT.h = 0; SI_EDIT.err = ''; edited(); var c = $('si-chip'); if (c && !c.hidden) c.focus(); }
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('#si-cue,#si-chip,#si-edit-done') : null; if (!t) return;
+  if (t.id === 'si-cue') { var d = $('more'); d.open = true; var g = $('si-grid'), first = g.querySelector('input'); if (g.scrollIntoView) g.scrollIntoView({ block: 'center' }); if (first) first.focus(); }
+  else if (t.id === 'si-chip') { var s = st(), h = SI_CUR(s); if (SI_EDIT.h === h) { SI_EDIT.h = 0; } else { SI_EDIT.h = h; SI_EDIT.err = ''; } render();
+    if (SI_EDIT.h) { var inp = $('si-edit-in'); inp.value = s.si[h - 1]; inp.removeAttribute('aria-invalid'); inp.focus(); } }
+  else siEditSave();
+});
+document.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'si-edit-in' && e.key === 'Enter') { e.preventDefault(); siEditSave(); } });
+
 function render() {
+  siCueRender(st());
   var s = st(), n = s.n;
   if (!VIEW) {
     [].forEach.call(document.querySelectorAll('input[name=md]'), function (x) { x.checked = x.value === s.md; });
@@ -985,7 +1043,9 @@ function render() {
     for (var i = 0; i < 4; i++) {
       $('row' + i).hidden = i >= n;
       var pn = $('pn' + i); if (document.activeElement !== pn) pn.value = s.names[i];
-      var ph = $('ph' + i); if (document.activeElement !== ph && !BAD['ph' + i]) ph.value = fmtH(s.hc[i]);
+      var ph = $('ph' + i); if (document.activeElement !== ph && !BAD['ph' + i]) ph.value = fmtH(hcShown(s, i));
+      var lab9 = 'Player ' + (i + 1) + (isNine(s) ? ' 9-hole handicap' : ' handicap'); if (ph.getAttribute('aria-label') !== lab9) ph.setAttribute('aria-label', lab9); // v25
+      var nt = $('h9n' + i); if (nt) { var on9 = needsCheck9(s, i); nt.textContent = on9 ? check9Note(s, i) : ''; nt.hidden = !on9; if (on9) ph.setAttribute('aria-describedby', 'h9n' + i); else ph.removeAttribute('aria-describedby'); }
     }
     [].forEach.call(document.querySelectorAll('.nn-hc'), function (x) { x.hidden = !s.net; });
     var stk = $('stake'); if (document.activeElement !== stk && !BAD.stake) stk.value = trimMoney(s.stake);
@@ -1026,6 +1086,7 @@ function renderPlay(s, r) {
   $('nn-news').textContent = '';
   $('play-h').textContent = 'Hole ' + h;
   $('hole-of').textContent = h + ' of ' + H + (s.net ? ' \u00b7 SI ' + s.si[h - 1] : '');
+  siChipRender(s, SI_CUR(s)); // v25
   var pr = ''; for (var x = 1; x <= H; x++) pr += '<i class="' + (x === h ? 'cur' : x <= t ? 'done' : '') + '"></i>'; $('progress').innerHTML = pr;
   var par = parOf(h);
   [].forEach.call(document.querySelectorAll('input[name=par]'), function (x) { x.checked = +x.value === par; });
@@ -1131,7 +1192,7 @@ document.addEventListener('click', function (e) {
   else if (t.id === 'btn-back') { var n2 = thruN(S); S.screen = 'play'; S.hole = Math.min(S.hl, n2 + (n2 >= S.hl ? 0 : 1)); edited(); }
   else if (t.id === 'btn-si-reset') { S.si = defSI(); BAD = {}; edited(); }
   else if (t.dataset.sc) { var i = +t.dataset.i, el = $('sc' + i); var cur0 = parseInt(el.value, 10); el.value = cur0 >= 1 ? Math.max(1, Math.min(20, cur0 + +t.dataset.sc)) : parOf(S.hole); scLabel(i); liveHole(); } // v22 R2: first tap on a blank = the hole's par
-  else if (t.dataset.step) { var j = +t.dataset.i, nv = Math.round(((S.hc[j] || 0) + +t.dataset.step) * 100) / 100; if (okH(nv)) { S.hc[j] = nv; BAD['ph' + j] = ''; $('ph' + j).removeAttribute('aria-invalid'); edited(); } }
+  else if (t.dataset.step) { var j = +t.dataset.i, nv = Math.round(((hcShown(S, j) || 0) + +t.dataset.step) * 100) / 100; if (okH(nv)) { setHc(S, j, nv); BAD['ph' + j] = ''; $('ph' + j).removeAttribute('aria-invalid'); edited(); } }
 });
 document.addEventListener('change', function (e) {
   var el = e.target;
@@ -1149,7 +1210,7 @@ document.addEventListener('change', function (e) {
 document.addEventListener('input', function (e) {
   var id = e.target.id, m, v = e.target.value;
   if ((m = /^pn(\d)$/.exec(id))) { S.names[+m[1]] = cleanName(v); edited(); }
-  else if ((m = /^ph(\d)$/.exec(id))) { var x = v.trim() === '' ? 0 : parseH(v); BAD[id] = x == null ? 'Player ' + (+m[1] + 1) + ': enter a handicap like 14 (plus: +2).' : ''; if (x != null) { S.hc[+m[1]] = x; e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); edited(); }
+  else if ((m = /^ph(\d)$/.exec(id))) { var x = v.trim() === '' ? 0 : parseH(v); BAD[id] = x == null ? 'Player ' + (+m[1] + 1) + ': enter a handicap like 14 (plus: +2).' : ''; if (x != null) { setHc(S, +m[1], x); e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); edited(); }
   else if (id === 'stake') { var t = v.trim().replace(',', '.').replace('$', ''), ok = /^\d{1,5}(\.\d{1,2})?$/.test(t) && +t > 0; BAD.stake = ok ? '' : 'Enter a stake above $0, e.g. 5'; if (ok) { S.stake = +t; e.target.removeAttribute('aria-invalid'); } else e.target.setAttribute('aria-invalid', 'true'); edited(); }
   else if ((m = /^si(\d{1,2})$/.exec(id))) { var w = v.trim(), g2 = /^\d{1,2}$/.test(w) && +w >= 1 && +w <= 18; BAD[id] = g2 ? '' : 'Stroke index is a whole number from 1 to 18.'; if (g2) S.si[+m[1]] = +w; edited(); }
   else if (/^sc\d$/.test(id)) { scLabel(+id.slice(2)); liveHole(); }

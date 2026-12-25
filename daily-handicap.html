@@ -44,6 +44,7 @@
   --tap:48px;
 }
 *,*::before,*::after{box-sizing:border-box}
+button,a,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:var(--fs-md);line-height:1.5;color:var(--ink);background:var(--bg)}
 h1,h2,h3{margin:0;line-height:1.25}
@@ -206,6 +207,17 @@ html{scroll-padding-top:60px}
 .gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .gc-r-grid>.gc-r-side[hidden]{display:none}
 }
+/* v25: Stroke Index cue banner and hole-screen chip (spec 3d: min 44px targets, 16px text) */
+.si-cue{display:block;width:100%;min-height:var(--tap);margin:var(--s3) 0 0;padding:var(--s2) var(--s3);font:inherit;font-size:var(--fs-md);font-weight:700;text-align:left;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer}
+.si-cue[hidden]{display:none}
+.si-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:var(--s2);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);font-weight:700;color:var(--ink);background:#f1f5f9;border:1px solid #94a3b8;border-radius:var(--r-sm);cursor:pointer;vertical-align:middle}
+.si-chip[hidden]{display:none}
+.si-edit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:var(--s2) 0}
+.si-edit[hidden]{display:none}
+.si-edit label{font-size:var(--fs-md);font-weight:700}
+.si-edit input{width:72px;min-height:var(--tap);padding:0 var(--s2);font:inherit;font-size:var(--fs-md);text-align:center;color:var(--ink);background:var(--card);border:1px solid #94a3b8;border-radius:var(--r-sm)}
+.si-edit-err{flex-basis:100%;margin:0;font-size:var(--fs-sm);font-weight:700;color:#991b1b}
+.si-edit-err[hidden]{display:none}
 </style>
 <style>
   /* Daily Handicap (v11 restyle onto gc.css: card, input, button, hero). Calculator logic unchanged. */
@@ -316,7 +328,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-21",
+   "dateModified": "2026-12-25",
    "inLanguage": "en"
   },
   {
@@ -682,9 +694,16 @@ html{scroll-padding-top:60px}
 </div>
 </div>
 
+<div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
+<div class="gc-gear" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="daily-handicap"><!-- gear:static:start -->
+  <h2>Gear for this game</h2>
+  <ul class="gc-gear-list"><li><a href="https://www.amazon.com/s?k=golf+rangefinder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="rangefinder" data-tool="daily-handicap" data-store="us"><strong>Golf rangefinder ↗</strong><span>Exact yardage to the pin</span></a></li><li><a href="https://www.amazon.com/s?k=golf+scorecard+holder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="scorecard-holder" data-tool="daily-handicap" data-store="us"><strong>Scorecard holder ↗</strong><span>Keeps the card dry, with a pencil</span></a></li></ul>
+  <p class="gc-gear-disc">We may earn a commission from links on this page.</p>
+<!-- gear:static:end --></div>
+
 <section class="gc-card dh-table" id="dh-table" aria-labelledby="dh-table-h">
   <h2 id="dh-table-h">Daily Handicap chart for common tees (handicap graph)</h2>
-  <p class="gc-muted">Find your GA Handicap on the left and read across to your Daily Handicap. Every number below comes from the same formula as the calculator. Your club's chart for your actual tees is the one that counts: make it below, or use the calculator above.</p>
+  <p class="gc-muted">Find your GA Handicap on the left and read across to your Daily Handicap. Every number below comes from the same formula as the calculator. Your club's chart for your actual tees is the one that counts: make it below, or use the calculator above. This handicap lookup chart uses Golf Australia's formula, including the 0.93 Multiplier and the Consistency Factor.</p>
   <div class="dh-table-scroll" role="region" aria-label="Daily Handicap chart for common tees, scrolls" tabindex="0">
     <table class="dh-tbl dh-tbl5">
       <caption class="sr-only">Daily Handicap by GA Handicap on four example sets of tees (Slope / Scratch Rating / Par, 18 holes)</caption>
@@ -742,15 +761,9 @@ html{scroll-padding-top:60px}
 </section>
 <div class="gc-toast" id="dh-toast" role="status" aria-live="polite"></div>
 
-<div class="gc-card gc-nl-card " id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="daily-handicap"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
 <a class="next-card" id="sfNext" href="/stableford"><strong>Next step: Stableford calculator →</strong><span>Turn today's Daily Handicap into Stableford points.</span></a>
 <a class="next-card" href="/match-play-handicap-calculator"><strong>Playing a match? Match play strokes →</strong><span>Singles, four-ball or foursomes: who gets how many strokes. In Australia, start from the Daily Handicap.</span></a>
 <a class="next-card" href="/4bbb-handicap-calculator"><strong>Playing 4BBB? Four-ball handicaps →</strong><span>Turn Daily Handicaps into 85% or 90% four-ball allowances.</span></a>
-<div class="gc-gear" id="gc-gear" role="region" aria-label="Gear for this game" data-static data-tool="daily-handicap"><!-- gear:static:start -->
-  <h2>Gear for this game</h2>
-  <ul class="gc-gear-list"><li><a href="https://www.amazon.com/s?k=golf+rangefinder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="rangefinder" data-tool="daily-handicap" data-store="us"><strong>Golf rangefinder ↗</strong><span>Exact yardage to the pin</span></a></li><li><a href="https://www.amazon.com/s?k=golf+scorecard+holder&amp;tag=golfcalc-20" target="_blank" rel="sponsored nofollow noopener" data-aff="scorecard-holder" data-tool="daily-handicap" data-store="us"><strong>Scorecard holder ↗</strong><span>Keeps the card dry, with a pencil</span></a></li></ul>
-  <p class="gc-gear-disc">We may earn a commission from links on this page.</p>
-<!-- gear:static:end --></div>
 
 <section class="gc-learn" aria-labelledby="how-h"><!-- seo:content:start -->
   <h2 id="how-h">How it's calculated</h2>

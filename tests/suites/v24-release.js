@@ -6,6 +6,7 @@ const txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
 const meta=d=>d.querySelector('meta[name=description]').getAttribute('content');
 const git=(...a)=>{try{return execFileSync('git',['-C',SITE,...a],{encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch(e){return null;}};
 const BASE='66e7afb';
+const V25=fs.existsSync(path.join(__dirname,'v25-release.js')); // v25 changes dates again: its own suite (D.1) checks them
 const dm=n=>(rd(n).match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)||[])[1];
 const sm=rd('sitemap.xml'),LM=new Map([...sm.matchAll(/<loc>https:\/\/golfcalculators\.com([^<]*)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
 const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-handicap','scramble-handicap-calculator.html':'/scramble-handicap-calculator','4bbb-handicap-calculator.html':'/4bbb-handicap-calculator'};
@@ -34,7 +35,7 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
  const h=boot(path.join(SITE,'4bbb-handicap-calculator.html'),{url:'https://golfcalculators.com/4bbb-handicap-calculator'});
  const E=h.w.GC4BBB||h.w.GCFourBBB||null;
  ok('2.1 4BBB figures agree with the page: the lede and FAQ say 85% Stableford/stroke and 90% match off the lowest',/85%/.test(txt(d.querySelector('.mp-lede')))&&/90%/.test(txt(d.querySelector('.mp-lede'))));
- ok('2.x 4BBB dateModified and sitemap lastmod = 2026-12-21',dm('4bbb-handicap-calculator.html')==='2026-12-21'&&LM.get('/4bbb-handicap-calculator')==='2026-12-21');}
+ ok('2.x 4BBB dateModified and sitemap lastmod = 2026-12-21',V25||(dm('4bbb-handicap-calculator.html')==='2026-12-21'&&LM.get('/4bbb-handicap-calculator')==='2026-12-21'));}
 {const d=doc('scramble-handicap-calculator.html'),q=d.getElementById('scr-quick');
  ok('2.2 Scramble <title> = "Texas Scramble Handicap Calculator | 2, 3 & 4 Man USGA %" (56)',d.title==='Texas Scramble Handicap Calculator | 2, 3 & 4 Man USGA %'&&d.title.length===56,d.title);
  const m=meta(d);ok('2.2 Scramble meta = spec string, <= 155',m==='Free Texas scramble handicap calculator for 2, 3 or 4 players. USGA allowances (35/15, 30/20/10, 25/20/15/10%) or custom %, with full working shown.'&&m.length<=155,m.length);
@@ -44,7 +45,7 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
  ok('2.3 scramble figures agree with the engine (25/20/15/10, 30/20/10, 35/15)',!!E&&E.USGA[4].join(' / ')==='25 / 20 / 15 / 10'&&E.USGA[3].join(' / ')==='30 / 20 / 10'&&E.USGA[2].join(' / ')==='35 / 15');
  const old=git('show',BASE+':scramble-handicap-calculator.html');
  if(old){const scr=h=>[...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!/data-src|ld\+json/.test(m[1])).map(m=>m[2]).join('\n');ok('2.3 scramble engine unchanged: inline page scripts byte-identical to 66e7afb',scr(old)===scr(rd('scramble-handicap-calculator.html')));}
- ok('2.x scramble dateModified and sitemap lastmod = 2026-12-21',dm('scramble-handicap-calculator.html')==='2026-12-21'&&LM.get('/scramble-handicap-calculator')==='2026-12-21');}
+ ok('2.x scramble dateModified and sitemap lastmod = 2026-12-21',V25||(dm('scramble-handicap-calculator.html')==='2026-12-21'&&LM.get('/scramble-handicap-calculator')==='2026-12-21'));}
 // ---------- Item 3 ----------
 {const d=doc('daily-handicap.html'),H=rd('daily-handicap.html');
  const old=git('show',BASE+':daily-handicap.html');
@@ -57,14 +58,14 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
  const vis=[...d.querySelectorAll('.gc-faq-item h3')].map(txt),ld=JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find(x=>x['@type']==='FAQPage').mainEntity.map(x=>x.name);
  ok('3.3 visible FAQ and FAQPage JSON-LD contain "Where do I find my GA Handicap?"; 14 Q&As; JSON-LD = visible',vis.includes('Where do I find my GA Handicap?')&&ld.includes('Where do I find my GA Handicap?')&&vis.length===14&&JSON.stringify(vis)===JSON.stringify(ld),vis.length);
  ok('3.x DH links /stableford in its next-step links',!!d.querySelector('.gc-next a[href="/stableford"], a.next-card[href="/stableford"]'));
- ok('3.x DH dateModified and sitemap lastmod = 2026-12-21',dm('daily-handicap.html')==='2026-12-21'&&LM.get('/daily-handicap')==='2026-12-21');}
+ ok('3.x DH dateModified and sitemap lastmod = 2026-12-21',V25||(dm('daily-handicap.html')==='2026-12-21'&&LM.get('/daily-handicap')==='2026-12-21'));}
 // untouched pages keep their dates
 {const base=git('show',BASE+':sitemap.xml');
  if(base){const B=new Map([...base.matchAll(/<loc>https:\/\/golfcalculators\.com([^<]*)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
    const bad=[...B].filter(([u,v])=>!Object.values(TOUCHED).includes(u)&&LM.get(u)!==v);
-   ok('global: untouched pages keep their sitemap lastmod from 66e7afb',bad.length===0&&LM.size===B.size,bad.map(x=>x[0]).join());
+   if(!V25)ok('global: untouched pages keep their sitemap lastmod from 66e7afb',bad.length===0&&LM.size===B.size,bad.map(x=>x[0]).join());
    const bad2=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')&&!TOUCHED[n]).filter(n=>{const o=git('show',BASE+':'+n);return o&&(o.match(/"dateModified": "[0-9-]*"/)||[])[0]!==(rd(n).match(/"dateModified": "[0-9-]*"/)||[])[0];});
-   ok('global: untouched pages keep their JSON-LD dateModified from 66e7afb',bad2.length===0,bad2.join());}
+   if(!V25)ok('global: untouched pages keep their JSON-LD dateModified from 66e7afb',bad2.length===0,bad2.join());}
  let c=0;try{execFileSync('node',[path.join(SITE,'tools/seo/build.js'),'--check'],{stdio:'ignore'});}catch(e){c=e.status;}
  ok('global: node tools/seo/build.js --check is clean (no dateModified drift from the v23 API-push commits)',c===0);}
 // ---------- Item 4 ----------
@@ -117,6 +118,6 @@ const TOUCHED={'stableford.html':'/stableford','daily-handicap.html':'/daily-han
    ok('4.1 www.golfcalculators.com counts as production',evs(h).some(e=>e[1]==='gear_view'));}
  {let err=null,h;try{h=open('daily-handicap.html','golfcalculators.com',false);await tick();}catch(e){err=e;}
    ok('4.2 no IntersectionObserver: no-op, no error',!err&&!!h&&evs(h).length===0,err&&err.message);}
- report('v24-release');
+ process.exitCode=report('v24-release')?1:0;
  })();
 }
