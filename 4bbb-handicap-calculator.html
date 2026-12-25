@@ -205,6 +205,15 @@ html{scroll-padding-top:60px}
 .gc-r-grid>.gc-r-side:not(.gc-card){padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .gc-r-grid>.gc-r-side[hidden]{display:none}
 }
+  /* v25 item 3d: Stroke Index cue and hole-screen chip */
+  .si-cue{display:flex;align-items:center;width:100%;min-height:44px;margin:var(--s3) 0 0;padding:var(--s2) var(--s3);font:inherit;font-weight:700;text-align:left;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+  .si-cue[hidden]{display:none}
+  .si-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:var(--s2);padding:0 var(--s2);font:inherit;font-weight:700;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;vertical-align:middle}
+  .si-chip[hidden],.si-edit[hidden],.si-edit-err[hidden]{display:none}
+  .si-edit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:var(--s2)}
+  .si-edit label{font-weight:700}
+  .si-edit input{width:72px;min-height:44px;font:inherit;font-size:16px;text-align:center;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);color:var(--ink)}
+  .si-edit-err{flex-basis:100%;margin:0;color:#b91c1c;font-size:var(--fs-sm)}
 </style>
 <style>
   .mp-title{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
@@ -347,7 +356,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-21",
+   "dateModified": "2026-12-25",
    "inLanguage": "en"
   },
   {
@@ -634,6 +643,7 @@ html{scroll-padding-top:60px}
   <div class="mp-row"><div class="mp-pctrow"><span class="gc-label" id="pct-l" style="margin:0">Allowance</span>
       <div class="gc-stepper"><button type="button" data-pct="-5" aria-label="Lower the allowance">−</button><label class="sr-only" for="pct">Handicap allowance, %</label><input id="pct" type="text" inputmode="numeric" autocomplete="off" value="85%" aria-describedby="pct-help"><button type="button" data-pct="5" aria-label="Raise the allowance">+</button></div></div>
     <p class="mp-help" id="pct-help">Recommended: 85% Stableford or stroke play, 90% par or bogey, 90% match play. Your Terms of the Competition decide.</p></div>
+  <button type="button" class="si-cue mp-own" id="si-cue">Stroke index: default 1–18, tap to match the scorecard</button>
   <details class="mp-more" id="more"><summary>Stroke index</summary>
     <div class="mp-row"><span class="gc-label" id="si-l">Stroke index by hole</span>
       <div class="mp-si" id="si-grid" role="group" aria-labelledby="si-l"></div>
@@ -656,7 +666,7 @@ html{scroll-padding-top:60px}
   <div class="gc-card gc-nl-card mp-own" id="gc-nl-card" role="region" aria-label="Email signup" hidden><button type="button" class="gc-nl-x" aria-label="Dismiss email signup">×</button><form class="gc-nl-form" name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="nl-c-t"><input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="tool" value="fourbbb"><p class="gc-nl-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><h2 class="gc-nl-t" id="nl-c-t">Get new golf game calculators first</h2><p class="gc-nl-p">Wolf, Las Vegas and Nines. One email a month, max.</p><label class="gc-label" for="nl-c-email">Email</label><div class="gc-nl-row"><input class="gc-input" type="email" id="nl-c-email" name="email" autocomplete="email" aria-describedby="nl-c-err"><button type="submit" class="gc-btn gc-btn-secondary">Subscribe</button></div><label class="gc-nl-consent"><input type="checkbox" name="consent" value="yes"> <span>Yes, email me new calculators. Unsubscribe any time.</span></label><p class="gc-nl-err" id="nl-c-err" aria-live="polite"></p></form></div>
   <p class="gc-muted" style="margin-top:var(--s3)">Allowances are recommendations: the terms of your competition decide. <a href="#how-h">How it's calculated</a></p>
   <div class="gc-gear mp-own" id="gc-gear" role="region" aria-label="Gear for this game" hidden></div>
-  <p class="gc-muted gc-fb mp-own" id="fb-after">How did the calculator go? <a href="/feedback?from=4bbb-handicap-calculator">Send feedback</a></p>
+  <p class="gc-muted gc-fb" id="fb-after">How did the calculator go? <a href="/feedback?from=4bbb-handicap-calculator">Send feedback</a></p>
 </section>
 
 <h2 style="margin:var(--s6) 0 var(--s3)">Related calculators</h2>
@@ -978,7 +988,35 @@ function teesErr(c) { // the DH page's checks, in its words
   if (c.cr != null && c.par != null && Math.abs(c.cr - c.par) > 10) return 'Looks like 9-hole ratings. Use the 18-hole Slope, Scratch Rating and Par from the scorecard.';
   return '';
 }
+function SI_N(s) { return 18; }
+function SI_NET(s) { return true; }
+function SI_CUR(s) { return Math.max(1, Math.min(SI_N(s), S.hole || 1)); }
+
+// v25 item 3d: Stroke Index cue on setup and (hole screen) the SI chip with an inline editor.
+var SI_EDIT = { h: 0, err: '' };
+function siCueText(s) { var d = isDefSI(s.si.slice(0, SI_N(s))); return d ? 'Stroke index: default 1\u2013' + SI_N(s) + ', tap to match the scorecard' : 'Stroke index: set for this course, tap to check'; }
+function siCueRender(s) { var c = $('si-cue'); if (!c) return; c.hidden = SI_NET(s) ? false : true; c.textContent = siCueText(s); }
+function siChipRender(s, h) { var c = $('si-chip'); if (!c) return; var on = SI_NET(s) && !VIEW; c.hidden = !on;
+  if (!on) { SI_EDIT.h = 0; $('si-edit').hidden = true; return; }
+  c.textContent = 'SI ' + s.si[h - 1]; c.setAttribute('aria-label', 'Stroke index ' + s.si[h - 1] + ' for hole ' + h + ', tap to change');
+  if (SI_EDIT.h && SI_EDIT.h !== h) { SI_EDIT.h = 0; SI_EDIT.err = ''; }
+  var ed = $('si-edit'); ed.hidden = SI_EDIT.h !== h;
+  if (!ed.hidden) { $('si-edit-l').textContent = 'Stroke index for hole ' + h; var er = $('si-edit-err'); er.textContent = SI_EDIT.err; er.hidden = !SI_EDIT.err; }
+}
+function siEditSave() { var h = SI_EDIT.h; if (!h) return; var el = $('si-edit-in'), w = el.value.trim(), g2 = /^\d{1,2}$/.test(w) && +w >= 1 && +w <= 18;
+  if (!g2) { SI_EDIT.err = 'Stroke index is a whole number from 1 to 18.'; el.setAttribute('aria-invalid', 'true'); render(); return; }
+  el.removeAttribute('aria-invalid'); S.si[h - 1] = +w; BAD['si' + (h - 1)] = ''; SI_EDIT.h = 0; SI_EDIT.err = ''; edited(); var c = $('si-chip'); if (c && !c.hidden) c.focus(); }
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('#si-cue,#si-chip,#si-edit-done') : null; if (!t) return;
+  if (t.id === 'si-cue') { var d = $('more'); d.open = true; var g = $('si-grid'), first = g.querySelector('input'); if (g.scrollIntoView) g.scrollIntoView({ block: 'center' }); if (first) first.focus(); }
+  else if (t.id === 'si-chip') { var s = st(), h = SI_CUR(s); if (SI_EDIT.h === h) { SI_EDIT.h = 0; } else { SI_EDIT.h = h; SI_EDIT.err = ''; } render();
+    if (SI_EDIT.h) { var inp = $('si-edit-in'); inp.value = s.si[h - 1]; inp.removeAttribute('aria-invalid'); inp.focus(); } }
+  else siEditSave();
+});
+document.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'si-edit-in' && e.key === 'Enter') { e.preventDefault(); siEditSave(); } });
+
 function render() {
+  siCueRender(st());
   var s = st(), ga = s.src === 'ga';
   if (!VIEW) {
     [].forEach.call(document.querySelectorAll('input[name=fm]'), function (r) { r.checked = r.value === s.fmt; });
