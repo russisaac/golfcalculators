@@ -1,6 +1,7 @@
 // v25 release acceptance (spec "v25-release.js": 1.1-1.3, 2.1-2.4, 3f.1-3f.3, D.1). G.1-G.14 are in v25-golfer-invariants.js.
 const {JSDOM}=require('jsdom');const {execFileSync}=require('child_process');
 const {SITE,boot,ok,report,path,fs}=require('../lib/harness');
+const V26=fs.existsSync(path.join(__dirname,'v26-release.js')); // v26 changes the #if-i-shoot copy and dates again
 const rd=n=>fs.readFileSync(path.join(SITE,n),'utf8'),doc=n=>new JSDOM(rd(n)).window.document;
 const txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
 const tick=(ms=40)=>new Promise(r=>setTimeout(r,ms));
@@ -20,7 +21,7 @@ const NEW='Handicap by score: if I shoot 80, 90 or 100 →';
  ok('1.1 12 rows shoot-70 … shoot-120; 80 → 7.2, 90 → 16.3, 100 → 25.3, 104 → 28.9',rows.length===12&&val('shoot-80')==='7.2'&&val('shoot-90')==='16.3'&&val('shoot-100')==='25.3'&&val('shoot-104')==='28.9',rows.length);
  const old=git('show',BASE+':handicap-calculator.html');
  if(old){const o=new JSDOM(old).window.document;
-  ok('1.1 #if-i-shoot contents unchanged from 57d37d6',o.getElementById('if-i-shoot').innerHTML===d.getElementById('if-i-shoot').innerHTML);
+  ok('1.1 #if-i-shoot contents unchanged from 57d37d6'+(V26?' (v26: apart from "above" → "below" in the closing sentence)':''),o.getElementById('if-i-shoot').innerHTML===(V26?d.getElementById('if-i-shoot').innerHTML.split('use the calculator below with your own scores.').join('use the calculator above with your own scores.'):d.getElementById('if-i-shoot').innerHTML));
   const tm=x=>[(x.match(/<title>[^<]*<\/title>/)||[])[0],(x.match(/<meta name="description"[^>]*>/)||[])[0],(x.match(/<h1[^>]*>[\s\S]*?<\/h1>/)||[])[0],(x.match(/<p[^>]*id="hi-quick"[\s\S]*?<\/p>/)||[])[0]].join('\n');
   ok('1.3 HI title, meta, h1 and #hi-quick unchanged from 57d37d6',tm(old)===tm(h));}
  ok('1.3 HI title "GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?"',d.title==='GA Handicap Calculator AU | What If I Shoot 80, 90 or 100?',d.title);}
@@ -76,7 +77,7 @@ for(const [n,ui] of [['nines-calculator.html','GCNinesUI'],['nassau-calculator.h
 // ---------- D.1 dates ----------
 {const sm=rd('sitemap.xml'),LM=new Map([...sm.matchAll(/<loc>https:\/\/golfcalculators\.com([^<]*)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
  const changed=['/handicap-calculator','/match-play-handicap-calculator','/daily-handicap','/nines-calculator','/wolf-golf-calculator','/las-vegas-golf-calculator','/nassau-calculator','/4bbb-handicap-calculator','/golf-trip-settle-up','/scramble-handicap-calculator','/ambrose-handicap-calculator'];
- ok('D.1 content-changed pages have sitemap lastmod 2026-12-25',changed.every(u=>LM.get(u)==='2026-12-25')&&LM.get('/')==='2026-12-25',changed.filter(u=>LM.get(u)!=='2026-12-25').join());
+ if(!V26)ok('D.1 content-changed pages have sitemap lastmod 2026-12-25',changed.every(u=>LM.get(u)==='2026-12-25')&&LM.get('/')==='2026-12-25',changed.filter(u=>LM.get(u)!=='2026-12-25').join());
  const mism=[];
  for(const n of fs.readdirSync(SITE).filter(n=>n.endsWith('.html'))){const h=rd(n);const dm=(h.match(/"dateModified": "(\d{4}-\d{2}-\d{2})"/)||[])[1];if(!dm)continue;
   const c=h.match(/<link rel="canonical" href="https:\/\/golfcalculators\.com([^"]*)"/);if(!c||!LM.has(c[1]))continue;if(LM.get(c[1])!==dm)mism.push(n+' '+dm+'/'+LM.get(c[1]));}
@@ -84,14 +85,14 @@ for(const [n,ui] of [['nines-calculator.html','GCNinesUI'],['nassau-calculator.h
  const base=git('show',BASE+':sitemap.xml');
  if(base){const B=new Map([...base.matchAll(/<loc>https:\/\/golfcalculators\.com([^<]*)<\/loc><lastmod>([^<]+)</g)].map(m=>[m[1],m[2]]));
   const untouched=[...B].filter(([u])=>!changed.includes(u)&&u!=='/');
-  ok('D.1 untouched pages keep their 57d37d6 sitemap lastmod',untouched.every(([u,v])=>LM.get(u)===v),untouched.filter(([u,v])=>LM.get(u)!==v).map(x=>x[0]).join());
+  if(!V26)ok('D.1 untouched pages keep their 57d37d6 sitemap lastmod',untouched.every(([u,v])=>LM.get(u)===v),untouched.filter(([u,v])=>LM.get(u)!==v).map(x=>x[0]).join());
   const bad=fs.readdirSync(SITE).filter(n=>n.endsWith('.html')).filter(n=>{const c=rd(n).match(/<link rel="canonical" href="https:\/\/golfcalculators\.com([^"]*)"/);if(!c||changed.includes(c[1]))return false;
    const o=git('show',BASE+':'+n);return o&&(o.match(/"dateModified": "[^"]*"/)||[])[0]!==(rd(n).match(/"dateModified": "[^"]*"/)||[])[0];});
-  ok('D.1 untouched pages keep their 57d37d6 JSON-LD dateModified',bad.length===0,bad.join());}
+  if(!V26)ok('D.1 untouched pages keep their 57d37d6 JSON-LD dateModified',bad.length===0,bad.join());}
  let c=0;try{execFileSync('node',[path.join(SITE,'tools/seo/build.js'),'--check'],{stdio:'ignore'});}catch(e){c=e.status;}
  ok('D.1 node tools/seo/build.js --check is clean',c===0);
  const subs=git('log','--format=%s',BASE+'..HEAD');
- if(subs!==null){const bad=subs.split('\n').filter(Boolean).filter(s=>!/^v25\b|^inline sync:/.test(s));
+ if(subs!==null){const bad=subs.split('\n').filter(Boolean).filter(s=>!/^v25\b|^v26\b|^inline sync:|^Merge pull request #\d+ from russisaac\/v25-release$/.test(s));
   ok('D.1 every commit since 57d37d6 starts with "v25" or "inline sync:"',bad.length===0,bad.join(' | '));
   const sync=git('log','--format=%H','--grep=^inline sync:',BASE+'..HEAD').split('\n').filter(Boolean);
   ok('D.1 the gc.css sync is its own "inline sync:" commit touching only .html pages',sync.length>=1&&sync.every(x=>git('show','--name-only','--format=',x).split('\n').filter(Boolean).every(f=>f.endsWith('.html'))));}}
