@@ -408,7 +408,7 @@ module.exports = {
     <li><strong>Nines</strong> (the default) is for three players. Each hole is worth 9 points: 5 for the best score, 3 for the next and 1 for the worst. Two tied for best score 4 each and the other 1; two tied for worst score 2 each and the best 5; all three tied score 3 each.</li>
     <li><strong>Split Sixes</strong> is worth 6 points a hole: 4, 2 and 0 for three players. Two tied for best score 3 each and the third 0; a winner and two tied score 4, 1 and 1; all three tied score 2 each.</li>
     <li>Split Sixes with four players scores 4, 2, 0 and 0: third and fourth both score 0 even if their scores differ. Two tied for best score 3 each, a winner and two tied second score 4, 1 and 1, three tied for best score 2 each, a winner and three tied score 3, 1, 1 and 1, and all four tied score 1.5 each.</li>
-    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap and choose Course Handicap (Golf Australia's WHS guide, January 2026, section 10(B)).</li>
+    <li>Net: strokes come off the lowest handicap in the group, 100% of the difference, on the stroke index (Rules of Handicapping, Appendix C). In Australia, enter each player's Daily Handicap (Golf Australia's WHS guide, January 2026, section 10(B)).</li>
   </ul>
   <p>Every pair of players settles the difference in their points at the stake ($5 a point by default), then the payments are settled in the fewest transfers, as in our Skins calculator.</p>
   <h3>Worked example</h3>
@@ -429,7 +429,7 @@ module.exports = {
       ['How is the money worked out?', 'Every pair of players settles the difference in their points at the stake. Your balance is the sum of those pairs, then the calculator settles everything in the fewest payments. At $5 a point, a clear win in Nines (5 against 3 and 1) is worth $30 to the winner.'],
       ['Do Nines and Split Sixes pay the same?', 'With three players and a clear order on a hole, yes: 5-3-1 and 4-2-0 both put the winner 6 points ahead pairwise, so the money is the same. Tied holes can differ by variant, so pick the game you played.'],
       ['Is there an official rulebook for Nines?', 'No. Nines and Split Sixes are social games and the rules vary by group. This calculator uses one common default for each (checked 6 Dec 2026) and lists every hole, so agree your rules on the first tee.'],
-      ['How are handicaps used in a net game?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index. In Australia, enter each player\'s Daily Handicap and choose Course Handicap (Golf Australia\'s WHS guide, section 10(B)).', {text:'Daily Handicap', href:'/daily-handicap'}]
+      ['How are handicaps used in a net game?', 'Strokes come off the lowest handicap in the group: each player gets 100% of the difference on the holes with the lowest stroke index. In Australia, enter each player\'s Daily Handicap (Golf Australia\'s WHS guide, section 10(B)).', {text:'Daily Handicap', href:'/daily-handicap'}]
     ]
   },
   '4bbb-handicap-calculator': {
