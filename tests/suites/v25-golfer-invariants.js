@@ -136,5 +136,10 @@ for(const n of ['nines-calculator.html','wolf-golf-calculator.html','las-vegas-g
 // ---------- G.14 ----------
 for(const n of ['nassau-calculator.html','4bbb-handicap-calculator.html'])
  ok(`G.14 ${n}: still no 9-hole selector`,!new JSDOM(rd(n)).window.document.querySelector('input[name=hl][value="9"],input[name=holes][value="9"],input[name=holes][value=front]'));
+// v26 A1.1: every page that contains gc-courses.js has a byte-identical copy.
+{const src=rd('gc-courses.js');const withCopy=PAGES.filter(n=>rd(n).includes('<script data-src="/gc-courses.js">'));
+ const drift=withCopy.filter(n=>{const m=rd(n).match(/<script data-src="\/gc-courses\.js">([\s\S]*?)<\/script>/);return !m||m[1]!==src;});
+ ok('A1.1 every page that contains gc-courses.js has a byte-identical copy ('+withCopy.length+' pages)',withCopy.length>=8&&drift.length===0,drift.join());}
 process.exitCode=report('v25-golfer-invariants')?1:0;
 })().catch(e=>{console.log('FAIL  suite crashed: '+(e&&e.stack||e));process.exitCode=1;});
+
