@@ -457,7 +457,7 @@ html{scroll-padding-top:60px}
    newsletter form is at least half visible (IntersectionObserver, threshold 0.5). Production hostnames only. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate', 'gear_view', 'newsletter_view'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate', 'gear_view', 'newsletter_view', 'course_saved'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
@@ -574,7 +574,7 @@ html{scroll-padding-top:60px}
 
 <section class="gc-card hi-shoot" id="if-i-shoot" aria-labelledby="if-i-shoot-h">
   <h2 id="if-i-shoot-h">What is my handicap if I shoot 80, 90 or 100?</h2>
-  <p class="gc-muted">If your counting rounds were all the same score on a course with Scratch Rating 72, Slope 125 and Par 72 (PCC 0), this is the handicap you'd end up with. Real handicaps average your best 8 of 20 differentials, so use the calculator above with your own scores.</p>
+  <p class="gc-muted">If your counting rounds were all the same score on a course with Scratch Rating 72, Slope 125 and Par 72 (PCC 0), this is the handicap you'd end up with. Real handicaps average your best 8 of 20 differentials, so use the calculator below with your own scores.</p>
   <div class="hi-shoot-scroll" role="region" aria-label="Handicap by score table, scrolls" tabindex="0">
     <table class="hi-shoot-tbl">
       <caption class="sr-only">Score Differential, GA Handicap and men's Daily Handicap for one repeated score, on Scratch Rating 72, Slope 125, Par 72, PCC 0</caption>
