@@ -39,7 +39,7 @@ else{let base='';try{base=git('merge-base','--is-ancestor','ada1778','HEAD')||'y
  let subs=[];try{subs=git('log','--format=%s','ada1778..'+v21end).split('\n').filter(Boolean);}catch(e){}
  ok('F1: every commit since main is a v21 commit or an "inline sync:" commit',subs.length>0&&subs.every(s=>/^v21\b|^inline sync:/.test(s)),subs.filter(s=>!/^v21\b|^inline sync:/.test(s)).join(' | '));
  if(v21end!=='HEAD'){let later=[];try{later=git('log','--format=%s','576eb91..HEAD').split('\n').filter(Boolean);}catch(e){}
-  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/release\/v2\d$/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/release\/v2\d$/.test(s)).join(' | '));}
+  ok('F1: every commit after the v21 merge 576eb91 is a v2x release commit, an "inline sync:" commit or the PO CI timeout commit',later.every(s=>/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/(release\/)?v2\d(-release)?$/.test(s)),later.filter(s=>!/^v2\d\b|^inline sync:|^ci: raise checks job timeout|^Merge pull request #\d+ from russisaac\/(release\/)?v2\d(-release)?$/.test(s)).join(' | '));}
  let sync=[];try{sync=git('log','--format=%H','--grep=^inline sync:','ada1778..HEAD').split('\n').filter(Boolean);}catch(e){}
  if(!sync.length)skip("F1 inline-sync commit check: no 'inline sync:' commits (branch rebuilt via API push)");
  else ok('F1: the shared-copy sync is its own commit(s) ("inline sync:"), touching only .html pages',sync.length>=1&&sync.every(c=>git('show','--name-only','--format=',c).split('\n').filter(Boolean).every(f=>/\.html$/.test(f))));}
@@ -273,7 +273,8 @@ const amk=(url=AURL,opt={})=>boot(AF,{url,beforeParse(w){zip(w);if(opt.before)op
  const TRIP=/\n  <p class="gc-trip-link">[^\n]*<\/p>$/; // v22: the trip body link appended to the how text is the only allowed change
  const FS=/ Team handicaps: <a href="\/foursomes-handicap-calculator">foursomes &amp; greensomes calculator<\/a>\./; // v23: the one foursomes line on match play
  const unTrip=c=>c&&Object.assign({},c,{how:c.how.replace(TRIP,'').replace(FS,'')});
- const ch=['nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','stableford'].filter(k=>JSON.stringify(unTrip(C[k]))!==JSON.stringify(M.exports[k]));
+ const unV26=(k,c)=>k==='nines-calculator'&&c?JSON.parse(JSON.stringify(c).split(' and choose Course Handicap').join('')):c; // v26 A2.2: the only allowed Nines change
+ const ch=['nassau-calculator','wolf-golf-calculator','las-vegas-golf-calculator','nines-calculator','match-play-handicap-calculator','4bbb-handicap-calculator','stableford'].filter(k=>JSON.stringify(unV26(k,unTrip(C[k])))!==JSON.stringify(unV26(k,unTrip(M.exports[k]))));
  ok('L4: content.js keys for nassau, wolf, las-vegas, nines, match-play, 4bbb and stableford unchanged from 42b460f (v22: apart from the appended trip body link)',!ch.length,ch.join());}
 {const sm=rd('sitemap.xml');const urls=[...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/g)].map(m=>[m[1],m[2]]);
  const NU=V23?17:fs.existsSync(path.join(SITE,'golf-trip-settle-up.html'))?16:15; // v23: 17 with the foursomes pageok('L5: sitemap.xml has exactly 15 URLs, including the Ambrose page (v22: 16 with the trip page)',urls.length===NU&&(sm.match(/<url>/g)||[]).length===NU&&urls.some(([u])=>u==='https://golfcalculators.com/ambrose-handicap-calculator'));

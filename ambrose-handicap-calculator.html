@@ -294,7 +294,7 @@ html{scroll-padding-top:60px}
     "name": "Golf Calculators",
     "url": "https://golfcalculators.com/"
    },
-   "dateModified": "2026-12-25",
+   "dateModified": "2026-12-28",
    "inLanguage": "en"
   },
   {
@@ -419,7 +419,7 @@ html{scroll-padding-top:60px}
    newsletter form is at least half visible (IntersectionObserver, threshold 0.5). Production hostnames only. */
 (function () {
   var ID = 'G-DH32H3GWKE', ON = location.hostname === 'golfcalculators.com' || location.hostname === 'www.golfcalculators.com';
-  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate', 'gear_view', 'newsletter_view'],
+  var EVENTS = ['round_settled', 'result_shared', 'shared_link_opened', 'start_own_from_viewer', 'hi_calculate', 'dh_calculate', 'email_signup', 'email_dismiss', 'affiliate_click', 'scramble_calculate', 'matchplay_calculate', 'nassau_settle', 'wolf_settle', 'dh_chart_generated', 'vegas_settle', 'nines_settle', 'fourbbb_calculate', 'trip_settled', 'trip_shared', 'foursomes_calculate', 'gear_view', 'newsletter_view', 'course_saved'],
     TOOLS = ['skins', 'stableford', 'handicap', 'daily-handicap', 'scramble', 'matchplay', 'nassau', 'wolf', 'vegas', 'nines', 'fourbbb', 'ambrose', 'trip', 'foursomes', 'site'], ITEM = /^[a-z][a-z0-9-]{0,31}$/, MODES = ['usga', 'ambrose', 'custom'], STORES = ['au', 'us'],
     FORMATS = { matchplay_calculate: ['matchplay', ['singles', 'fourball-match', 'foursomes', 'fourball-stroke']], nassau_settle: ['nassau', ['1v1', '2v2']] },
     PLAYERS = { wolf_settle: ['wolf', ['3', '4', '5']], vegas_settle: ['vegas', ['4']], fourbbb_calculate: ['fourbbb', ['4']] };
@@ -537,9 +537,9 @@ html{scroll-padding-top:60px}
   <h2 id="entry-h" class="sr-only">Your team</h2>
   <div class="sc-row"><span class="gc-label" id="size-l">Team size</span>
     <div class="gc-seg" role="radiogroup" aria-labelledby="size-l">
-      <label><input type="radio" name="size" value="2"><span>2 players</span></label>
-      <label><input type="radio" name="size" value="3"><span>3 players</span></label>
-      <label><input type="radio" name="size" value="4" checked><span>4 players</span></label>
+      <label id="two-person"><input type="radio" name="size" value="2"><span>2 players</span></label>
+      <label id="three-person"><input type="radio" name="size" value="3"><span>3 players</span></label>
+      <label id="four-person"><input type="radio" name="size" value="4" checked><span>4 players</span></label>
     </div></div>
   <div class="sc-row"><span class="gc-label" id="mode-l">Method</span>
     <div class="gc-seg" role="radiogroup" aria-labelledby="mode-l">
@@ -980,6 +980,10 @@ if (raw != null) {
     render();
   });
 } else render();
+// v26: team-size anchors. #two-person, #three-person, #four-person select that team size; any other hash (incl. #r= share links) changes nothing.
+(function () { var M = { '#two-person': 2, '#three-person': 3, '#four-person': 4 };
+  function apply() { var n = M[location.hash]; if (!n || VIEW || raw != null) return; if (S.size !== n) { S.size = n; if (S.mode === 'custom') S.custom = USGA[S.size].concat([0, 0, 0]).slice(0, 4); save(); } render(); }
+  apply(); addEventListener('hashchange', apply); })();
 window.GCAmbroseUI = { state: function () { return S; }, view: function () { return VIEW; }, render: render, loadExample: loadExample, share: share, shareText: shareText, link: whenLink, leaveView: leaveView, parseH: parseH, clean: clean, pack: pack };
 })();
 </script>
